@@ -141,6 +141,13 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
               </a>
             ))}
             <a
+              href="#acces"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-4 py-3 rounded-xl text-base font-medium text-[#141414] hover:bg-[#F2F1ED] transition-colors"
+            >
+              {t.navbar.links.access}
+            </a>
+            <a
               href="#tarifs"
               onClick={() => setMobileMenuOpen(false)}
               className="px-4 py-3 rounded-xl text-base font-medium text-[#141414] hover:bg-[#F2F1ED] transition-colors"

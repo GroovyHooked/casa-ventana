@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { X, Check, Calendar, Users, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
+import type { ConciergeOptionId } from '@/lib/translations';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -19,7 +20,7 @@ interface InquirySummary {
   email: string;
   name: string;
   estimatedTotal: number;
-  options: ('chef' | 'yoga' | 'transfer')[];
+  options: ConciergeOptionId[];
 }
 
 function computeNightsAndEstimate(
@@ -54,9 +55,9 @@ export default function BookingModal({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState(initialSubject);
-  const [selectedOptions, setSelectedOptions] = useState<
-    ('chef' | 'yoga' | 'transfer')[]
-  >([]);
+  const [selectedOptions, setSelectedOptions] = useState<ConciergeOptionId[]>(
+    []
+  );
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [website, setWebsite] = useState(''); // honeypot anti-spam
@@ -90,7 +91,7 @@ export default function BookingModal({
       ? `${amount.toLocaleString(numberLocale)} $`
       : `$${amount.toLocaleString(numberLocale)}`;
 
-  const toggleOption = (opt: 'chef' | 'yoga' | 'transfer') => {
+  const toggleOption = (opt: ConciergeOptionId) => {
     setSelectedOptions((prev) =>
       prev.includes(opt) ? prev.filter((item) => item !== opt) : [...prev, opt]
     );

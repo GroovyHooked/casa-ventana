@@ -15,6 +15,7 @@ import VillaImage from "./VillaImage";
 import RoomsSection from "./RoomsSection";
 import SpacesSection from "./SpacesSection";
 import GallerySection from "./GallerySection";
+import AccessSection from "./AccessSection";
 import BookingModal from "./BookingModal";
 import LightboxModal from "./LightboxModal";
 import LegalModal, { type LegalDocType } from "./LegalModal";
@@ -333,6 +334,9 @@ export default function CasaVentanaApp() {
             </div>
           </section>
 
+          {/* Section 6b : S'y rendre & infos pratiques */}
+          <AccessSection onOpenBooking={handleOpenBooking} />
+
           {/* Section 7 : Tarifs, Location privative & Localisation */}
           <section id="tarifs" className="scroll-mt-18 pb-20 px-4 sm:px-6">
             <div className="max-w-7xl mx-auto rounded-[28px] bg-[#141414] text-white p-8 sm:p-12 lg:p-16 flex flex-col gap-10">
@@ -495,6 +499,12 @@ export default function CasaVentanaApp() {
                   className="text-left text-sm text-[#555553] hover:text-[#141414] transition-colors"
                 >
                   {t.footer.galleryLink}
+                </a>
+                <a
+                  href="#acces"
+                  className="text-left text-sm text-[#555553] hover:text-[#141414] transition-colors"
+                >
+                  {t.footer.accessLink}
                 </a>
                 <button
                   type="button"

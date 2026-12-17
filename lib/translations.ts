@@ -1,5 +1,7 @@
 export type Locale = "fr" | "en";
 
+export type ConciergeOptionId = "chef" | "yoga" | "transfer" | "groceries";
+
 export interface Translations {
   meta: {
     title: string;
@@ -14,6 +16,7 @@ export interface Translations {
       spaces: string;
       retreat: string;
       lifestyle: string;
+      access: string;
       rates: string;
     };
     cta: string;
@@ -97,6 +100,21 @@ export interface Translations {
     imageZoomLabel: string;
     cardTitle: string;
   };
+  accessSection: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    cards: {
+      id: "plane" | "car" | "supplies";
+      label: string;
+      title: string;
+      meta: string;
+      description: string;
+    }[];
+    note: string;
+    cta: string;
+    bookingSubject: string;
+  };
   ratesSection: {
     eyebrow: string;
     title: string;
@@ -124,6 +142,7 @@ export interface Translations {
     summaryLine: string;
     discoverHeading: string;
     galleryLink: string;
+    accessLink: string;
     availabilityButton: string;
     copyright: string;
     privacy: string;
@@ -149,7 +168,7 @@ export interface Translations {
     notesLabel: string;
     notesPlaceholder: string;
     servicesLabel: string;
-    conciergeOptions: { id: "chef" | "yoga" | "transfer"; label: string }[];
+    conciergeOptions: { id: ConciergeOptionId; label: string }[];
     errors: {
       missingDates: string;
       invalidDates: string;
@@ -194,13 +213,14 @@ export interface Translations {
 export const TRANSLATIONS: Record<Locale, Translations> = {
   fr: {
     meta: {
-      title: "Finca Ventanas — Villa privée à Matapalo, Puntarenas",
+      title:
+        "Finca Ventanas — Villa privée dans la jungle, péninsule d’Osa, Costa Rica",
       description:
-        "Nichée entre l'océan Pacifique et la forêt tropicale de Puntarenas, Finca Ventanas est un refuge lumineux pour 6 voyageurs avec piscine à débordement.",
+        "La jungle pour jardin, le Pacifique pour horizon. Perchée à 335 m au-dessus de l’océan sur la péninsule d’Osa, Finca Ventanas est une villa privée pour 6 voyageurs, à 30 minutes du parc national de Corcovado.",
     },
     navbar: {
       announcement:
-        "Matapalo, Puntarenas · Villa vue océan & piscine au cœur de la forêt tropicale du Costa Rica.",
+        "Péninsule d’Osa · Costa Rica — Une villa privée perchée entre forêt tropicale et océan Pacifique.",
       navAriaLabel: "Navigation principale",
       links: {
         villa: "La Villa",
@@ -208,6 +228,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         spaces: "Espaces",
         retreat: "Nature & Climat",
         lifestyle: "Art de vivre",
+        access: "S’y rendre",
         rates: "Tarifs & Localisation",
       },
       cta: "Vérifier la disponibilité",
@@ -216,10 +237,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       languageLabel: "Langue",
     },
     hero: {
-      locationTag: "Matapalo · Puntarenas · Costa Rica",
-      title: "Trouvez votre havre de paix.",
+      locationTag: "Matapalo · Péninsule d’Osa · Costa Rica",
+      title: "La jungle est votre jardin.",
       subtitle:
-        "Immergée dans la forêt tropicale de Matapalo à 5–10 minutes des premières plages, Finca Ventanas offre une vue sur l’océan, une piscine privée et une brise naturelle permanente.",
+        "Le Pacifique pour horizon, la forêt tropicale dès le pas de la porte. Bienvenue à la Finca Ventanas.",
       ctaPrimary: "Vérifier la disponibilité",
       ctaSecondary: "Découvrir la villa",
       imageAlt:
@@ -227,14 +248,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       imageZoomLabel: "Agrandir la vue de Finca Ventanas",
     },
     villaSection: {
-      eyebrow: "La Villa · Matapalo, Puntarenas",
-      title: "Immergée dans la forêt tropicale, face à l’océan.",
+      eyebrow: "La Villa · Péninsule d’Osa",
+      title: "Perchée au-dessus du Pacifique, au cœur du vivant.",
       description:
-        "Située à Matapalo dans la province de Puntarenas, juste à côté d’un parc protégé, Finca Ventanas allie vue sur l’océan, piscine et nature intacte. Une petite brise constante traverse la maison pour ne jamais avoir chaud, tandis que depuis la terrasse vous observez toucans, singes, pizotes et perroquets.",
+        "À 335 mètres d’altitude, Finca Ventanas surplombe l’océan Pacifique et l’un des écosystèmes les plus riches en biodiversité de la planète. Une brise océanique constante traverse la maison du matin au soir. Ici, les sons de la forêt remplacent le bruit du quotidien, et toucans, singes et perroquets se donnent rendez-vous devant la terrasse.",
       highlights: [
-        "Panneaux solaires autonomes",
-        "Eau de puits extrêmement pure",
-        "Plages à 5–10 min en voiture",
+        "335 m d’altitude · Brise constante",
+        "Plages de surf à 10 min",
+        "Corcovado à 30 min",
       ],
       cta: "Explorer Finca Ventanas",
       imageAlt:
@@ -258,16 +279,16 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     spacesSection: {
       eyebrow: "Espaces communs",
-      title: "Les espaces à partager.",
+      title: "Grands ouverts sur la nature.",
       description:
-        "Des espaces ouverts sur l’océan et la forêt tropicale, rafraîchis par une petite brise permanente pour ne jamais avoir chaud, à deux pas d’un parc protégé.",
+        "Salon, cuisine et piscine s’ouvrent sur la canopée et l’océan. Portées par la brise du large, les journées s’écoulent sans jamais avoir chaud, au rythme de la forêt toute proche.",
       cta: "Vérifier la disponibilité",
       zoomPrefix: "Agrandir",
       terraceCard: {
-        eyebrow: "03 · Parc protégé voisin",
+        eyebrow: "03 · Aux premières loges",
         title: "Terrasse & Observation",
         description:
-          "Depuis la terrasse bercée par la brise, observez les toucans, singes, pizotes et perroquets qui s’épanouissent dans le parc protégé voisin.",
+          "Depuis la terrasse bercée par la brise, guettez les quatre espèces de singes de la péninsule — hurleurs, capucins, atèles et saïmiris — ainsi que toucans, perroquets et pizotes, dans leur habitat naturel.",
         viewLabel: "Vue océan & canopée",
         breezeLabel: "Brise permanente",
         cta: "Planifier une séance privée",
@@ -288,21 +309,21 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     retreatSection: {
       eyebrow: "Nature, Climat & Autonomie",
-      title: "Un climat idéal au cœur du vivant.",
+      title: "La forêt tropicale commence à votre porte.",
       description:
-        "Bordée par un parc protégé où s’épanouissent toucans, singes, pizotes et perroquets, la maison vit en totale autonomie grâce à ses panneaux solaires et son puits d’eau pure, rafraîchie par une brise permanente.",
+        "Les sentiers de randonnée partent juste devant la maison : on y croise les quatre espèces de singes de la péninsule d’Osa, des oiseaux aux couleurs éclatantes et une faune fascinante. D’août à octobre, les baleines à bosse longent la côte pacifique. Pendant ce temps, la maison vit en autonomie grâce à ses panneaux solaires et à son puits d’eau pure.",
       cta: "Planifier votre retraite",
       bookingSubject: "Planification de retraite bien-être",
     },
     lifestyleSection: {
       eyebrow: "Art de vivre & Alentours",
-      title: "Liberté à la villa, lodges de haut standing autour.",
+      title: "Liberté à la villa, bonnes tables autour.",
       description:
-        "Préparez votre café ou votre thé en toute indépendance dans votre chambre, cuisinez face au jardin ou profitez des nombreux lodges de haut standing autour de la maison pour savourer une cuisine de qualité lorsque vous n’avez pas envie de cuisiner.",
+        "Café ou thé à votre rythme dans votre suite, dîner face à la jungle dans la grande cuisine ouverte, ou table réservée dans l’un des lodges voisins qui servent petit-déjeuner, déjeuner et dîner — sans avoir à reprendre la route de Puerto Jiménez.",
       highlights: [
-        "Lodges de haut standing voisins",
-        "Cuisine de qualité",
-        "Plages à 5–10 min en voiture",
+        "Lodges voisins sur réservation",
+        "Courses livrées sur demande",
+        "Plages de surf à 10 min",
       ],
       cta: "Réserver votre séjour",
       bookingSubject: "Séjour avec service de chef privé",
@@ -311,27 +332,63 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       imageZoomLabel: "Agrandir la table et la cuisine ouverte",
       cardTitle: "Au fil du jour",
     },
+    accessSection: {
+      eyebrow: "S’y rendre",
+      title: "Le voyage fait partie de l’aventure.",
+      description:
+        "Isolée au cœur de la forêt tropicale, la Finca Ventanas se mérite — c’est tout son charme. Voici comment rejoindre la péninsule d’Osa en toute sérénité.",
+      cards: [
+        {
+          id: "plane",
+          label: "Par avion · Recommandé",
+          title: "San José → Puerto Jiménez",
+          meta: "Moins de 45 min de vol",
+          description:
+            "Le plus simple et le plus rapide : un vol intérieur depuis l’aéroport international de San José (SJO), avec de superbes vues en chemin. À l’arrivée, une voiture de location peut vous attendre directement sur la piste, ou un taxi vous conduit jusqu’à la propriété.",
+        },
+        {
+          id: "car",
+          label: "Par la route",
+          title: "Panaméricaine & côte Pacifique Sud",
+          meta: "6 à 7 h depuis San José",
+          description:
+            "Rejoignez Puerto Jiménez par l’autoroute panaméricaine et la côte Pacifique Sud, puis suivez la route 245 en direction de Carate : l’entrée de la propriété se trouve à environ 40 minutes. Un 4x4 est recommandé, surtout en saison des pluies.",
+        },
+        {
+          id: "supplies",
+          label: "Sur place",
+          title: "Courses & repas",
+          meta: "Supermarché BM · Puerto Jiménez",
+          description:
+            "La maison est isolée : pensez à faire vos courses au supermarché BM de Puerto Jiménez, très bien achalandé. Sur demande et moyennant supplément, nous organisons aussi vos courses et leur livraison à la propriété.",
+        },
+      ],
+      note: "Réservez votre transport à l’avance, surtout en haute saison, et contactez-nous avant votre arrivée : notre gardien vous transmettra l’itinéraire et les dernières nouvelles sur l’état des routes.",
+      cta: "Organiser mon arrivée",
+      bookingSubject: "Organisation de l’arrivée — transport & courses",
+    },
     ratesSection: {
       eyebrow: "Location privative entière",
-      title: "La villa entière, rien que pour vous.",
+      title: "La maison entière, rien que pour vous.",
       description:
-        "Finca Ventanas se loue exclusivement dans son intégralité : 1 master suite dans la villa principale et 2 suites d’invités indépendantes dans la casita attenante sur deux niveaux (grande salle de bain, douche à l’italienne, frigidaire, café et thé) à Matapalo, Puntarenas.",
+        "Pendant votre séjour, Finca Ventanas est entièrement à vous : 1 master suite dans la villa principale et 2 suites d’invités indépendantes dans la casita attenante (grande salle de bain, douche à l’italienne, frigidaire, café et thé). Votre refuge privé, en toute intimité, au cœur de la péninsule d’Osa.",
       cta: "Vérifier la disponibilité",
       perNight: "/ nuit",
       locationCard: {
-        eyebrow: "Playa Matapalo · Costa Rica",
+        eyebrow: "Matapalo · Péninsule d’Osa",
         title: "Atouts & Alentours",
         bullets: [
-          "Premières plages à 5–10 min en voiture",
-          "Lodges de haut standing à proximité",
-          "Panneaux solaires & eau de puits pure",
+          "Plages de surf à 10 min",
+          "Parc national de Corcovado à 30 min",
+          "Baleines à bosse d’août à octobre",
         ],
       },
     },
     footer: {
-      tagline: "Une villa privée d’exception à Matapalo, Puntarenas.",
-      addressLine1: "Playa Matapalo, Canton d’Aguirre",
-      addressLine2: "Puntarenas, Costa Rica",
+      tagline:
+        "La jungle pour jardin, le Pacifique pour horizon. Une villa privée sur la péninsule d’Osa.",
+      addressLine1: "Matapalo, route 245 vers Carate",
+      addressLine2: "Péninsule d’Osa, Puntarenas, Costa Rica",
       villaHeading: "La Villa",
       villaLinks: {
         rooms: "Chambres & Suites",
@@ -343,13 +400,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       summaryLine: "3 chambres · 6 voyageurs · Piscine",
       discoverHeading: "Découvrir",
       galleryLink: "Galerie photo",
+      accessLink: "S’y rendre",
       availabilityButton: "Disponibilités",
       copyright: "© 2026 Finca Ventanas. Tous droits réservés.",
       privacy: "Politique de confidentialité",
       terms: "Conditions générales",
     },
     bookingModal: {
-      eyebrow: "Matapalo · Puntarenas",
+      eyebrow: "Matapalo · Péninsule d’Osa",
       title: "Réserver votre séjour",
       closeAriaLabel: "Fermer la fenêtre de réservation",
       arrival: "Arrivée",
@@ -375,7 +433,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       conciergeOptions: [
         { id: "chef", label: "Chef privé à domicile" },
         { id: "yoga", label: "Yoga & soins sur la terrasse" },
-        { id: "transfer", label: "Transfert aéroport (Quepos / SJO)" },
+        { id: "transfer", label: "Taxi depuis l’aérodrome de Puerto Jiménez" },
+        { id: "groceries", label: "Courses livrées à la villa" },
       ],
       errors: {
         missingDates: "Veuillez sélectionner vos dates d’arrivée et de départ.",
@@ -429,13 +488,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
 
   en: {
     meta: {
-      title: "Finca Ventanas — Private Villa in Matapalo, Puntarenas",
+      title:
+        "Finca Ventanas — Private Jungle Villa on the Osa Peninsula, Costa Rica",
       description:
-        "Nestled between the Pacific Ocean and the rainforest of Puntarenas, Finca Ventanas is a sunlit sanctuary for up to 6 guests with an infinity pool.",
+        "The jungle is your garden, the Pacific your horizon. Perched 1,100 feet above the ocean on the Osa Peninsula, Finca Ventanas is a private villa for up to 6 guests, 30 minutes from Corcovado National Park.",
     },
     navbar: {
       announcement:
-        "Matapalo, Puntarenas · Ocean-view villa & pool in the heart of Costa Rica’s rainforest.",
+        "Osa Peninsula · Costa Rica — A private villa perched between rainforest and Pacific Ocean.",
       navAriaLabel: "Main navigation",
       links: {
         villa: "The Villa",
@@ -443,6 +503,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         spaces: "Spaces",
         retreat: "Nature & Climate",
         lifestyle: "Lifestyle",
+        access: "Getting there",
         rates: "Rates & Location",
       },
       cta: "Check availability",
@@ -451,10 +512,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       languageLabel: "Language",
     },
     hero: {
-      locationTag: "Matapalo · Puntarenas · Costa Rica",
-      title: "Find your quiet place in the world.",
+      locationTag: "Matapalo · Osa Peninsula · Costa Rica",
+      title: "The jungle is your garden.",
       subtitle:
-        "Immersed in the rainforest of Matapalo just 5–10 minutes from the nearest beaches, Finca Ventanas offers ocean views, a private pool, and a constant natural breeze.",
+        "The Pacific on the horizon, the rainforest right at your door. Welcome to Finca Ventanas.",
       ctaPrimary: "Check availability",
       ctaSecondary: "Discover the villa",
       imageAlt:
@@ -462,14 +523,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       imageZoomLabel: "Enlarge view of Finca Ventanas",
     },
     villaSection: {
-      eyebrow: "The Villa · Matapalo, Puntarenas",
-      title: "Immersed in the rainforest, facing the ocean.",
+      eyebrow: "The Villa · Osa Peninsula",
+      title: "Perched above the Pacific, in the heart of the wild.",
       description:
-        "Located in Matapalo in the province of Puntarenas, right next to a protected reserve, Finca Ventanas blends ocean views, a private pool, and untouched nature. A gentle constant breeze flows through the house so it never feels hot, while from the terrace you can spot toucans, monkeys, coatis, and parrots.",
+        "At 1,100 feet, Finca Ventanas overlooks the Pacific Ocean and one of the most biodiverse ecosystems on the planet. A constant ocean breeze flows through the house from morning to night. Here, the sounds of the rainforest replace the noise of everyday life, and toucans, monkeys, and parrots gather right in front of the terrace.",
       highlights: [
-        "Off-grid solar panels",
-        "Ultra-pure well water",
-        "Beaches 5–10 min by car",
+        "1,100 ft elevation · Constant breeze",
+        "Surf beaches 10 min away",
+        "Corcovado 30 min away",
       ],
       cta: "Explore Finca Ventanas",
       imageAlt:
@@ -493,16 +554,16 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     spacesSection: {
       eyebrow: "Shared Spaces",
-      title: "Spaces made to be shared.",
+      title: "Wide open to nature.",
       description:
-        "Open living areas facing the ocean and rainforest, cooled by a constant gentle breeze so you never feel hot, steps away from a protected reserve.",
+        "The living room, kitchen, and pool open onto the canopy and the ocean. Carried by the sea breeze, days drift by without ever feeling hot, in rhythm with the surrounding forest.",
       cta: "Check availability",
       zoomPrefix: "Enlarge",
       terraceCard: {
-        eyebrow: "03 · Neighboring protected reserve",
+        eyebrow: "03 · Front-row seats",
         title: "Terrace & Wildlife",
         description:
-          "From the breezy terrace, watch toucans, monkeys, coatis, and parrots thriving in the neighboring protected reserve.",
+          "From the breezy terrace, look out for all four of the peninsula’s monkey species — howler, capuchin, spider, and squirrel monkeys — along with toucans, parrots, and coatis in their natural habitat.",
         viewLabel: "Ocean & canopy view",
         breezeLabel: "Constant breeze",
         cta: "Schedule a private session",
@@ -523,21 +584,21 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     retreatSection: {
       eyebrow: "Nature, Climate & Autonomy",
-      title: "An ideal climate in the heart of nature.",
+      title: "The rainforest begins at your door.",
       description:
-        "Bordered by a protected reserve home to toucans, monkeys, coatis, and parrots, the villa runs completely off-grid with its own solar array and pure well water, naturally cooled by a constant ocean breeze.",
+        "Hiking trails start right outside the house, where you may meet all four monkey species of the Osa Peninsula, brilliantly colored birds, and fascinating wildlife. From August to October, humpback whales migrate along the Pacific coast. Meanwhile, the house runs off-grid on its own solar power and pure well water.",
       cta: "Plan your retreat",
       bookingSubject: "Wellness retreat inquiry",
     },
     lifestyleSection: {
       eyebrow: "Lifestyle & Surroundings",
-      title: "Freedom at the villa, fine lodges nearby.",
+      title: "Freedom at the villa, good tables nearby.",
       description:
-        "Brew your morning coffee or tea in complete independence in your suite, cook overlooking the garden, or visit the upscale lodges surrounding the property for quality dining whenever you prefer not to cook.",
+        "Coffee or tea at your own pace in your suite, dinner facing the jungle in the large open kitchen, or a table at one of the nearby lodges serving breakfast, lunch, and dinner — no need to drive back to Puerto Jiménez.",
       highlights: [
-        "Upscale neighboring lodges",
-        "Quality local dining",
-        "Beaches 5–10 min by car",
+        "Nearby lodges by reservation",
+        "Grocery delivery on request",
+        "Surf beaches 10 min away",
       ],
       cta: "Book your stay",
       bookingSubject: "Stay with private chef service",
@@ -546,27 +607,63 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       imageZoomLabel: "Enlarge dining table and open kitchen",
       cardTitle: "Through the day",
     },
+    accessSection: {
+      eyebrow: "Getting there",
+      title: "The journey is part of the adventure.",
+      description:
+        "Tucked away in the rainforest, Finca Ventanas rewards those who make the trip — that’s its charm. Here’s how to reach the Osa Peninsula with ease.",
+      cards: [
+        {
+          id: "plane",
+          label: "By air · Recommended",
+          title: "San José → Puerto Jiménez",
+          meta: "Under 45 minutes",
+          description:
+            "The easiest and fastest way: a domestic flight from San José International Airport (SJO), with stunning views along the way. On arrival, a rental car can be delivered right to the airstrip, or a taxi can take you to the property.",
+        },
+        {
+          id: "car",
+          label: "By road",
+          title: "Pan-American & South Pacific coast",
+          meta: "6–7 hours from San José",
+          description:
+            "Drive to Puerto Jiménez via the Pan-American Highway and the South Pacific coast, then follow Route 245 toward Carate: the property entrance is about 40 minutes along. A 4x4 is recommended, especially in the rainy season.",
+        },
+        {
+          id: "supplies",
+          label: "On site",
+          title: "Groceries & meals",
+          meta: "BM supermarket · Puerto Jiménez",
+          description:
+            "The house is remote, so we recommend bringing groceries from the well-stocked BM supermarket in Puerto Jiménez. On request and for an additional fee, we can also arrange grocery shopping and delivery to the property.",
+        },
+      ],
+      note: "Book your transport ahead, especially in high season, and get in touch before you arrive: our caretaker will share directions and the latest road conditions.",
+      cta: "Plan my arrival",
+      bookingSubject: "Arrival planning — transport & groceries",
+    },
     ratesSection: {
       eyebrow: "Full Private Rental",
-      title: "The entire villa, exclusively yours.",
+      title: "The whole house, exclusively yours.",
       description:
-        "Finca Ventanas is rented exclusively as a whole property: 1 master suite in the main villa and 2 independent guest suites in the adjacent two-story casita (spacious walk-in shower bathroom, private fridge, coffee and tea) in Matapalo, Puntarenas.",
+        "During your stay, Finca Ventanas is entirely yours: 1 master suite in the main villa and 2 independent guest suites in the adjacent casita (spacious walk-in shower bathroom, private fridge, coffee and tea). Your own private hideaway in the heart of the Osa Peninsula.",
       cta: "Check availability",
       perNight: "/ night",
       locationCard: {
-        eyebrow: "Playa Matapalo · Costa Rica",
+        eyebrow: "Matapalo · Osa Peninsula",
         title: "Highlights & Surroundings",
         bullets: [
-          "Nearest beaches 5–10 min by car",
-          "Upscale lodges nearby",
-          "Solar power & pure well water",
+          "Surf beaches 10 min away",
+          "Corcovado National Park 30 min away",
+          "Humpback whales August–October",
         ],
       },
     },
     footer: {
-      tagline: "An exceptional private villa in Matapalo, Puntarenas.",
-      addressLine1: "Playa Matapalo, Aguirre Canton",
-      addressLine2: "Puntarenas, Costa Rica",
+      tagline:
+        "The jungle is your garden, the Pacific your horizon. A private villa on the Osa Peninsula.",
+      addressLine1: "Matapalo, Route 245 toward Carate",
+      addressLine2: "Osa Peninsula, Puntarenas, Costa Rica",
       villaHeading: "The Villa",
       villaLinks: {
         rooms: "Rooms & Suites",
@@ -578,13 +675,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       summaryLine: "3 bedrooms · 6 guests · Pool",
       discoverHeading: "Discover",
       galleryLink: "Photo gallery",
+      accessLink: "Getting there",
       availabilityButton: "Availability",
       copyright: "© 2026 Finca Ventanas. All rights reserved.",
       privacy: "Privacy Policy",
       terms: "Terms & Conditions",
     },
     bookingModal: {
-      eyebrow: "Matapalo · Puntarenas",
+      eyebrow: "Matapalo · Osa Peninsula",
       title: "Book your stay",
       closeAriaLabel: "Close booking window",
       arrival: "Check-in",
@@ -610,7 +708,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       conciergeOptions: [
         { id: "chef", label: "Private in-villa chef" },
         { id: "yoga", label: "Terrace yoga & wellness" },
-        { id: "transfer", label: "Airport transfer (Quepos / SJO)" },
+        { id: "transfer", label: "Taxi from Puerto Jiménez airstrip" },
+        { id: "groceries", label: "Grocery delivery to the villa" },
       ],
       errors: {
         missingDates: "Please select your check-in and check-out dates.",
