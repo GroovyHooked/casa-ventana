@@ -155,8 +155,10 @@ export interface Translations {
       invalidDates: string;
       missingName: string;
       invalidEmail: string;
+      sendFailed: string;
     };
     submit: string;
+    submitting: string;
     success: {
       referencePrefix: string;
       title: string;
@@ -380,8 +382,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
           'La date de départ doit être postérieure à la date d’arrivée.',
         missingName: 'Veuillez indiquer votre nom complet.',
         invalidEmail: 'Veuillez saisir une adresse email valide.',
+        sendFailed:
+          'Impossible d’envoyer votre demande pour le moment. Veuillez réessayer dans un instant.',
       },
       submit: 'Envoyer la demande de disponibilité',
+      submitting: 'Envoi en cours…',
       success: {
         referencePrefix: 'Référence',
         title: 'Demande transmise',
@@ -610,8 +615,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         invalidDates: 'Check-out date must be after check-in date.',
         missingName: 'Please enter your full name.',
         invalidEmail: 'Please enter a valid email address.',
+        sendFailed:
+          'Unable to send your request right now. Please try again in a moment.',
       },
       submit: 'Send availability request',
+      submitting: 'Sending request…',
       success: {
         referencePrefix: 'Reference',
         title: 'Request received',

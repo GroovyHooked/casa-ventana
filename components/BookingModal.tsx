@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { X, Check, Calendar, Users } from 'lucide-react';
+import { X, Check, Calendar, Users, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 
 interface BookingModalProps {
@@ -58,6 +58,8 @@ export default function BookingModal({
     ('chef' | 'yoga' | 'transfer')[]
   >([]);
   const [errorMsg, setErrorMsg] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [website, setWebsite] = useState(''); // honeypot anti-spam
   const [submitted, setSubmitted] = useState<InquirySummary | null>(null);
 
   useEffect(() => {
@@ -94,8 +96,9 @@ export default function BookingModal({
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setErrorMsg('');
 
     if (!arrival || !departure) {
@@ -119,28 +122,66 @@ export default function BookingModal({
       return;
     }
 
-    const summary: InquirySummary = {
-      reference: `CV-${Math.floor(100000 + Math.random() * 900000)}`,
-      arrival,
-      departure,
-      nights: estimate.nights,
-      guests,
-      email: email.trim(),
-      name: name.trim(),
-      estimatedTotal: estimate.total,
-      options: selectedOptions,
-    };
+    setIsSubmitting(true);
 
     try {
-      window.localStorage.setItem(
-        'casa_ventana_last_inquiry',
-        JSON.stringify(summary)
-      );
-    } catch {
-      // Ignore storage quota errors in restricted frames
-    }
+      const response = await fetch('/api/booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          arrival,
+          departure,
+          guests,
+          name: name.trim(),
+          email: email.trim(),
+          notes: notes.trim(),
+          options: selectedOptions,
+          locale,
+          website,
+        }),
+      });
 
-    setSubmitted(summary);
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        reference?: string;
+        nights?: number;
+        estimatedTotal?: number;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        setErrorMsg(data?.error || t.bookingModal.errors.sendFailed);
+        return;
+      }
+
+      const summary: InquirySummary = {
+        reference:
+          data.reference || `CV-${Math.floor(100000 + Math.random() * 900000)}`,
+        arrival,
+        departure,
+        nights: data.nights ?? estimate.nights,
+        guests,
+        email: email.trim(),
+        name: name.trim(),
+        estimatedTotal: data.estimatedTotal ?? estimate.total,
+        options: selectedOptions,
+      };
+
+      try {
+        window.localStorage.setItem(
+          'casa_ventana_last_inquiry',
+          JSON.stringify(summary)
+        );
+      } catch {
+        // Ignore storage quota errors in restricted frames
+      }
+
+      setSubmitted(summary);
+    } catch {
+      setErrorMsg(t.bookingModal.errors.sendFailed);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const submittedGuestLabel =
@@ -183,6 +224,17 @@ export default function BookingModal({
 
         {!submitted ? (
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+            {/* Champ honeypot anti-spam masqué */}
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium text-[#141414]">
@@ -328,9 +380,13 @@ export default function BookingModal({
 
             <button
               type="submit"
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-6 py-3.5 text-sm font-medium hover:opacity-90 transition-opacity duration-150"
+              disabled={isSubmitting}
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#141414] text-white px-6 py-3.5 text-sm font-medium hover:opacity-90 transition-opacity duration-150 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {t.bookingModal.submit}
+              {isSubmitting && (
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              )}
+              {isSubmitting ? t.bookingModal.submitting : t.bookingModal.submit}
             </button>
           </form>
         ) : (

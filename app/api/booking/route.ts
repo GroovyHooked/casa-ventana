@@ -1,0 +1,326 @@
+import { NextResponse } from 'next/server';
+import { Resend } from 'resend';
+
+type GuestOption = '2' | '4' | '6';
+type ConciergeOption = 'chef' | 'yoga' | 'transfer';
+
+interface BookingRequestBody {
+  arrival?: string;
+  departure?: string;
+  guests?: string;
+  name?: string;
+  email?: string;
+  notes?: string;
+  options?: string[];
+  locale?: string;
+  website?: string; // honeypot
+}
+
+const VALID_GUESTS = new Set<GuestOption>(['2', '4', '6']);
+const VALID_OPTIONS = new Set<ConciergeOption>(['chef', 'yoga', 'transfer']);
+
+const OPTION_LABELS: Record<ConciergeOption, string> = {
+  chef: 'Chef privé à domicile',
+  yoga: 'Yoga & soins sur la terrasse',
+  transfer: 'Transfert aéroport (Quepos / SJO)',
+};
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function isValidIsoDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime());
+}
+
+function computeStayDetails(arrival: string, departure: string) {
+  const start = new Date(`${arrival}T00:00:00Z`);
+  const end = new Date(`${departure}T00:00:00Z`);
+  const diffMs = end.getTime() - start.getTime();
+  const nights = Math.round(diffMs / (1000 * 60 * 60 * 24));
+  const month = start.getUTCMonth(); // 0 = Jan, 11 = Dec
+  const isHighSeason = month === 11 || month <= 3; // Dec–Apr
+  const rate = isHighSeason ? 890 : 690;
+  const seasonLabel = isHighSeason ? 'Haute Saison' : 'Saison Verte';
+  return {
+    nights,
+    rate,
+    total: nights > 0 ? nights * rate : 0,
+    seasonLabel,
+  };
+}
+
+function formatDateFr(isoDate: string): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  return new Intl.DateTimeFormat('fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
+export async function POST(request: Request) {
+  let body: BookingRequestBody;
+  try {
+    body = (await request.json()) as BookingRequestBody;
+  } catch {
+    return NextResponse.json(
+      { error: 'Requête JSON invalide.' },
+      { status: 400 }
+    );
+  }
+
+  // Honeypot anti-spam: silently accept if filled by a bot
+  if (body.website && body.website.trim().length > 0) {
+    return NextResponse.json({
+      ok: true,
+      reference: `CV-${Math.floor(100000 + Math.random() * 900000)}`,
+    });
+  }
+
+  const arrival = (body.arrival ?? '').trim();
+  const departure = (body.departure ?? '').trim();
+  const name = (body.name ?? '').trim();
+  const email = (body.email ?? '').trim();
+  const notes = (body.notes ?? '').trim().slice(0, 2000);
+  const guestsRaw = (body.guests ?? '6').trim() as GuestOption;
+  const locale = body.locale === 'en' ? 'en' : 'fr';
+
+  if (!arrival || !departure || !isValidIsoDate(arrival) || !isValidIsoDate(departure)) {
+    return NextResponse.json(
+      { error: 'Dates d’arrivée et de départ invalides.' },
+      { status: 400 }
+    );
+  }
+
+  const stay = computeStayDetails(arrival, departure);
+  if (stay.nights <= 0) {
+    return NextResponse.json(
+      { error: 'La date de départ doit être postérieure à la date d’arrivée.' },
+      { status: 400 }
+    );
+  }
+
+  if (!name || name.length > 200) {
+    return NextResponse.json(
+      { error: 'Veuillez indiquer votre nom complet.' },
+      { status: 400 }
+    );
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email) || email.length > 254) {
+    return NextResponse.json(
+      { error: 'Veuillez saisir une adresse email valide.' },
+      { status: 400 }
+    );
+  }
+
+  const guests: GuestOption = VALID_GUESTS.has(guestsRaw) ? guestsRaw : '6';
+  const options: ConciergeOption[] = Array.isArray(body.options)
+    ? body.options.filter((opt): opt is ConciergeOption =>
+        VALID_OPTIONS.has(opt as ConciergeOption)
+      )
+    : [];
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const recipientEmail = process.env.BOOKING_RECIPIENT_EMAIL;
+  const fromEmail =
+    process.env.BOOKING_FROM_EMAIL || 'Casa Ventana <onboarding@resend.dev>';
+
+  if (!apiKey || !recipientEmail) {
+    console.error(
+      '[api/booking] Configuration manquante : RESEND_API_KEY ou BOOKING_RECIPIENT_EMAIL non défini.'
+    );
+    return NextResponse.json(
+      { error: 'Le service d’envoi d’email n’est pas encore configuré.' },
+      { status: 500 }
+    );
+  }
+
+  const reference = `CV-${Math.floor(100000 + Math.random() * 900000)}`;
+  const arrivalFr = formatDateFr(arrival);
+  const departureFr = formatDateFr(departure);
+  const formattedTotal = `${stay.total.toLocaleString('fr-FR')} $ USD`;
+  const formattedRate = `${stay.rate.toLocaleString('fr-FR')} $ / nuit`;
+  const optionLabels = options.map((opt) => OPTION_LABELS[opt]);
+
+  const subject = `[Casa Ventana] Demande ${reference} — ${name} (${arrival} → ${departure})`;
+
+  const textBody = [
+    `Nouvelle demande de disponibilité — Casa Ventana`,
+    `Référence : ${reference}`,
+    ``,
+    `Client`,
+    `------`,
+    `Nom : ${name}`,
+    `Email : ${email}`,
+    `Langue du site : ${locale.toUpperCase()}`,
+    ``,
+    `Séjour souhaité`,
+    `---------------`,
+    `Arrivée : ${arrivalFr} (${arrival})`,
+    `Départ : ${departureFr} (${departure})`,
+    `Durée : ${stay.nights} ${stay.nights > 1 ? 'nuits' : 'nuit'}`,
+    `Voyageurs : ${guests} voyageurs`,
+    `Saison : ${stay.seasonLabel} (${formattedRate})`,
+    `Estimation locative : ${formattedTotal}`,
+    ``,
+    `Services sur demande : ${
+      optionLabels.length > 0 ? optionLabels.join(', ') : 'Aucun'
+    }`,
+    `Précisions / notes : ${notes || 'Aucune'}`,
+    ``,
+    `Répondez directement à cet email pour contacter ${name} (${email}).`,
+  ].join('\n');
+
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeNotes = notes ? escapeHtml(notes) : 'Aucune précision supplémentaire';
+  const safeOptionsHtml =
+    optionLabels.length > 0
+      ? optionLabels
+          .map(
+            (label) =>
+              `<span style="display:inline-block;background:#F2F1ED;border:1px solid #D9D7D0;border-radius:999px;padding:4px 12px;font-size:12px;color:#141414;margin:0 6px 6px 0;">${escapeHtml(label)}</span>`
+          )
+          .join('')
+      : '<span style="color:#555553;">Aucun service sélectionné</span>';
+
+  const htmlBody = `<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escapeHtml(subject)}</title>
+  </head>
+  <body style="margin:0;padding:24px;background-color:#F7F6F2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#141414;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#FFFFFF;border-radius:24px;border:1px solid #E5E3DC;overflow:hidden;">
+      <tr>
+        <td style="padding:28px 32px 20px;border-bottom:1px solid #EFEEEA;">
+          <p style="margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#795900;">
+            Casa Ventana · Référence ${escapeHtml(reference)}
+          </p>
+          <h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#141414;">
+            Nouvelle demande de disponibilité
+          </h1>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:24px 32px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F7F6F2;border:1px solid #E5E3DC;border-radius:16px;padding:16px 20px;margin-bottom:20px;">
+            <tr>
+              <td style="padding:4px 0;font-size:13px;color:#555553;width:40%;">Client</td>
+              <td style="padding:4px 0;font-size:14px;font-weight:600;color:#141414;">${safeName}</td>
+            </tr>
+            <tr>
+              <td style="padding:4px 0;font-size:13px;color:#555553;">Email</td>
+              <td style="padding:4px 0;font-size:14px;">
+                <a href="mailto:${safeEmail}" style="color:#141414;text-decoration:underline;">${safeEmail}</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:4px 0;font-size:13px;color:#555553;">Langue du visiteur</td>
+              <td style="padding:4px 0;font-size:14px;color:#141414;">${locale === 'fr' ? 'Français' : 'English'}</td>
+            </tr>
+          </table>
+
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin-bottom:20px;">
+            <tr>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:13px;color:#555553;">Arrivée</td>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;font-weight:600;color:#141414;text-align:right;">${escapeHtml(arrivalFr)}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:13px;color:#555553;">Départ</td>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;font-weight:600;color:#141414;text-align:right;">${escapeHtml(departureFr)}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:13px;color:#555553;">Durée &amp; saison</td>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;color:#141414;text-align:right;">${stay.nights} ${stay.nights > 1 ? 'nuits' : 'nuit'} · ${escapeHtml(stay.seasonLabel)}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:13px;color:#555553;">Voyageurs</td>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;color:#141414;text-align:right;">${escapeHtml(guests)} voyageurs</td>
+            </tr>
+            <tr>
+              <td style="padding:12px 0;font-size:14px;font-weight:600;color:#141414;">Estimation locative</td>
+              <td style="padding:12px 0;font-size:16px;font-weight:700;color:#141414;text-align:right;">${escapeHtml(formattedTotal)}</td>
+            </tr>
+          </table>
+
+          <div style="margin-bottom:18px;">
+            <p style="margin:0 0 8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#555553;">
+              Services sur demande
+            </p>
+            <div>${safeOptionsHtml}</div>
+          </div>
+
+          <div style="margin-bottom:24px;">
+            <p style="margin:0 0 6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#555553;">
+              Précision ou suite souhaitée
+            </p>
+            <p style="margin:0;padding:12px 16px;background:#F7F6F2;border-radius:12px;font-size:14px;line-height:1.5;color:#141414;">
+              ${safeNotes}
+            </p>
+          </div>
+
+          <div style="text-align:center;padding-top:4px;">
+            <a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: Casa Ventana — Disponibilité (${reference})`)}" style="display:inline-block;background:#141414;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;">
+              Répondre à ${safeName}
+            </a>
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:16px 32px;background:#F7F6F2;border-top:1px solid #EFEEEA;font-size:12px;color:#555553;text-align:center;">
+          Vous pouvez aussi cliquer directement sur « Répondre » dans votre boîte mail.
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+
+  try {
+    const resend = new Resend(apiKey);
+    const { data, error } = await resend.emails.send({
+      from: fromEmail,
+      to: [recipientEmail],
+      replyTo: email,
+      subject,
+      html: htmlBody,
+      text: textBody,
+    });
+
+    if (error) {
+      console.error('[api/booking] Erreur Resend:', error);
+      return NextResponse.json(
+        { error: 'Impossible d’envoyer votre demande pour le moment.' },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({
+      ok: true,
+      id: data?.id,
+      reference,
+      nights: stay.nights,
+      estimatedTotal: stay.total,
+    });
+  } catch (err) {
+    console.error('[api/booking] Erreur inattendue:', err);
+    return NextResponse.json(
+      { error: 'Une erreur est survenue lors de l’envoi de votre demande.' },
+      { status: 500 }
+    );
+  }
+}
