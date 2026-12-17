@@ -242,10 +242,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       imageZoomLabel: 'Agrandir la vue traversante de Finca Ventanas',
     },
     roomsSection: {
-      eyebrow: '1 Suite Principale · 2 Chambres Supplémentaires · Indépendance',
-      title: 'Trois chambres pensées pour votre indépendance.',
+      eyebrow: '1 Master Suite dans la villa · 2 Suites Invités dans la casita',
+      title: 'Une master suite dans la villa, deux suites invités indépendantes.',
       description:
-        'Une chambre principale et deux chambres supplémentaires, chacune dotée d’une grande salle de bain avec grande douche, d’un frigidaire et de quoi faire son café ou son thé en toute liberté.',
+        'La master bedroom occupe la maison principale et s’ouvre directement sur l’espace à vivre — salon, salle à manger et cuisine — ainsi que sur la piscine. Juste à côté, un pavillon d’invités sur deux niveaux abrite deux chambres superposées, idéales pour partager la villa tout en préservant l’intimité de chacun.',
       cta: 'Réserver votre séjour',
       tablistAriaLabel: 'Explorer les chambres',
       allSuitesTab: 'Toutes les suites',
@@ -314,7 +314,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: 'Location privative entière',
       title: 'La villa entière, rien que pour vous.',
       description:
-        'Finca Ventanas se loue exclusivement dans son intégralité : 1 chambre principale et 2 chambres supplémentaires indépendantes (grande salle de bain avec grande douche, frigidaire, café et thé) à Matapalo, Puntarenas.',
+        'Finca Ventanas se loue exclusivement dans son intégralité : 1 master suite dans la villa principale et 2 suites d’invités indépendantes dans la casita attenante sur deux niveaux (grande salle de bain, douche à l’italienne, frigidaire, café et thé) à Matapalo, Puntarenas.',
       cta: 'Vérifier la disponibilité',
       perNight: '/ nuit',
       locationCard: {
@@ -476,10 +476,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       imageZoomLabel: 'Enlarge through-view of Finca Ventanas',
     },
     roomsSection: {
-      eyebrow: '1 Primary Suite · 2 Additional Bedrooms · Independence',
-      title: 'Three bedrooms designed for complete independence.',
+      eyebrow: '1 Master Suite in the Main Villa · 2 Guest Suites in the Casita',
+      title: 'One master suite in the villa, two private guest suites.',
       description:
-        'One primary suite and two additional bedrooms, each featuring a spacious bathroom with a walk-in shower, a private fridge, and everything needed to make coffee or tea at your own pace.',
+        'The master bedroom sits inside the main house, opening directly onto the living room, dining area, kitchen, and pool terrace. Just steps away, a two-story guest casita houses two stacked bedrooms—ideal for gathering effortlessly while giving every guest complete privacy.',
       cta: 'Book your stay',
       tablistAriaLabel: 'Explore bedrooms',
       allSuitesTab: 'All suites',
@@ -548,7 +548,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: 'Full Private Rental',
       title: 'The entire villa, exclusively yours.',
       description:
-        'Finca Ventanas is rented exclusively as a whole property: 1 primary suite and 2 independent additional bedrooms (spacious bathroom with large shower, private fridge, coffee and tea) in Matapalo, Puntarenas.',
+        'Finca Ventanas is rented exclusively as a whole property: 1 master suite in the main villa and 2 independent guest suites in the adjacent two-story casita (spacious walk-in shower bathroom, private fridge, coffee and tea) in Matapalo, Puntarenas.',
       cta: 'Check availability',
       perNight: '/ night',
       locationCard: {
