@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
-import type { Locale } from '@/lib/translations';
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import type { Locale } from "@/lib/translations";
 
 interface NavbarProps {
   onOpenBooking: (presetSubject?: string) => void;
 }
 
 const LOCALES: { code: Locale; label: string }[] = [
-  { code: 'fr', label: 'FR' },
-  { code: 'en', label: 'EN' },
+  { code: "fr", label: "FR" },
+  { code: "en", label: "EN" },
 ];
 
 export default function Navbar({ onOpenBooking }: NavbarProps) {
@@ -19,22 +19,22 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
   const { locale, setLocale, t } = useLanguage();
 
   const navLinks = [
-    { href: '#villa', label: t.navbar.links.villa },
-    { href: '#chambres', label: t.navbar.links.rooms },
-    { href: '#espaces', label: t.navbar.links.spaces },
-    { href: '#retraite', label: t.navbar.links.retreat },
-    { href: '#art-de-vivre', label: t.navbar.links.lifestyle },
+    { href: "#villa", label: t.navbar.links.villa },
+    { href: "#chambres", label: t.navbar.links.rooms },
+    { href: "#espaces", label: t.navbar.links.spaces },
+    { href: "#retraite", label: t.navbar.links.retreat },
+    { href: "#art-de-vivre", label: t.navbar.links.lifestyle },
   ];
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
+      if (e.key === "Escape") setMobileMenuOpen(false);
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const renderLanguageSwitcher = (className = '') => (
+  const renderLanguageSwitcher = (className = "") => (
     <div
       role="group"
       aria-label={t.navbar.languageLabel}
@@ -50,8 +50,8 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
             aria-pressed={isActive}
             className={`px-2.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap ${
               isActive
-                ? 'bg-[#141414] text-white'
-                : 'text-[#555553] hover:text-[#141414]'
+                ? "bg-[#141414] text-white"
+                : "text-[#555553] hover:text-[#141414]"
             }`}
           >
             {item.label}
@@ -99,12 +99,12 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
 
           {/* Zone 3: Language switcher + 1 primary action (+ mobile menu trigger on <lg) */}
           <div className="flex items-center gap-2 shrink-0">
-            {renderLanguageSwitcher('hidden sm:inline-flex')}
+            {renderLanguageSwitcher("hidden sm:inline-flex")}
 
             <button
               type="button"
               onClick={() => onOpenBooking()}
-              className="inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium transition-opacity duration-150 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414] whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium transition-opacity duration-150 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414] whitespace-nowrap shrink-0"
             >
               {t.navbar.cta}
             </button>
