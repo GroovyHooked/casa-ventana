@@ -1,5 +1,10 @@
 import CasaVentanaApp from '@/components/CasaVentanaApp';
+import { LanguageProvider } from '@/lib/i18n';
 
 export default function HomePage() {
-  return <CasaVentanaApp />;
+  return (
+    <LanguageProvider>
+      <CasaVentanaApp />
+    </LanguageProvider>
+  );
 }

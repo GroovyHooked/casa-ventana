@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { Users, Check } from 'lucide-react';
-import { ROOMS, type RoomItem } from '@/lib/villa-data';
+import { getRooms, type RoomItem } from '@/lib/villa-data';
+import { useLanguage } from '@/lib/i18n';
 import VillaImage from './VillaImage';
 
 interface RoomsSectionProps {
@@ -17,11 +18,13 @@ export default function RoomsSection({
   onOpenLightbox,
 }: RoomsSectionProps) {
   const [selectedView, setSelectedView] = useState<FilterKey>('all');
+  const { locale, t } = useLanguage();
+  const rooms = getRooms(locale);
 
   const activeRoom =
     selectedView === 'all'
       ? null
-      : ROOMS.find((room) => room.id === selectedView) ?? null;
+      : rooms.find((room) => room.id === selectedView) ?? null;
 
   return (
     <section id="chambres" className="py-16 lg:py-20 px-4 sm:px-6">
@@ -30,13 +33,13 @@ export default function RoomsSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
-              1 Suite Principale · 2 Chambres Supplémentaires · Indépendance
+              {t.roomsSection.eyebrow}
             </span>
             <h2 className="font-display text-3xl sm:text-5xl lg:text-[60px] lg:leading-[64px] tracking-[-1px] text-[#141414] text-balance">
-              Trois chambres pensées pour votre indépendance.
+              {t.roomsSection.title}
             </h2>
             <p className="text-base leading-[26px] text-[#555553] text-pretty">
-              Une chambre principale et deux chambres supplémentaires, chacune dotée d’une grande salle de bain avec grande douche, d’un frigidaire et de quoi faire son café ou son thé en toute liberté.
+              {t.roomsSection.description}
             </p>
           </div>
 
@@ -45,14 +48,14 @@ export default function RoomsSection({
             onClick={() => onOpenBooking()}
             className="inline-flex items-center justify-center rounded-full border border-[#D9D7D0] bg-transparent text-[#141414] px-5 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-white self-start lg:self-auto shrink-0 whitespace-nowrap"
           >
-            Réserver votre séjour
+            {t.roomsSection.cta}
           </button>
         </div>
 
         {/* Interactive Suite Filter / View Switcher */}
         <div
           role="tablist"
-          aria-label="Explorer les chambres"
+          aria-label={t.roomsSection.tablistAriaLabel}
           className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[#EFEEEA] border border-[#D9D7D0]/60 mb-10"
         >
           <button
@@ -66,9 +69,9 @@ export default function RoomsSection({
                 : 'text-[#555553] hover:text-[#141414]'
             }`}
           >
-            Toutes les suites
+            {t.roomsSection.allSuitesTab}
           </button>
-          {ROOMS.map((room) => (
+          {rooms.map((room) => (
             <button
               key={room.id}
               type="button"
@@ -89,7 +92,7 @@ export default function RoomsSection({
         {/* View 1: 3-Column Room Cards Grid */}
         {selectedView === 'all' && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {ROOMS.map((room) => (
+            {rooms.map((room) => (
               <article
                 key={room.id}
                 className="rounded-[24px] bg-white p-4 shadow-sm border border-[#D9D7D0]/50 flex flex-col justify-between gap-5 h-full transition-shadow duration-200 hover:shadow-md"
@@ -101,7 +104,7 @@ export default function RoomsSection({
                       alt={room.imageAlt}
                       sizes="(max-width: 768px) 100vw, 33vw"
                       onZoom={() => onOpenLightbox(room.image)}
-                      zoomLabel={`Agrandir ${room.name}`}
+                      zoomLabel={`${t.roomsSection.zoomPrefix} ${room.name}`}
                     />
                   </div>
 
@@ -132,17 +135,21 @@ export default function RoomsSection({
                 <footer className="px-2 pb-2 pt-3 border-t border-[#EFEEEA] flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => onOpenBooking(`Demande de disponibilité — ${room.name}`)}
+                    onClick={() =>
+                      onOpenBooking(
+                        `${t.roomsSection.bookingSubjectPrefix} ${room.name}`
+                      )
+                    }
                     className="inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity duration-150 whitespace-nowrap shrink-0"
                   >
-                    Vérifier les dates
+                    {t.roomsSection.checkDates}
                   </button>
                   <button
                     type="button"
                     onClick={() => setSelectedView(room.id)}
                     className="inline-flex items-center justify-center rounded-full border border-[#D9D7D0] bg-white text-[#141414] px-4 py-2 text-sm font-medium hover:bg-[#F2F1ED] transition-colors duration-150 whitespace-nowrap shrink-0"
                   >
-                    Détails
+                    {t.roomsSection.details}
                   </button>
                 </footer>
               </article>
@@ -150,7 +157,7 @@ export default function RoomsSection({
           </div>
         )}
 
-        {/* View 2: Focused Suite Editorial Spotlight (from Stitch Page 2) */}
+        {/* View 2: Focused Suite Editorial Spotlight */}
         {activeRoom && (
           <div className="rounded-[28px] bg-white border border-[#D9D7D0]/60 p-6 sm:p-10 shadow-sm">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
@@ -161,7 +168,7 @@ export default function RoomsSection({
                     alt={activeRoom.imageAlt}
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     onZoom={() => onOpenLightbox(activeRoom.image)}
-                    zoomLabel={`Agrandir ${activeRoom.name}`}
+                    zoomLabel={`${t.roomsSection.zoomPrefix} ${activeRoom.name}`}
                   />
                 </div>
               </div>
@@ -179,7 +186,6 @@ export default function RoomsSection({
                   {activeRoom.longDescription}
                 </p>
 
-                {/* Clean editorial spec list (zero pill clutter) */}
                 <ul className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#EFEEEA]">
                   {activeRoom.specs.map((spec) => (
                     <li
@@ -199,18 +205,20 @@ export default function RoomsSection({
                   <button
                     type="button"
                     onClick={() =>
-                      onOpenBooking(`Demande de disponibilité — ${activeRoom.name}`)
+                      onOpenBooking(
+                        `${t.roomsSection.bookingSubjectPrefix} ${activeRoom.name}`
+                      )
                     }
                     className="inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-6 py-3 text-sm font-medium transition-opacity duration-150 hover:opacity-90 whitespace-nowrap"
                   >
-                    Réserver votre séjour
+                    {t.roomsSection.cta}
                   </button>
                   <button
                     type="button"
                     onClick={() => setSelectedView('all')}
                     className="inline-flex items-center justify-center rounded-full border border-[#D9D7D0] bg-transparent text-[#141414] px-5 py-3 text-sm font-medium transition-colors duration-150 hover:bg-[#F2F1ED] whitespace-nowrap"
                   >
-                    Voir les 3 chambres
+                    {t.roomsSection.viewAllRooms}
                   </button>
                 </div>
               </div>
