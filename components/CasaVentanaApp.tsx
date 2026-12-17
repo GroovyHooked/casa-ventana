@@ -61,13 +61,13 @@ export default function CasaVentanaApp() {
             >
               <div className="absolute inset-0">
                 <VillaImage
-                  src="/images/gallery/villa-crepuscule-piscine.jpg"
+                  src="/images/gallery/villa-crepuscule-jardin.jpg"
                   alt={t.hero.imageAlt}
                   priority
                   sizes="(max-width: 1280px) 100vw, 1280px"
                   onZoom={() =>
                     setLightboxSrc(
-                      "/images/gallery/villa-crepuscule-piscine.jpg",
+                      "/images/gallery/villa-crepuscule-jardin.jpg",
                     )
                   }
                   zoomLabel={t.hero.imageZoomLabel}
