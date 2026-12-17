@@ -18,18 +18,18 @@ const instrumentSans = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Casa Ventana — Villa privée à Matapalo, Puntarenas',
+  title: 'Finca Ventanas — Villa privée à Matapalo, Puntarenas',
   description:
-    "Nichée entre l'océan Pacifique et la forêt tropicale de Puntarenas, Casa Ventana est un refuge lumineux pour 6 voyageurs avec piscine à débordement.",
+    "Nichée entre l'océan Pacifique et la forêt tropicale de Puntarenas, Finca Ventanas est un refuge lumineux pour 6 voyageurs avec piscine à débordement.",
   openGraph: {
-    title: 'Casa Ventana — Villa privée à Matapalo, Puntarenas',
+    title: 'Finca Ventanas — Villa privée à Matapalo, Puntarenas',
     description:
       "Villa privée d'exception au Costa Rica pour 6 voyageurs, 3 chambres et piscine à débordement face au Pacifique.",
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Casa Ventana — Villa privée à Matapalo, Puntarenas',
+    title: 'Finca Ventanas — Villa privée à Matapalo, Puntarenas',
     description:
       "Villa privée d'exception au Costa Rica pour 6 voyageurs, 3 chambres et piscine à débordement face au Pacifique.",
   },

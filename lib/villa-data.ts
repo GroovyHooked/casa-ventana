@@ -91,7 +91,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
       shortDescription:
         'Chambre principale spacieuse face à l’océan avec grande salle de bain, grande douche, frigidaire et coin café/thé.',
       longDescription:
-        'La chambre principale de Casa Ventana s’ouvre face à l’océan Pacifique dans une brise permanente. Elle dispose d’une grande salle de bain avec grande douche, d’un frigidaire privé et de tout le nécessaire pour préparer votre café ou votre thé en toute indépendance.',
+        'La chambre principale de Finca Ventanas s’ouvre face à l’océan Pacifique dans une brise permanente. Elle dispose d’une grande salle de bain avec grande douche, d’un frigidaire privé et de tout le nécessaire pour préparer votre café ou votre thé en toute indépendance.',
       capacity: '2 voyageurs',
       surface: '42 m²',
       bedding: 'Lit King-size en teck',
@@ -103,7 +103,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
         'Brise naturelle & vue océan',
       ],
       image: '/images/gallery/suite-etage-vue-ocean.jpg',
-      imageAlt: 'Suite Principale de Casa Ventana avec lit king-size en teck et vue sur l’océan',
+      imageAlt: 'Suite Principale de Finca Ventanas avec lit king-size en teck et vue sur l’océan',
     },
     {
       id: 'chambre-canopee',
@@ -162,7 +162,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
       shortDescription:
         'Spacious ocean-facing primary suite with a large bathroom, walk-in shower, private fridge, and coffee/tea station.',
       longDescription:
-        'Casa Ventana’s primary suite opens directly toward the Pacific Ocean in a constant natural breeze. It features a spacious bathroom with a large walk-in shower, a private fridge, and everything needed to prepare coffee or tea in complete independence.',
+        'Finca Ventanas’s primary suite opens directly toward the Pacific Ocean in a constant natural breeze. It features a spacious bathroom with a large walk-in shower, a private fridge, and everything needed to prepare coffee or tea in complete independence.',
       capacity: '2 guests',
       surface: '42 m²',
       bedding: 'Teak King-size bed',
@@ -174,7 +174,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
         'Natural breeze & ocean view',
       ],
       image: '/images/gallery/suite-etage-vue-ocean.jpg',
-      imageAlt: 'Casa Ventana Primary Suite with teak king-size bed and ocean view',
+      imageAlt: 'Finca Ventanas Primary Suite with teak king-size bed and ocean view',
     },
     {
       id: 'chambre-canopee',
@@ -425,12 +425,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'exterieurs',
     orientation: 'landscape',
     fr: {
-      alt: 'Façade de Casa Ventana au crépuscule avec piscine à débordement et transats',
+      alt: 'Façade de Finca Ventanas au crépuscule avec piscine à débordement et transats',
       title: 'La villa au crépuscule',
       subtitle: 'Piscine à débordement et façade illuminée face au jardin',
     },
     en: {
-      alt: 'Casa Ventana facade at dusk with infinity pool and loungers',
+      alt: 'Finca Ventanas facade at dusk with infinity pool and loungers',
       title: 'The villa at dusk',
       subtitle: 'Infinity pool and illuminated facade facing the garden',
     },
@@ -440,12 +440,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'exterieurs',
     orientation: 'landscape',
     fr: {
-      alt: 'Vue d’ensemble en plein jour de Casa Ventana, du rancho, de la casita et de la piscine',
+      alt: 'Vue d’ensemble en plein jour de Finca Ventanas, du rancho, de la casita et de la piscine',
       title: 'Vue d’ensemble en plein jour',
       subtitle: 'Villa principale, pavillon invité, rancho et bassin à débordement',
     },
     en: {
-      alt: 'Full daytime view of Casa Ventana, rancho, casita, and pool',
+      alt: 'Full daytime view of Finca Ventanas, rancho, casita, and pool',
       title: 'Daytime overview',
       subtitle: 'Main villa, guest pavilion, rancho, and infinity pool',
     },
@@ -455,12 +455,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'exterieurs',
     orientation: 'landscape',
     fr: {
-      alt: 'Casa Ventana et son jardin tropical à la tombée du jour avec le rancho éclairé',
+      alt: 'Finca Ventanas et son jardin tropical à la tombée du jour avec le rancho éclairé',
       title: 'Jardin tropical & Rancho',
       subtitle: 'Espace barbecue et détente sous toit de palme à l’heure bleue',
     },
     en: {
-      alt: 'Casa Ventana and its tropical garden at twilight with lit rancho',
+      alt: 'Finca Ventanas and its tropical garden at twilight with lit rancho',
       title: 'Tropical garden & Rancho',
       subtitle: 'Barbecue and lounge area under a palm roof at blue hour',
     },
@@ -470,12 +470,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'exterieurs',
     orientation: 'landscape',
     fr: {
-      alt: 'Entrée sous grande palapa en bois et végétation tropicale à Casa Ventana',
+      alt: 'Entrée sous grande palapa en bois et végétation tropicale à Finca Ventanas',
       title: 'Arrivée sous la palapa',
       subtitle: 'Charpente en bois tropical et suspensions tressées',
     },
     en: {
-      alt: 'Entrance under a grand wooden palapa and tropical foliage at Casa Ventana',
+      alt: 'Entrance under a grand wooden palapa and tropical foliage at Finca Ventanas',
       title: 'Arrival beneath the palapa',
       subtitle: 'Tropical timber framing and woven pendant lights',
     },
@@ -590,12 +590,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'domaine',
     orientation: 'landscape',
     fr: {
-      alt: 'Vue aérienne du domaine de Casa Ventana au crépuscule au cœur de la jungle',
+      alt: 'Vue aérienne du domaine de Finca Ventanas au crépuscule au cœur de la jungle',
       title: 'Le domaine vu du ciel',
       subtitle: 'Architecture intégrée dans la forêt tropicale de Matapalo',
     },
     en: {
-      alt: 'Aerial view of the Casa Ventana estate at dusk in the heart of the jungle',
+      alt: 'Aerial view of the Finca Ventanas estate at dusk in the heart of the jungle',
       title: 'The estate from above',
       subtitle: 'Architecture woven into the rainforest of Matapalo',
     },
@@ -620,12 +620,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'domaine',
     orientation: 'landscape',
     fr: {
-      alt: 'Vue aérienne des collines brumeuses de Puntarenas surplombant Casa Ventana',
+      alt: 'Vue aérienne des collines brumeuses de Puntarenas surplombant Finca Ventanas',
       title: 'Dans la canopée de Puntarenas',
       subtitle: 'Brume matinale sur les reliefs boisés entourant la propriété',
     },
     en: {
-      alt: 'Aerial view of misty Puntarenas hills overlooking Casa Ventana',
+      alt: 'Aerial view of misty Puntarenas hills overlooking Finca Ventanas',
       title: 'In the Puntarenas canopy',
       subtitle: 'Morning mist over the forested ridges surrounding the property',
     },
@@ -815,12 +815,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'domaine',
     orientation: 'landscape',
     fr: {
-      alt: 'Vue aérienne frontale de Casa Ventana en plein jour avec piscine, rancho et casita',
+      alt: 'Vue aérienne frontale de Finca Ventanas en plein jour avec piscine, rancho et casita',
       title: 'Architecture vue du ciel',
       subtitle: 'Symétrie de la villa principale, du rancho et de la piscine',
     },
     en: {
-      alt: 'Frontal aerial view of Casa Ventana by day with pool, rancho, and casita',
+      alt: 'Frontal aerial view of Finca Ventanas by day with pool, rancho, and casita',
       title: 'Architecture from above',
       subtitle: 'Symmetry of the main villa, rancho, and swimming pool',
     },
@@ -830,12 +830,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'domaine',
     orientation: 'landscape',
     fr: {
-      alt: 'Vue aérienne de trois quarts du domaine de Casa Ventana entouré par la forêt tropicale',
+      alt: 'Vue aérienne de trois quarts du domaine de Finca Ventanas entouré par la forêt tropicale',
       title: 'Le domaine en plein soleil',
       subtitle: 'Espaces extérieurs, bassin à débordement et jardins arborés',
     },
     en: {
-      alt: 'Three-quarter aerial view of the Casa Ventana estate surrounded by rainforest',
+      alt: 'Three-quarter aerial view of the Finca Ventanas estate surrounded by rainforest',
       title: 'The estate in full sun',
       subtitle: 'Outdoor living areas, infinity pool, and landscaped grounds',
     },
@@ -845,12 +845,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'domaine',
     orientation: 'landscape',
     fr: {
-      alt: 'Vue aérienne haute altitude montrant Casa Ventana entre jungle dense et océan Pacifique',
+      alt: 'Vue aérienne haute altitude montrant Finca Ventanas entre jungle dense et océan Pacifique',
       title: 'Entre jungle et Pacifique',
       subtitle: 'Situation privilégiée à quelques minutes de Playa Matapalo',
     },
     en: {
-      alt: 'High-altitude aerial view showing Casa Ventana between dense jungle and Pacific Ocean',
+      alt: 'High-altitude aerial view showing Finca Ventanas between dense jungle and Pacific Ocean',
       title: 'Between jungle and Pacific',
       subtitle: 'Prime setting just minutes from Playa Matapalo',
     },

@@ -134,7 +134,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   const recipientEmail = process.env.BOOKING_RECIPIENT_EMAIL;
   const fromEmail =
-    process.env.BOOKING_FROM_EMAIL || 'Casa Ventana <onboarding@resend.dev>';
+    process.env.BOOKING_FROM_EMAIL || 'Finca Ventanas <onboarding@resend.dev>';
 
   if (!apiKey || !recipientEmail) {
     console.error(
@@ -153,10 +153,10 @@ export async function POST(request: Request) {
   const formattedRate = `${stay.rate.toLocaleString('fr-FR')} $ / nuit`;
   const optionLabels = options.map((opt) => OPTION_LABELS[opt]);
 
-  const subject = `[Casa Ventana] Demande ${reference} — ${name} (${arrival} → ${departure})`;
+  const subject = `[Finca Ventanas] Demande ${reference} — ${name} (${arrival} → ${departure})`;
 
   const textBody = [
-    `Nouvelle demande de disponibilité — Casa Ventana`,
+    `Nouvelle demande de disponibilité — Finca Ventanas`,
     `Référence : ${reference}`,
     ``,
     `Client`,
@@ -207,7 +207,7 @@ export async function POST(request: Request) {
       <tr>
         <td style="padding:28px 32px 20px;border-bottom:1px solid #EFEEEA;">
           <p style="margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#795900;">
-            Casa Ventana · Référence ${escapeHtml(reference)}
+            Finca Ventanas · Référence ${escapeHtml(reference)}
           </p>
           <h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:600;color:#141414;">
             Nouvelle demande de disponibilité
@@ -274,7 +274,7 @@ export async function POST(request: Request) {
           </div>
 
           <div style="text-align:center;padding-top:4px;">
-            <a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: Casa Ventana — Disponibilité (${reference})`)}" style="display:inline-block;background:#141414;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;">
+            <a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: Finca Ventanas — Disponibilité (${reference})`)}" style="display:inline-block;background:#141414;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;">
               Répondre à ${safeName}
             </a>
           </div>

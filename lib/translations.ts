@@ -194,9 +194,9 @@ export interface Translations {
 export const TRANSLATIONS: Record<Locale, Translations> = {
   fr: {
     meta: {
-      title: 'Casa Ventana — Villa privée à Matapalo, Puntarenas',
+      title: 'Finca Ventanas — Villa privée à Matapalo, Puntarenas',
       description:
-        "Nichée entre l'océan Pacifique et la forêt tropicale de Puntarenas, Casa Ventana est un refuge lumineux pour 6 voyageurs avec piscine à débordement.",
+        "Nichée entre l'océan Pacifique et la forêt tropicale de Puntarenas, Finca Ventanas est un refuge lumineux pour 6 voyageurs avec piscine à débordement.",
     },
     navbar: {
       announcement:
@@ -219,27 +219,27 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       locationTag: 'Matapalo · Puntarenas · Costa Rica',
       title: 'Trouvez votre lieu de calme au monde.',
       subtitle:
-        'Immergée dans la forêt tropicale de Matapalo à 5–10 minutes des premières plages, Casa Ventana offre une vue sur l’océan, une piscine privée et une brise naturelle permanente.',
+        'Immergée dans la forêt tropicale de Matapalo à 5–10 minutes des premières plages, Finca Ventanas offre une vue sur l’océan, une piscine privée et une brise naturelle permanente.',
       ctaPrimary: 'Vérifier la disponibilité',
       ctaSecondary: 'Découvrir la villa',
       imageAlt:
-        'Vue extérieure de Casa Ventana au crépuscule avec piscine à débordement et forêt tropicale',
-      imageZoomLabel: 'Agrandir la vue de Casa Ventana',
+        'Vue extérieure de Finca Ventanas au crépuscule avec piscine à débordement et forêt tropicale',
+      imageZoomLabel: 'Agrandir la vue de Finca Ventanas',
     },
     villaSection: {
       eyebrow: 'La Villa · Matapalo, Puntarenas',
       title: 'Immergée dans la forêt tropicale, face à l’océan.',
       description:
-        'Située à Matapalo dans la province de Puntarenas, juste à côté d’un parc protégé, Casa Ventana allie vue sur l’océan, piscine et nature intacte. Une petite brise constante traverse la maison pour ne jamais avoir chaud, tandis que depuis la terrasse vous observez toucans, singes, pizotes et perroquets.',
+        'Située à Matapalo dans la province de Puntarenas, juste à côté d’un parc protégé, Finca Ventanas allie vue sur l’océan, piscine et nature intacte. Une petite brise constante traverse la maison pour ne jamais avoir chaud, tandis que depuis la terrasse vous observez toucans, singes, pizotes et perroquets.',
       highlights: [
         'Panneaux solaires autonomes',
         'Eau de puits extrêmement pure',
         'Plages à 5–10 min en voiture',
       ],
-      cta: 'Explorer Casa Ventana',
+      cta: 'Explorer Finca Ventanas',
       imageAlt:
-        "Perspective traversante depuis l'entrée de Casa Ventana vers l'océan Pacifique",
-      imageZoomLabel: 'Agrandir la vue traversante de Casa Ventana',
+        "Perspective traversante depuis l'entrée de Finca Ventanas vers l'océan Pacifique",
+      imageZoomLabel: 'Agrandir la vue traversante de Finca Ventanas',
     },
     roomsSection: {
       eyebrow: '1 Suite Principale · 2 Chambres Supplémentaires · Indépendance',
@@ -279,7 +279,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       description:
         'Lumière du matin sur la canopée, architecture ouverte sur le Pacifique et détails façonnés en bois précieux.',
       tablistAriaLabel: 'Filtrer la galerie par thème',
-      carouselAriaLabel: 'Visionneuse de la galerie photo Casa Ventana',
+      carouselAriaLabel: 'Visionneuse de la galerie photo Finca Ventanas',
       thumbnailsAriaLabel: 'Miniatures de la galerie',
       prevPhoto: 'Photographie précédente',
       nextPhoto: 'Photographie suivante',
@@ -306,7 +306,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       cta: 'Réserver votre séjour',
       bookingSubject: 'Séjour avec service de chef privé',
       imageAlt:
-        'Table en teck dressée avec fruits tropicaux devant la cuisine ouverte de Casa Ventana',
+        'Table en teck dressée avec fruits tropicaux devant la cuisine ouverte de Finca Ventanas',
       imageZoomLabel: 'Agrandir la table et la cuisine ouverte',
       cardTitle: 'Au fil du jour',
     },
@@ -314,7 +314,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: 'Location privative entière',
       title: 'La villa entière, rien que pour vous.',
       description:
-        'Casa Ventana se loue exclusivement dans son intégralité : 1 chambre principale et 2 chambres supplémentaires indépendantes (grande salle de bain avec grande douche, frigidaire, café et thé) à Matapalo, Puntarenas.',
+        'Finca Ventanas se loue exclusivement dans son intégralité : 1 chambre principale et 2 chambres supplémentaires indépendantes (grande salle de bain avec grande douche, frigidaire, café et thé) à Matapalo, Puntarenas.',
       cta: 'Vérifier la disponibilité',
       perNight: '/ nuit',
       locationCard: {
@@ -343,7 +343,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       discoverHeading: 'Découvrir',
       galleryLink: 'Galerie photo',
       availabilityButton: 'Disponibilités',
-      copyright: '© 2026 Casa Ventana. Tous droits réservés.',
+      copyright: '© 2026 Finca Ventanas. Tous droits réservés.',
       privacy: 'Politique de confidentialité',
       terms: 'Conditions générales',
     },
@@ -392,7 +392,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         title: 'Demande transmise',
         messageBeforeName: 'Merci',
         messageAfterName:
-          '. Notre conciergerie à Matapalo vous confirmera les disponibilités de Casa Ventana à',
+          '. Notre conciergerie à Matapalo vous confirmera les disponibilités de Finca Ventanas à',
         messageAfterEmail: 'sous 24 heures.',
         stayLabel: 'Séjour',
         nightsUnit: 'nuits',
@@ -407,16 +407,16 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       nextAriaLabel: 'Photographie suivante',
     },
     legalModal: {
-      eyebrow: 'Casa Ventana · Matapalo',
+      eyebrow: 'Finca Ventanas · Matapalo',
       privacyTitle: 'Politique de confidentialité',
       termsTitle: 'Conditions générales',
       closeAriaLabel: 'Fermer',
       privacyParagraphs: [
-        'Les informations saisies dans le formulaire de disponibilité (nom, adresse email, dates souhaitées et préférences de séjour) sont utilisées exclusivement par la conciergerie de Casa Ventana pour préparer votre séjour à Matapalo.',
+        'Les informations saisies dans le formulaire de disponibilité (nom, adresse email, dates souhaitées et préférences de séjour) sont utilisées exclusivement par la conciergerie de Finca Ventanas pour préparer votre séjour à Matapalo.',
         'Aucune donnée personnelle n’est cédée à des tiers. Vous pouvez demander la suppression de vos échanges à tout moment en écrivant à',
       ],
       termsParagraphs: [
-        'Casa Ventana est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (3 chambres privatives). Le séjour minimum est de 3 nuits en Saison Verte et de 5 nuits en Haute Saison.',
+        'Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (3 chambres privatives). Le séjour minimum est de 3 nuits en Saison Verte et de 5 nuits en Haute Saison.',
         'Les tarifs incluent le ménage quotidien, le linge de maison en lin biologique, l’entretien de la piscine à débordement et l’accompagnement de notre conciergerie locale à Puntarenas.',
       ],
       acknowledge: 'Compris',
@@ -428,9 +428,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
 
   en: {
     meta: {
-      title: 'Casa Ventana — Private Villa in Matapalo, Puntarenas',
+      title: 'Finca Ventanas — Private Villa in Matapalo, Puntarenas',
       description:
-        'Nestled between the Pacific Ocean and the rainforest of Puntarenas, Casa Ventana is a sunlit sanctuary for up to 6 guests with an infinity pool.',
+        'Nestled between the Pacific Ocean and the rainforest of Puntarenas, Finca Ventanas is a sunlit sanctuary for up to 6 guests with an infinity pool.',
     },
     navbar: {
       announcement:
@@ -453,27 +453,27 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       locationTag: 'Matapalo · Puntarenas · Costa Rica',
       title: 'Find your quiet place in the world.',
       subtitle:
-        'Immersed in the rainforest of Matapalo just 5–10 minutes from the nearest beaches, Casa Ventana offers ocean views, a private pool, and a constant natural breeze.',
+        'Immersed in the rainforest of Matapalo just 5–10 minutes from the nearest beaches, Finca Ventanas offers ocean views, a private pool, and a constant natural breeze.',
       ctaPrimary: 'Check availability',
       ctaSecondary: 'Discover the villa',
       imageAlt:
-        'Exterior view of Casa Ventana at dusk with infinity pool and tropical rainforest',
-      imageZoomLabel: 'Enlarge view of Casa Ventana',
+        'Exterior view of Finca Ventanas at dusk with infinity pool and tropical rainforest',
+      imageZoomLabel: 'Enlarge view of Finca Ventanas',
     },
     villaSection: {
       eyebrow: 'The Villa · Matapalo, Puntarenas',
       title: 'Immersed in the rainforest, facing the ocean.',
       description:
-        'Located in Matapalo in the province of Puntarenas, right next to a protected reserve, Casa Ventana blends ocean views, a private pool, and untouched nature. A gentle constant breeze flows through the house so it never feels hot, while from the terrace you can spot toucans, monkeys, coatis, and parrots.',
+        'Located in Matapalo in the province of Puntarenas, right next to a protected reserve, Finca Ventanas blends ocean views, a private pool, and untouched nature. A gentle constant breeze flows through the house so it never feels hot, while from the terrace you can spot toucans, monkeys, coatis, and parrots.',
       highlights: [
         'Off-grid solar panels',
         'Ultra-pure well water',
         'Beaches 5–10 min by car',
       ],
-      cta: 'Explore Casa Ventana',
+      cta: 'Explore Finca Ventanas',
       imageAlt:
-        'Through-view from the entrance of Casa Ventana toward the Pacific Ocean',
-      imageZoomLabel: 'Enlarge through-view of Casa Ventana',
+        'Through-view from the entrance of Finca Ventanas toward the Pacific Ocean',
+      imageZoomLabel: 'Enlarge through-view of Finca Ventanas',
     },
     roomsSection: {
       eyebrow: '1 Primary Suite · 2 Additional Bedrooms · Independence',
@@ -513,7 +513,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       description:
         'Morning light over the canopy, open architecture facing the Pacific, and handcrafted details in precious hardwoods.',
       tablistAriaLabel: 'Filter gallery by theme',
-      carouselAriaLabel: 'Casa Ventana photo gallery viewer',
+      carouselAriaLabel: 'Finca Ventanas photo gallery viewer',
       thumbnailsAriaLabel: 'Gallery thumbnails',
       prevPhoto: 'Previous photo',
       nextPhoto: 'Next photo',
@@ -540,7 +540,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       cta: 'Book your stay',
       bookingSubject: 'Stay with private chef service',
       imageAlt:
-        'Teak dining table set with tropical fruit in front of Casa Ventana’s open kitchen',
+        'Teak dining table set with tropical fruit in front of Finca Ventanas’s open kitchen',
       imageZoomLabel: 'Enlarge dining table and open kitchen',
       cardTitle: 'Through the day',
     },
@@ -548,7 +548,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: 'Full Private Rental',
       title: 'The entire villa, exclusively yours.',
       description:
-        'Casa Ventana is rented exclusively as a whole property: 1 primary suite and 2 independent additional bedrooms (spacious bathroom with large shower, private fridge, coffee and tea) in Matapalo, Puntarenas.',
+        'Finca Ventanas is rented exclusively as a whole property: 1 primary suite and 2 independent additional bedrooms (spacious bathroom with large shower, private fridge, coffee and tea) in Matapalo, Puntarenas.',
       cta: 'Check availability',
       perNight: '/ night',
       locationCard: {
@@ -577,7 +577,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       discoverHeading: 'Discover',
       galleryLink: 'Photo gallery',
       availabilityButton: 'Availability',
-      copyright: '© 2026 Casa Ventana. All rights reserved.',
+      copyright: '© 2026 Finca Ventanas. All rights reserved.',
       privacy: 'Privacy Policy',
       terms: 'Terms & Conditions',
     },
@@ -625,7 +625,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         title: 'Request received',
         messageBeforeName: 'Thank you',
         messageAfterName:
-          '. Our concierge in Matapalo will confirm Casa Ventana’s availability to',
+          '. Our concierge in Matapalo will confirm Finca Ventanas’s availability to',
         messageAfterEmail: 'within 24 hours.',
         stayLabel: 'Stay',
         nightsUnit: 'nights',
@@ -640,16 +640,16 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       nextAriaLabel: 'Next photo',
     },
     legalModal: {
-      eyebrow: 'Casa Ventana · Matapalo',
+      eyebrow: 'Finca Ventanas · Matapalo',
       privacyTitle: 'Privacy Policy',
       termsTitle: 'Terms & Conditions',
       closeAriaLabel: 'Close',
       privacyParagraphs: [
-        'Information entered in the availability form (name, email address, preferred dates, and stay preferences) is used exclusively by Casa Ventana’s concierge team to prepare your stay in Matapalo.',
+        'Information entered in the availability form (name, email address, preferred dates, and stay preferences) is used exclusively by Finca Ventanas’s concierge team to prepare your stay in Matapalo.',
         'No personal data is shared with third parties. You may request deletion of your correspondence at any time by writing to',
       ],
       termsParagraphs: [
-        'Casa Ventana is rented exclusively in its entirety for a maximum of 6 guests (3 private bedrooms). The minimum stay is 3 nights in Green Season and 5 nights in High Season.',
+        'Finca Ventanas is rented exclusively in its entirety for a maximum of 6 guests (3 private bedrooms). The minimum stay is 3 nights in Green Season and 5 nights in High Season.',
         'Rates include daily housekeeping, organic linen bedding, infinity pool maintenance, and support from our local concierge team in Puntarenas.',
       ],
       acknowledge: 'Got it',
