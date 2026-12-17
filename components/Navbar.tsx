@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: '#villa', label: 'La Villa' },
   { href: '#chambres', label: 'Chambres' },
   { href: '#espaces', label: 'Espaces' },
-  { href: '#retraite', label: 'Retraite' },
+  { href: '#retraite', label: 'Nature & Climat' },
   { href: '#art-de-vivre', label: 'Art de vivre' },
 ];
 
@@ -31,7 +31,7 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
       {/* Top Announcement Strip */}
       <div className="w-full bg-[#141414] text-white py-2 px-4">
         <p className="max-w-7xl mx-auto text-center text-[13px] leading-5 text-white/90">
-          Un séjour au rythme doux vous attend à Matapalo, Puntarenas.
+          Matapalo, Puntarenas · Villa vue océan & piscine au cœur de la forêt tropicale du Costa Rica.
         </p>
       </div>
 

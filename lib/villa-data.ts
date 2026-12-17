@@ -27,66 +27,81 @@ export interface GalleryPhoto {
 }
 
 export const VILLA_STATS = [
-  { label: 'Chambres privatives', value: '03', detail: 'Suites indépendantes' },
-  { label: 'Capacité d’accueil', value: '06', detail: 'Voyageurs maximum' },
-  { label: 'Piscine à débordement', value: '14 m', detail: 'Face à l’océan Pacifique' },
-  { label: 'Localisation', value: 'Matapalo', detail: 'Puntarenas, Costa Rica' },
+  { label: 'Chambres indépendantes', value: '03', detail: '1 principale · 2 supplémentaires' },
+  { label: 'Premières plages', value: '5–10 min', detail: 'En voiture · Vue océan & piscine' },
+  { label: 'Énergie & Eau', value: '100 %', detail: 'Panneaux solaires & eau de puits pure' },
+  { label: 'Localisation', value: 'Matapalo', detail: 'Puntarenas · Parc protégé voisin' },
 ];
 
 export const ROOMS: RoomItem[] = [
   {
     id: 'suite-ocean',
-    indexLabel: 'Chambre 01',
-    levelLabel: 'Niveau supérieur · Vue mer panoramique',
-    name: 'Suite Océan',
-    viewLabel: 'Vue mer panoramique',
+    indexLabel: 'Chambre principale',
+    levelLabel: 'Vue océan · Grande salle de bain & indépendance',
+    name: 'Suite Principale',
+    viewLabel: 'Vue océan',
     shortDescription:
-      'Une suite lumineuse ouverte sur une terrasse privée face aux vagues du Pacifique.',
+      'Chambre principale spacieuse face à l’océan avec grande salle de bain, grande douche, frigidaire et coin café/thé.',
     longDescription:
-      'Ouverte sur une vaste terrasse privée face au Pacifique, la Suite Océan conjugue lit king-size en teck, brise marine et salle de bain minérale à ciel ouvert.',
+      'La chambre principale de Casa Ventana s’ouvre face à l’océan Pacifique dans une brise permanente. Elle dispose d’une grande salle de bain avec grande douche, d’un frigidaire privé et de tout le nécessaire pour préparer votre café ou votre thé en toute indépendance.',
     capacity: '2 voyageurs',
     surface: '42 m²',
     bedding: 'Lit King-size en teck',
-    highlight: 'Douche extérieure minérale',
-    specs: ['Lit King-size', '42 m² · 2 voyageurs', 'Terrasse privée', 'Douche extérieure'],
+    highlight: 'Grande douche · Frigidaire · Café/Thé',
+    specs: [
+      'Grande salle de bain & grande douche',
+      'Frigidaire privé',
+      'Coin café & thé indépendant',
+      'Brise naturelle & vue océan',
+    ],
     image: '/images/gallery/suite-etage-vue-ocean.jpg',
-    imageAlt: 'Suite Océan à l’étage avec lit king-size en teck et balcon face au Pacifique',
+    imageAlt: 'Suite Principale de Casa Ventana avec lit king-size en teck et vue sur l’océan',
   },
   {
     id: 'chambre-canopee',
-    indexLabel: 'Chambre 02',
-    levelLabel: 'Côté forêt tropicale · Immersion jungle',
+    indexLabel: 'Chambre supplémentaire 01',
+    levelLabel: 'Côté forêt tropicale · Parc protégé voisin',
     name: 'Chambre Canopée',
     viewLabel: 'Forêt tropicale',
     shortDescription:
-      'Entourée par la forêt tropicale, entre bois précieux et lumière filtrée par les palmes.',
+      'Chambre supplémentaire immergée dans la forêt tropicale avec grande salle de bain, grande douche, frigidaire et coin café/thé.',
     longDescription:
-      "Baignée d'une lumière douce filtrée par les palmes, cette chambre enveloppante offre une vue directe sur la forêt tropicale et le chant matinal des toucans.",
+      'Immergée dans la forêt tropicale à la lisière du parc protégé, cette chambre supplémentaire offre une indépendance complète grâce à sa grande salle de bain avec grande douche, son frigidaire et son espace café et thé, bercée par une brise constante.',
     capacity: '2 voyageurs',
     surface: '34 m²',
     bedding: 'Lit Queen-size en cèdre',
-    highlight: 'Terrasse ombragée',
-    specs: ['Lit Queen-size', '34 m² · 2 voyageurs', 'Terrasse ombragée', 'Brise naturelle'],
+    highlight: 'Grande douche · Frigidaire · Café/Thé',
+    specs: [
+      'Grande salle de bain & grande douche',
+      'Frigidaire privé',
+      'Coin café & thé indépendant',
+      'Observation toucans & singes',
+    ],
     image: '/images/gallery/chambre-principale-jour.jpg',
     imageAlt: 'Chambre Canopée entourée par la forêt tropicale de Matapalo',
   },
   {
     id: 'pavillon-piscine',
-    indexLabel: 'Chambre 03',
-    levelLabel: 'Bord de piscine · Accès direct',
+    indexLabel: 'Chambre supplémentaire 02',
+    levelLabel: 'Bord de piscine · Accès indépendant',
     name: 'Pavillon Piscine',
-    viewLabel: 'Piscine privée',
+    viewLabel: 'Piscine & Océan',
     shortDescription:
-      'Accès direct à la piscine à débordement et au deck en teck ombragé face au jardin.',
+      'Seconde chambre supplémentaire au bord de la piscine avec grande salle de bain, grande douche, frigidaire et coin café/thé.',
     longDescription:
-      "De plain-pied sur le deck en teck, le Pavillon Piscine permet de plonger dans le bassin à débordement dès le réveil, à l'abri d'une végétation luxuriante.",
+      'De plain-pied face à la piscine et à l’océan, cette seconde chambre supplémentaire garantit une parfaite autonomie : grande salle de bain avec grande douche, frigidaire privé et tout le nécessaire pour le café ou le thé dès le réveil.',
     capacity: '2 voyageurs',
     surface: '38 m²',
     bedding: 'King ou 2 lits simples',
-    highlight: 'Deck en teck privatif',
-    specs: ['King ou 2 lits simples', '38 m² · 2 voyageurs', 'Accès direct piscine', 'Deck en teck'],
+    highlight: 'Grande douche · Frigidaire · Café/Thé',
+    specs: [
+      'Grande salle de bain & grande douche',
+      'Frigidaire privé',
+      'Coin café & thé indépendant',
+      'Accès direct piscine',
+    ],
     image: '/images/gallery/suite-principale-vue-mer-terrasse.jpg',
-    imageAlt: 'Pavillon Piscine avec accès direct au deck en teck et bassin à débordement',
+    imageAlt: 'Pavillon Piscine avec accès direct au deck en teck et à la piscine face à l’océan',
   },
 ];
 
@@ -94,20 +109,20 @@ export const COMMON_SPACES = [
   {
     id: 'grand-salon',
     number: '01',
-    title: 'Grand Salon Ouvert',
-    dimensions: '85 m² · Ventilation transversale',
+    title: 'Grand Salon Traversant',
+    dimensions: '85 m² · Brise permanente',
     description:
-      "Salon ventilé naturellement, grande table en bois massif et cuisine équipée ouverte sur l'horizon.",
+      'Salon ouvert parcouru par une petite brise constante pour ne jamais avoir chaud, avec cuisine équipée et vue sur la canopée.',
     image: '/images/gallery/grand-salon-canape-lin.jpg',
     imageAlt: 'Grand salon ouvert en lin et teck avec salle à manger et vue sur le jardin',
   },
   {
     id: 'piscine-debordement',
     number: '02',
-    title: 'Piscine à Débordement',
-    dimensions: '14 m × 4 m · Eau salée',
+    title: 'Piscine & Vue Océan',
+    dimensions: '14 m × 4 m · Face au Pacifique',
     description:
-      'Bassin de 14 mètres face à la mer, bains de soleil en teck et douche extérieure sous les palmiers.',
+      'Piscine avec vue sur l’océan, transats en teck et poste d’observation privilégié sur les toucans, singes, pizotes et perroquets.',
     image: '/images/gallery/piscine-horizon-pacifique.jpg',
     imageAlt: 'Piscine à débordement et terrasse en teck face à l’océan Pacifique',
   },
@@ -115,43 +130,43 @@ export const COMMON_SPACES = [
 
 export const WELLNESS_PILLARS = [
   {
-    id: 'nage',
-    step: '01 — Nage à l’aube',
-    title: 'Nage à l’aube',
-    description:
-      'Plongez dans la piscine à débordement avant que la côte ne s’éveille.',
-  },
-  {
     id: 'souffle',
-    step: '02 — Souffle & canopée',
-    title: 'Souffle & canopée',
+    step: '01 — Brise naturelle & climat idéal',
+    title: 'Brise naturelle & climat idéal',
     description:
-      'Des séances de yoga et de respiration bercées par les sons de la jungle.',
+      'Une petite brise traverse continuellement la maison pour ne jamais avoir chaud, offrant un climat idéal tout au long des vacances.',
   },
   {
-    id: 'soins',
-    step: '03 — Soins sur mesure',
-    title: 'Soins sur mesure',
+    id: 'faune',
+    step: '02 — Faune & parc protégé',
+    title: 'Faune & parc protégé',
     description:
-      'Des rituels bien-être inspirés par la nature de Puntarenas.',
+      'Juste à côté d’un parc protégé, observez toucans, singes, pizotes et perroquets évoluer librement directement depuis la maison.',
+  },
+  {
+    id: 'autonomie',
+    step: '03 — Solaire & eau de puits pure',
+    title: 'Solaire & eau de puits pure',
+    description:
+      'La villa est alimentée par son propre système de panneaux solaires et dispose d’un puits fournissant une eau extrêmement pure.',
   },
 ];
 
 export const CULINARY_MOMENTS = [
   {
-    time: '07:30 — Matinée tropicale',
-    title: 'Café de Tarrazú & fruits cueillis à l’aube',
-    detail: 'Papaye, mangue verte, pain au levain maison et jus pressés sur la véranda.',
+    time: 'Matin — En toute indépendance',
+    title: 'Café ou thé dans votre suite',
+    detail: 'Chaque chambre dispose de son propre frigidaire et de quoi préparer café ou thé à votre rythme.',
   },
   {
-    time: '13:00 — Déjeuner au bord de l’eau',
-    title: 'Ceviche du matin & herbes du jardin',
-    detail: 'Pêche locale de Quepos, citron vert de Matapalo, avocat et coriandre fraîche.',
+    time: 'Journée — À 5–10 min en voiture',
+    title: 'Premières plages de Matapalo',
+    detail: 'Rejoignez les plages sauvages en quelques minutes puis retrouvez la fraîcheur et la brise de la piscine.',
   },
   {
-    time: '18:30 — Table du crépuscule',
-    title: 'Dîner en plein air face au Pacifique',
-    detail: 'Cuisine au feu de bois par notre chef privé, servi sous les palmiers à la bougie.',
+    time: 'Soirée — Lodges de haut standing',
+    title: 'Cuisine de qualité à proximité',
+    detail: 'Plusieurs lodges de haut standing entourent la maison pour dîner dehors quand vous n’avez pas envie de cuisiner.',
   },
 ];
 

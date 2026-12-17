@@ -25,7 +25,7 @@ export default function SpacesSection({
               Les espaces à partager.
             </h2>
             <p className="text-base leading-[26px] text-[#555553] text-pretty">
-              Des lieux pensés pour se retrouver à six, entre salon ouvert sur la brise, piscine à débordement et terrasse suspendue au-dessus de la canopée.
+              Des espaces ouverts sur l’océan et la forêt tropicale, rafraîchis par une petite brise permanente pour ne jamais avoir chaud, à deux pas d’un parc protégé.
             </p>
           </div>
 
@@ -72,7 +72,7 @@ export default function SpacesSection({
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[#E2B44F] tabular-nums">
-                  03 · 45 m² suspendus
+                  03 · Parc protégé voisin
                 </span>
                 <span className="w-10 h-10 rounded-full bg-[#E2B44F] text-[#261A00] flex items-center justify-center">
                   <Sun className="w-5 h-5" aria-hidden="true" />
@@ -80,11 +80,11 @@ export default function SpacesSection({
               </div>
 
               <h3 className="font-display text-[28px] leading-[32px] tracking-[-0.25px] text-white">
-                Terrasse & Yoga Deck
+                Terrasse & Observation
               </h3>
 
               <p className="text-sm leading-[22px] text-white/80 text-pretty">
-                Plateforme en teck suspendue au-dessus de la canopée pour la pratique matinale, la lecture ou les couchers de soleil face à l’horizon.
+                Depuis la terrasse bercée par la brise, observez les toucans, singes, pizotes et perroquets qui s’épanouissent dans le parc protégé voisin.
               </p>
             </div>
 
@@ -92,11 +92,11 @@ export default function SpacesSection({
               <div className="flex items-center justify-between text-xs text-white/75 tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-[#E2B44F]" aria-hidden="true" />
-                  Orientation Ouest · 180°
+                  Vue océan & canopée
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Wind className="w-3.5 h-3.5 text-[#E2B44F]" aria-hidden="true" />
-                  6 tapis fournis
+                  Brise permanente
                 </span>
               </div>
               <button
