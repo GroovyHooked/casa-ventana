@@ -13,6 +13,7 @@ import Navbar from './Navbar';
 import VillaImage from './VillaImage';
 import RoomsSection from './RoomsSection';
 import SpacesSection from './SpacesSection';
+import GallerySection from './GallerySection';
 import BookingModal from './BookingModal';
 import LightboxModal from './LightboxModal';
 import LegalModal, { type LegalDocType } from './LegalModal';
@@ -48,14 +49,16 @@ export default function CasaVentanaApp() {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="max-w-7xl mx-auto relative rounded-[28px] overflow-hidden min-h-[540px] lg:min-h-[640px] flex items-center justify-center"
             >
-              <VillaImage
-                src="/images/hero_villa.jpg"
-                alt="Vue extérieure de Casa Ventana à Matapalo avec piscine à débordement et forêt tropicale"
-                priority
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                onZoom={() => setLightboxSrc('/images/hero_villa.jpg')}
-                zoomLabel="Agrandir la vue de Casa Ventana"
-              />
+              <div className="absolute inset-0">
+                <VillaImage
+                  src="/images/gallery/villa-crepuscule-piscine.jpg"
+                  alt="Vue extérieure de Casa Ventana au crépuscule avec piscine à débordement et forêt tropicale"
+                  priority
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  onZoom={() => setLightboxSrc('/images/gallery/villa-crepuscule-piscine.jpg')}
+                  zoomLabel="Agrandir la vue de Casa Ventana"
+                />
+              </div>
               <div
                 className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/30 pointer-events-none"
                 aria-hidden="true"
@@ -115,11 +118,11 @@ export default function CasaVentanaApp() {
               <div className="lg:col-span-6">
                 <div className="rounded-[28px] overflow-hidden aspect-[4/5] bg-[#EFEEEA] relative">
                   <VillaImage
-                    src="/images/about_villa.jpg"
-                    alt="Casa Ventana entourée par la forêt tropicale de Matapalo"
+                    src="/images/gallery/entree-vue-traversante-ocean.jpg"
+                    alt="Perspective traversante depuis l'entrée de Casa Ventana vers l'océan Pacifique"
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    onZoom={() => setLightboxSrc('/images/about_villa.jpg')}
-                    zoomLabel="Agrandir la véranda de Casa Ventana"
+                    onZoom={() => setLightboxSrc('/images/gallery/entree-vue-traversante-ocean.jpg')}
+                    zoomLabel="Agrandir la vue traversante de Casa Ventana"
                   />
                 </div>
               </div>
@@ -166,6 +169,9 @@ export default function CasaVentanaApp() {
             onOpenBooking={handleOpenBooking}
             onOpenLightbox={(src) => setLightboxSrc(src)}
           />
+
+          {/* Section 4b : Galerie photo */}
+          <GallerySection onOpenLightbox={(src) => setLightboxSrc(src)} />
 
           {/* Section 5 : Bien-être & Retraite */}
           <section id="retraite" className="py-12 lg:py-16 px-4 sm:px-6">
@@ -262,11 +268,11 @@ export default function CasaVentanaApp() {
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
                 <div className="sm:col-span-7 rounded-[28px] overflow-hidden aspect-[3/4] bg-[#EFEEEA] relative">
                   <VillaImage
-                    src="/images/dining_table.jpg"
-                    alt="Table dressée en plein air sous les palmiers à Casa Ventana"
+                    src="/images/gallery/cuisine-table-ananas.jpg"
+                    alt="Table en teck dressée avec fruits tropicaux devant la cuisine ouverte de Casa Ventana"
                     sizes="(max-width: 1024px) 100vw, 35vw"
-                    onZoom={() => setLightboxSrc('/images/dining_table.jpg')}
-                    zoomLabel="Agrandir la table en plein air"
+                    onZoom={() => setLightboxSrc('/images/gallery/cuisine-table-ananas.jpg')}
+                    zoomLabel="Agrandir la table et la cuisine ouverte"
                   />
                 </div>
 
@@ -453,13 +459,12 @@ export default function CasaVentanaApp() {
                 <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#141414]">
                   Découvrir
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setLightboxSrc('/images/hero_villa.jpg')}
+                <a
+                  href="#galerie"
                   className="text-left text-sm text-[#555553] hover:text-[#141414] transition-colors"
                 >
                   Galerie photo
-                </button>
+                </a>
                 <button
                   type="button"
                   onClick={() => handleOpenBooking()}
