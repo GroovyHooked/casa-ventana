@@ -1,8 +1,8 @@
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
 
-type GuestOption = '2' | '4' | '6';
-type ConciergeOption = 'chef' | 'yoga' | 'transfer';
+type GuestOption = "2" | "4" | "6";
+type ConciergeOption = "chef" | "yoga" | "transfer" | "groceries";
 
 interface BookingRequestBody {
   arrival?: string;
@@ -16,22 +16,28 @@ interface BookingRequestBody {
   website?: string; // honeypot
 }
 
-const VALID_GUESTS = new Set<GuestOption>(['2', '4', '6']);
-const VALID_OPTIONS = new Set<ConciergeOption>(['chef', 'yoga', 'transfer']);
+const VALID_GUESTS = new Set<GuestOption>(["2", "4", "6"]);
+const VALID_OPTIONS = new Set<ConciergeOption>([
+  "chef",
+  "yoga",
+  "transfer",
+  "groceries",
+]);
 
 const OPTION_LABELS: Record<ConciergeOption, string> = {
-  chef: 'Chef privé à domicile',
-  yoga: 'Yoga & soins sur la terrasse',
-  transfer: 'Transfert aéroport (Quepos / SJO)',
+  chef: "Chef privé à domicile",
+  yoga: "Yoga & soins sur la terrasse",
+  transfer: "Taxi depuis l’aérodrome de Puerto Jiménez",
+  groceries: "Courses livrées à la villa",
 };
 
 function escapeHtml(value: string): string {
   return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function isValidIsoDate(value: string): boolean {
@@ -48,7 +54,7 @@ function computeStayDetails(arrival: string, departure: string) {
   const month = start.getUTCMonth(); // 0 = Jan, 11 = Dec
   const isHighSeason = month === 11 || month <= 3; // Dec–Apr
   const rate = isHighSeason ? 890 : 690;
-  const seasonLabel = isHighSeason ? 'Haute Saison' : 'Saison Verte';
+  const seasonLabel = isHighSeason ? "Haute Saison" : "Saison Verte";
   return {
     nights,
     rate,
@@ -59,11 +65,11 @@ function computeStayDetails(arrival: string, departure: string) {
 
 function formatDateFr(isoDate: string): string {
   const date = new Date(`${isoDate}T00:00:00Z`);
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
   }).format(date);
 }
 
@@ -73,8 +79,8 @@ export async function POST(request: Request) {
     body = (await request.json()) as BookingRequestBody;
   } catch {
     return NextResponse.json(
-      { error: 'Requête JSON invalide.' },
-      { status: 400 }
+      { error: "Requête JSON invalide." },
+      { status: 400 },
     );
   }
 
@@ -86,71 +92,76 @@ export async function POST(request: Request) {
     });
   }
 
-  const arrival = (body.arrival ?? '').trim();
-  const departure = (body.departure ?? '').trim();
-  const name = (body.name ?? '').trim();
-  const email = (body.email ?? '').trim();
-  const notes = (body.notes ?? '').trim().slice(0, 2000);
-  const guestsRaw = (body.guests ?? '6').trim() as GuestOption;
-  const locale = body.locale === 'en' ? 'en' : 'fr';
+  const arrival = (body.arrival ?? "").trim();
+  const departure = (body.departure ?? "").trim();
+  const name = (body.name ?? "").trim();
+  const email = (body.email ?? "").trim();
+  const notes = (body.notes ?? "").trim().slice(0, 2000);
+  const guestsRaw = (body.guests ?? "6").trim() as GuestOption;
+  const locale = body.locale === "en" ? "en" : "fr";
 
-  if (!arrival || !departure || !isValidIsoDate(arrival) || !isValidIsoDate(departure)) {
+  if (
+    !arrival ||
+    !departure ||
+    !isValidIsoDate(arrival) ||
+    !isValidIsoDate(departure)
+  ) {
     return NextResponse.json(
-      { error: 'Dates d’arrivée et de départ invalides.' },
-      { status: 400 }
+      { error: "Dates d’arrivée et de départ invalides." },
+      { status: 400 },
     );
   }
 
   const stay = computeStayDetails(arrival, departure);
   if (stay.nights <= 0) {
     return NextResponse.json(
-      { error: 'La date de départ doit être postérieure à la date d’arrivée.' },
-      { status: 400 }
+      { error: "La date de départ doit être postérieure à la date d’arrivée." },
+      { status: 400 },
     );
   }
 
   if (!name || name.length > 200) {
     return NextResponse.json(
-      { error: 'Veuillez indiquer votre nom complet.' },
-      { status: 400 }
+      { error: "Veuillez indiquer votre nom complet." },
+      { status: 400 },
     );
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email) || email.length > 254) {
     return NextResponse.json(
-      { error: 'Veuillez saisir une adresse email valide.' },
-      { status: 400 }
+      { error: "Veuillez saisir une adresse email valide." },
+      { status: 400 },
     );
   }
 
-  const guests: GuestOption = VALID_GUESTS.has(guestsRaw) ? guestsRaw : '6';
+  const guests: GuestOption = VALID_GUESTS.has(guestsRaw) ? guestsRaw : "6";
   const options: ConciergeOption[] = Array.isArray(body.options)
     ? body.options.filter((opt): opt is ConciergeOption =>
-        VALID_OPTIONS.has(opt as ConciergeOption)
+        VALID_OPTIONS.has(opt as ConciergeOption),
       )
     : [];
 
   const apiKey = process.env.RESEND_API_KEY;
   const recipientEmail = process.env.BOOKING_RECIPIENT_EMAIL;
   const fromEmail =
-    process.env.BOOKING_FROM_EMAIL || 'Finca Ventanas <onboarding@resend.dev>';
+    process.env.BOOKING_FROM_EMAIL || "Finca Ventanas <onboarding@resend.dev>";
 
   if (!apiKey || !recipientEmail) {
     console.error(
-      '[api/booking] Configuration manquante : RESEND_API_KEY ou BOOKING_RECIPIENT_EMAIL non défini.'
+      "[api/booking] Configuration manquante : RESEND_API_KEY ou BOOKING_RECIPIENT_EMAIL non défini.",
     );
     return NextResponse.json(
-      { error: 'Le service d’envoi d’email n’est pas encore configuré.' },
-      { status: 500 }
+      { error: "Le service d’envoi d’email n’est pas encore configuré." },
+      { status: 500 },
     );
   }
 
   const reference = `CV-${Math.floor(100000 + Math.random() * 900000)}`;
   const arrivalFr = formatDateFr(arrival);
   const departureFr = formatDateFr(departure);
-  const formattedTotal = `${stay.total.toLocaleString('fr-FR')} $ USD`;
-  const formattedRate = `${stay.rate.toLocaleString('fr-FR')} $ / nuit`;
+  const formattedTotal = `${stay.total.toLocaleString("fr-FR")} $ USD`;
+  const formattedRate = `${stay.rate.toLocaleString("fr-FR")} $ / nuit`;
   const optionLabels = options.map((opt) => OPTION_LABELS[opt]);
 
   const subject = `[Finca Ventanas] Demande ${reference} — ${name} (${arrival} → ${departure})`;
@@ -169,30 +180,32 @@ export async function POST(request: Request) {
     `---------------`,
     `Arrivée : ${arrivalFr} (${arrival})`,
     `Départ : ${departureFr} (${departure})`,
-    `Durée : ${stay.nights} ${stay.nights > 1 ? 'nuits' : 'nuit'}`,
+    `Durée : ${stay.nights} ${stay.nights > 1 ? "nuits" : "nuit"}`,
     `Voyageurs : ${guests} voyageurs`,
     `Saison : ${stay.seasonLabel} (${formattedRate})`,
     `Estimation locative : ${formattedTotal}`,
     ``,
     `Services sur demande : ${
-      optionLabels.length > 0 ? optionLabels.join(', ') : 'Aucun'
+      optionLabels.length > 0 ? optionLabels.join(", ") : "Aucun"
     }`,
-    `Précisions / notes : ${notes || 'Aucune'}`,
+    `Précisions / notes : ${notes || "Aucune"}`,
     ``,
     `Répondez directement à cet email pour contacter ${name} (${email}).`,
-  ].join('\n');
+  ].join("\n");
 
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
-  const safeNotes = notes ? escapeHtml(notes) : 'Aucune précision supplémentaire';
+  const safeNotes = notes
+    ? escapeHtml(notes)
+    : "Aucune précision supplémentaire";
   const safeOptionsHtml =
     optionLabels.length > 0
       ? optionLabels
           .map(
             (label) =>
-              `<span style="display:inline-block;background:#F2F1ED;border:1px solid #D9D7D0;border-radius:999px;padding:4px 12px;font-size:12px;color:#141414;margin:0 6px 6px 0;">${escapeHtml(label)}</span>`
+              `<span style="display:inline-block;background:#F2F1ED;border:1px solid #D9D7D0;border-radius:999px;padding:4px 12px;font-size:12px;color:#141414;margin:0 6px 6px 0;">${escapeHtml(label)}</span>`,
           )
-          .join('')
+          .join("")
       : '<span style="color:#555553;">Aucun service sélectionné</span>';
 
   const htmlBody = `<!DOCTYPE html>
@@ -230,7 +243,7 @@ export async function POST(request: Request) {
             </tr>
             <tr>
               <td style="padding:4px 0;font-size:13px;color:#555553;">Langue du visiteur</td>
-              <td style="padding:4px 0;font-size:14px;color:#141414;">${locale === 'fr' ? 'Français' : 'English'}</td>
+              <td style="padding:4px 0;font-size:14px;color:#141414;">${locale === "fr" ? "Français" : "English"}</td>
             </tr>
           </table>
 
@@ -245,7 +258,7 @@ export async function POST(request: Request) {
             </tr>
             <tr>
               <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:13px;color:#555553;">Durée &amp; saison</td>
-              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;color:#141414;text-align:right;">${stay.nights} ${stay.nights > 1 ? 'nuits' : 'nuit'} · ${escapeHtml(stay.seasonLabel)}</td>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;color:#141414;text-align:right;">${stay.nights} ${stay.nights > 1 ? "nuits" : "nuit"} · ${escapeHtml(stay.seasonLabel)}</td>
             </tr>
             <tr>
               <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:13px;color:#555553;">Voyageurs</td>
@@ -302,10 +315,10 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      console.error('[api/booking] Erreur Resend:', error);
+      console.error("[api/booking] Erreur Resend:", error);
       return NextResponse.json(
-        { error: 'Impossible d’envoyer votre demande pour le moment.' },
-        { status: 502 }
+        { error: "Impossible d’envoyer votre demande pour le moment." },
+        { status: 502 },
       );
     }
 
@@ -317,10 +330,10 @@ export async function POST(request: Request) {
       estimatedTotal: stay.total,
     });
   } catch (err) {
-    console.error('[api/booking] Erreur inattendue:', err);
+    console.error("[api/booking] Erreur inattendue:", err);
     return NextResponse.json(
-      { error: 'Une erreur est survenue lors de l’envoi de votre demande.' },
-      { status: 500 }
+      { error: "Une erreur est survenue lors de l’envoi de votre demande." },
+      { status: 500 },
     );
   }
 }

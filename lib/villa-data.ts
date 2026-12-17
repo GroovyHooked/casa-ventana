@@ -69,15 +69,15 @@ export interface SeasonalRate {
 const VILLA_STATS_BY_LOCALE: Record<Locale, VillaStat[]> = {
   fr: [
     { label: 'Chambres indépendantes', value: '03', detail: '1 master villa · 2 casita invités' },
-    { label: 'Premières plages', value: '5–10 min', detail: 'En voiture · Vue océan & piscine' },
-    { label: 'Énergie & Eau', value: '100 %', detail: 'Panneaux solaires & eau de puits pure' },
-    { label: 'Localisation', value: 'Matapalo', detail: 'Puntarenas · Parc protégé voisin' },
+    { label: 'Altitude', value: '335 m', detail: '1 100 pieds · Brise océanique constante' },
+    { label: 'Plages de surf', value: '10 min', detail: 'En voiture depuis la villa' },
+    { label: 'Parc national Corcovado', value: '30 min', detail: 'Péninsule d’Osa · Biodiversité unique' },
   ],
   en: [
     { label: 'Independent bedrooms', value: '03', detail: '1 main villa · 2 guest casita' },
-    { label: 'Nearest beaches', value: '5–10 min', detail: 'By car · Ocean & pool view' },
-    { label: 'Power & Water', value: '100%', detail: 'Solar panels & pure well water' },
-    { label: 'Location', value: 'Matapalo', detail: 'Puntarenas · Neighboring reserve' },
+    { label: 'Elevation', value: '1,100 ft', detail: '335 m · Constant ocean breeze' },
+    { label: 'Surf beaches', value: '10 min', detail: 'By car from the villa' },
+    { label: 'Corcovado National Park', value: '30 min', detail: 'Osa Peninsula · Unique biodiversity' },
   ],
 };
 
@@ -283,17 +283,17 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
   fr: [
     {
       id: 'souffle',
-      step: '01 — Brise naturelle & climat idéal',
-      title: 'Brise naturelle & climat idéal',
+      step: '01 — Brise océanique & climat idéal',
+      title: 'Brise océanique & climat idéal',
       description:
-        'Une petite brise traverse continuellement la maison pour ne jamais avoir chaud, offrant un climat idéal tout au long des vacances.',
+        'Perchée à 335 m d’altitude, la maison profite d’une douce brise océanique constante qui la garde fraîche et agréable tout au long de la journée.',
     },
     {
       id: 'faune',
-      step: '02 — Faune & parc protégé',
-      title: 'Faune & parc protégé',
+      step: '02 — Sentiers & faune sauvage',
+      title: 'Sentiers & faune sauvage',
       description:
-        'Juste à côté d’un parc protégé, observez toucans, singes, pizotes et perroquets évoluer librement directement depuis la maison.',
+        'Les sentiers partent de votre porte : singes hurleurs, capucins, atèles et saïmiris, toucans et perroquets vivent autour de la maison. Baleines à bosse d’août à octobre.',
     },
     {
       id: 'autonomie',
@@ -306,17 +306,17 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
   en: [
     {
       id: 'souffle',
-      step: '01 — Natural breeze & ideal climate',
-      title: 'Natural breeze & ideal climate',
+      step: '01 — Ocean breeze & ideal climate',
+      title: 'Ocean breeze & ideal climate',
       description:
-        'A gentle breeze flows continuously through the house so it never feels hot, offering an ideal climate throughout your stay.',
+        'Perched at 1,100 feet, the house enjoys a gentle, constant ocean breeze that keeps it cool and comfortable all day long.',
     },
     {
       id: 'faune',
-      step: '02 — Wildlife & protected reserve',
-      title: 'Wildlife & protected reserve',
+      step: '02 — Trails & wildlife',
+      title: 'Trails & wildlife',
       description:
-        'Right next to a protected reserve, watch toucans, monkeys, coatis, and parrots roaming freely directly from the house.',
+        'Trails start at your door: howler, capuchin, spider, and squirrel monkeys, toucans, and parrots live all around the house. Humpback whales from August to October.',
     },
     {
       id: 'autonomie',
@@ -331,36 +331,36 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
 const CULINARY_MOMENTS_BY_LOCALE: Record<Locale, CulinaryMoment[]> = {
   fr: [
     {
-      time: 'Matin — En toute indépendance',
-      title: 'Café ou thé dans votre suite',
-      detail: 'Chaque chambre dispose de son propre frigidaire et de quoi préparer café ou thé à votre rythme.',
+      time: 'Matin — Réveil en forêt',
+      title: 'Café face à la canopée',
+      detail: 'Chaque suite a son frigidaire et son coin café/thé. Les singes hurleurs se chargent du réveil.',
     },
     {
-      time: 'Journée — À 5–10 min en voiture',
-      title: 'Premières plages de Matapalo',
-      detail: 'Rejoignez les plages sauvages en quelques minutes puis retrouvez la fraîcheur et la brise de la piscine.',
+      time: 'Journée — À 10 min en voiture',
+      title: 'Plages de surf de Matapalo',
+      detail: 'Vagues et plages sauvages, puis retour à la fraîcheur de la piscine. Corcovado à 30 min pour les explorateurs.',
     },
     {
-      time: 'Soirée — Lodges de haut standing',
-      title: 'Cuisine de qualité à proximité',
-      detail: 'Plusieurs lodges de haut standing entourent la maison pour dîner dehors quand vous n’avez pas envie de cuisiner.',
+      time: 'Soirée — Lodges voisins',
+      title: 'Dîner à deux pas',
+      detail: 'Plusieurs lodges à courte distance servent le dîner sur réservation, sans reprendre la route de Puerto Jiménez.',
     },
   ],
   en: [
     {
-      time: 'Morning — Complete independence',
-      title: 'Coffee or tea in your suite',
-      detail: 'Each bedroom includes its own fridge and everything needed to prepare coffee or tea at your own pace.',
+      time: 'Morning — Waking up in the forest',
+      title: 'Coffee facing the canopy',
+      detail: 'Each suite has its own fridge and coffee/tea corner. The howler monkeys take care of the wake-up call.',
     },
     {
-      time: 'Daytime — 5–10 min by car',
-      title: 'Matapalo’s wild beaches',
-      detail: 'Reach untouched beaches in minutes, then return to the cool breeze and refreshing pool.',
+      time: 'Daytime — 10 min by car',
+      title: 'Matapalo’s surf beaches',
+      detail: 'Waves and wild beaches, then back to the cool pool. Corcovado is 30 minutes away for explorers.',
     },
     {
-      time: 'Evening — Upscale lodges',
-      title: 'Quality dining nearby',
-      detail: 'Several upscale lodges surround the property for dining out whenever you don’t feel like cooking.',
+      time: 'Evening — Nearby lodges',
+      title: 'Dinner close by',
+      detail: 'Several lodges a short distance away serve dinner by reservation — no need to drive back to Puerto Jiménez.',
     },
   ],
 };
@@ -379,7 +379,7 @@ const SEASONAL_RATES_BY_LOCALE: Record<Locale, SeasonalRate[]> = {
       period: 'Mai — Novembre',
       ratePerNight: 690,
       minStay: '3 nuits minimum',
-      note: 'Forêt luxuriante, brises fraîches et calme absolu.',
+      note: 'Forêt luxuriante, calme absolu et baleines à bosse d’août à octobre.',
     },
   ],
   en: [
@@ -395,7 +395,7 @@ const SEASONAL_RATES_BY_LOCALE: Record<Locale, SeasonalRate[]> = {
       period: 'May — November',
       ratePerNight: 690,
       minStay: '3 nights minimum',
-      note: 'Lush rainforest, fresh breezes, and utter serenity.',
+      note: 'Lush rainforest, utter serenity, and humpback whales from August to October.',
     },
   ],
 };
@@ -627,13 +627,13 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     category: 'domaine',
     orientation: 'landscape',
     fr: {
-      alt: 'Vue aérienne des collines brumeuses de Puntarenas surplombant Finca Ventanas',
-      title: 'Dans la canopée de Puntarenas',
+      alt: 'Vue aérienne des collines brumeuses de la péninsule d’Osa surplombant Finca Ventanas',
+      title: 'Dans la canopée de la péninsule d’Osa',
       subtitle: 'Brume matinale sur les reliefs boisés entourant la propriété',
     },
     en: {
-      alt: 'Aerial view of misty Puntarenas hills overlooking Finca Ventanas',
-      title: 'In the Puntarenas canopy',
+      alt: 'Aerial view of misty Osa Peninsula hills overlooking Finca Ventanas',
+      title: 'In the Osa Peninsula canopy',
       subtitle: 'Morning mist over the forested ridges surrounding the property',
     },
   },
