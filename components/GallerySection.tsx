@@ -23,7 +23,9 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
   const categories = getGalleryCategories(locale);
   const photos = getGalleryPhotos(locale);
 
+  const thumbnailStripRef = useRef<HTMLDivElement | null>(null);
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const hasMountedRef = useRef(false);
 
   const filteredPhotos =
     activeCategory === 'all'
@@ -47,12 +49,24 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
   const goNext = useCallback(() => goTo(safeIndex + 1), [goTo, safeIndex]);
 
   useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    const container = thumbnailStripRef.current;
     const activeThumb = thumbnailRefs.current[safeIndex];
-    if (activeThumb) {
-      activeThumb.scrollIntoView({
+    if (container && activeThumb) {
+      const containerRect = container.getBoundingClientRect();
+      const thumbRect = activeThumb.getBoundingClientRect();
+      const targetLeft =
+        container.scrollLeft +
+        (thumbRect.left - containerRect.left) -
+        container.clientWidth / 2 +
+        thumbRect.width / 2;
+      container.scrollTo({
+        left: Math.max(0, targetLeft),
         behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest',
       });
     }
   }, [safeIndex, activeCategory]);
@@ -210,6 +224,7 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
           {/* Bottom Thumbnail Strip */}
           <div className="bg-[#1C1C1A] border-t border-white/10 px-3 sm:px-4 py-3">
             <div
+              ref={thumbnailStripRef}
               role="listbox"
               aria-label={t.gallerySection.thumbnailsAriaLabel}
               className="flex items-center gap-2.5 overflow-x-auto pb-1 scroll-smooth [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.22)_transparent]"
