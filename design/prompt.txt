@@ -1,0 +1,14 @@
+Act as a senior front-end developer and UI Designer.
+Based on the attached Stitch export, create a complete, responsive **One-Page** showcase website for the vacation rental villa **"Casa Ventana"**.
+### 1. Merging the 2 Pages into a Single One-Page Layout
+- The Stitch export contains 2 separate pages: **merge all of their relevant sections** into a single, seamless, and cohesive page (one Header at the top, one Footer at the bottom).
+- Organize the sections in a logical flow from discovery to conversion (e.g., Hero → About the Villa → Gallery / Spaces → Amenities & Services → Rates / Booking → Location → Footer).
+- Update all navigation menu links so they point to internal anchor links (`#about`, `#gallery`, `#amenities`, `#book`, etc.) with smooth scrolling (`scroll-smooth`).
+### 2. Strict Fidelity to the Stitch Design System
+- **Preserve the exact** art direction from the export: same color codes (backgrounds, text, accents), same fonts, same button styles, border radii (`border-radius`), borders, and spacing.
+- Harmonize the transitions between sections coming from the two different pages so that the visual rhythm and vertical margins remain completely consistent from top to bottom.
+### 3. Content & Polish
+- Tailor all copy for **"Casa Ventana"** with an elegant, realistic tone (no "Lorem ipsum", no leftover placeholder text).
+- Ensure all core interactions work smoothly (mobile menu, modal or gallery lightbox if present, booking inquiry form).
+- Produce clean, well-structured, and responsive code (mobile, tablet, desktop).
+ You can hotlink images from the html

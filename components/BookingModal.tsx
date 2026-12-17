@@ -1,0 +1,359 @@
+'use client';
+
+import { useState, useEffect, useMemo } from 'react';
+import { X, Check, Calendar, Users } from 'lucide-react';
+
+interface BookingModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  initialSubject?: string;
+}
+
+interface InquirySummary {
+  reference: string;
+  arrival: string;
+  departure: string;
+  nights: number;
+  guests: string;
+  email: string;
+  name: string;
+  estimatedTotal: number;
+  options: string[];
+}
+
+const CONCIERGE_OPTIONS = [
+  'Chef privé à domicile',
+  'Yoga & soins sur la terrasse',
+  'Transfert aéroport (Quepos / SJO)',
+];
+
+function computeNightsAndEstimate(arrival: string, departure: string) {
+  if (!arrival || !departure) return null;
+  const start = new Date(`${arrival}T00:00:00`);
+  const end = new Date(`${departure}T00:00:00`);
+  const diffMs = end.getTime() - start.getTime();
+  const nights = Math.round(diffMs / (1000 * 60 * 60 * 24));
+  if (nights <= 0) return { nights, total: 0, rate: 0, seasonLabel: '' };
+
+  const month = start.getMonth(); // 0 = Jan, 11 = Dec
+  const isHighSeason = month === 11 || month <= 3; // Dec–Apr
+  const rate = isHighSeason ? 890 : 690;
+  const seasonLabel = isHighSeason ? 'Haute Saison' : 'Saison Verte';
+  return { nights, total: nights * rate, rate, seasonLabel };
+}
+
+export default function BookingModal({
+  isOpen,
+  onClose,
+  initialSubject = '',
+}: BookingModalProps) {
+  const [arrival, setArrival] = useState('');
+  const [departure, setDeparture] = useState('');
+  const [guests, setGuests] = useState('6 voyageurs');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [notes, setNotes] = useState(initialSubject);
+  const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [submitted, setSubmitted] = useState<InquirySummary | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isOpen, onClose]);
+
+  const estimate = useMemo(
+    () => computeNightsAndEstimate(arrival, departure),
+    [arrival, departure]
+  );
+
+  if (!isOpen) return null;
+
+  const toggleOption = (opt: string) => {
+    setSelectedOptions((prev) =>
+      prev.includes(opt) ? prev.filter((item) => item !== opt) : [...prev, opt]
+    );
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg('');
+
+    if (!arrival || !departure) {
+      setErrorMsg('Veuillez sélectionner vos dates d’arrivée et de départ.');
+      return;
+    }
+
+    if (!estimate || estimate.nights <= 0) {
+      setErrorMsg('La date de départ doit être postérieure à la date d’arrivée.');
+      return;
+    }
+
+    if (!name.trim()) {
+      setErrorMsg('Veuillez indiquer votre nom complet.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      setErrorMsg('Veuillez saisir une adresse email valide.');
+      return;
+    }
+
+    const summary: InquirySummary = {
+      reference: `CV-${Math.floor(100000 + Math.random() * 900000)}`,
+      arrival,
+      departure,
+      nights: estimate.nights,
+      guests,
+      email: email.trim(),
+      name: name.trim(),
+      estimatedTotal: estimate.total,
+      options: selectedOptions,
+    };
+
+    try {
+      window.localStorage.setItem(
+        'casa_ventana_last_inquiry',
+        JSON.stringify(summary)
+      );
+    } catch {
+      // Ignore storage quota errors in restricted frames
+    }
+
+    setSubmitted(summary);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="booking-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="w-full max-w-xl rounded-[28px] bg-white p-6 sm:p-8 shadow-xl relative my-auto">
+        <div className="flex items-start justify-between gap-4 mb-6">
+          <div className="flex flex-col gap-1">
+            <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
+              Matapalo · Puntarenas
+            </span>
+            <h2
+              id="booking-modal-title"
+              className="font-display text-3xl sm:text-4xl text-[#141414]"
+            >
+              Réserver votre séjour
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fermer la fenêtre de réservation"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#D9D7D0] text-[#141414] hover:bg-[#F2F1ED] transition-colors shrink-0"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {!submitted ? (
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-[#141414]">Arrivée</span>
+                <input
+                  type="date"
+                  value={arrival}
+                  onChange={(e) => setArrival(e.target.value)}
+                  required
+                  className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-[#141414]">Départ</span>
+                <input
+                  type="date"
+                  value={departure}
+                  min={arrival || undefined}
+                  onChange={(e) => setDeparture(e.target.value)}
+                  required
+                  className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                />
+              </label>
+            </div>
+
+            {estimate && estimate.nights > 0 && (
+              <div className="rounded-[16px] bg-[#F2F1ED] border border-[#D9D7D0]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span className="text-[#555553] tabular-nums">
+                  {estimate.nights} {estimate.nights > 1 ? 'nuits' : 'nuit'} ·{' '}
+                  {estimate.seasonLabel} ({estimate.rate} $ / nuit)
+                </span>
+                <span className="font-semibold text-[#141414] tabular-nums">
+                  Estimation : {estimate.total.toLocaleString('fr-FR')} $ USD
+                </span>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-[#141414]">
+                  Nom complet
+                </span>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Camille Laurent"
+                  required
+                  className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-[#141414]">Email</span>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="vous@domaine.fr"
+                  required
+                  className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-[#141414]">
+                  Voyageurs (max. 6)
+                </span>
+                <select
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                >
+                  <option value="2 voyageurs">2 voyageurs</option>
+                  <option value="4 voyageurs">4 voyageurs</option>
+                  <option value="6 voyageurs">6 voyageurs</option>
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-[#141414]">
+                  Précision ou suite souhaitée
+                </span>
+                <input
+                  type="text"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Ex. Suite Océan, séjour famille..."
+                  className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
+                />
+              </label>
+            </div>
+
+            <div className="flex flex-col gap-2 pt-1">
+              <span className="text-sm font-medium text-[#141414]">
+                Services sur demande
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {CONCIERGE_OPTIONS.map((opt) => {
+                  const active = selectedOptions.includes(opt);
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => toggleOption(opt)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                        active
+                          ? 'bg-[#141414] text-white border-[#141414]'
+                          : 'bg-[#F7F6F2] text-[#555553] border-[#D9D7D0] hover:text-[#141414]'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {errorMsg && (
+              <p
+                role="alert"
+                className="text-sm text-[#BA1A1A] bg-[#BA1A1A]/10 rounded-[12px] px-3.5 py-2"
+              >
+                {errorMsg}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="mt-2 inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-6 py-3.5 text-sm font-medium hover:opacity-90 transition-opacity duration-150"
+            >
+              Envoyer la demande de disponibilité
+            </button>
+          </form>
+        ) : (
+          <div className="py-4 text-center flex flex-col items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-[#E2B44F] text-[#261A00] flex items-center justify-center">
+              <Check className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#795900] tabular-nums">
+                Référence {submitted.reference}
+              </span>
+              <h3 className="font-display text-3xl text-[#141414]">
+                Demande transmise
+              </h3>
+            </div>
+            <p className="text-sm leading-relaxed text-[#555553] max-w-md">
+              Merci {submitted.name}. Notre conciergerie à Matapalo vous confirmera les disponibilités de Casa Ventana à{' '}
+              <span className="font-medium text-[#141414]">{submitted.email}</span>{' '}
+              sous 24 heures.
+            </p>
+
+            <div className="w-full rounded-[20px] bg-[#F7F6F2] border border-[#D9D7D0]/70 p-4 text-left text-sm flex flex-col gap-2 tabular-nums">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-[#555553]">
+                  <Calendar className="w-4 h-4" aria-hidden="true" />
+                  Séjour ({submitted.nights} nuits)
+                </span>
+                <span className="font-medium text-[#141414]">
+                  {submitted.arrival} → {submitted.departure}
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-[#555553]">
+                  <Users className="w-4 h-4" aria-hidden="true" />
+                  Occupation
+                </span>
+                <span className="font-medium text-[#141414]">{submitted.guests}</span>
+              </div>
+              <div className="flex items-center justify-between pt-2 border-t border-[#D9D7D0]">
+                <span className="text-[#555553]">Estimation locative</span>
+                <span className="font-semibold text-[#141414]">
+                  {submitted.estimatedTotal.toLocaleString('fr-FR')} $ USD
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="mt-2 inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-6 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity"
+            >
+              Fermer
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
