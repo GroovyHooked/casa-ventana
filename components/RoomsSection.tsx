@@ -30,13 +30,13 @@ export default function RoomsSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
-              3 Chambres · 6 Voyageurs · Matapalo
+              1 Suite Principale · 2 Chambres Supplémentaires · Indépendance
             </span>
             <h2 className="font-display text-3xl sm:text-5xl lg:text-[60px] lg:leading-[64px] tracking-[-1px] text-[#141414] text-balance">
-              Trois refuges entre ciel, canopée et océan.
+              Trois chambres pensées pour votre indépendance.
             </h2>
             <p className="text-base leading-[26px] text-[#555553] text-pretty">
-              Des matières naturelles, des détails soignés et des vues ouvertes sur la forêt tropicale et la mer. Chaque chambre possède sa salle d’eau ouverte sur la nature.
+              Une chambre principale et deux chambres supplémentaires, chacune dotée d’une grande salle de bain avec grande douche, d’un frigidaire et de quoi faire son café ou son thé en toute liberté.
             </p>
           </div>
 

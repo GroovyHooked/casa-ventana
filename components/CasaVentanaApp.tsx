@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
-import { Waves, Wind, Sparkles, MapPin, Clock, Check } from 'lucide-react';
+import { Wind, Trees, Sun, MapPin, Clock, Check } from 'lucide-react';
 import {
   VILLA_STATS,
   WELLNESS_PILLARS,
@@ -19,9 +19,9 @@ import LightboxModal from './LightboxModal';
 import LegalModal, { type LegalDocType } from './LegalModal';
 
 const WELLNESS_ICONS = {
-  nage: Waves,
   souffle: Wind,
-  soins: Sparkles,
+  faune: Trees,
+  autonomie: Sun,
 } as const;
 
 export default function CasaVentanaApp() {
@@ -66,7 +66,7 @@ export default function CasaVentanaApp() {
 
               <div className="relative z-10 text-center px-6 py-16 max-w-3xl mx-auto flex flex-col items-center gap-6">
                 <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-white/90">
-                  Une retraite privée à Matapalo · Puntarenas
+                  Matapalo · Puntarenas · Costa Rica
                 </span>
 
                 <h1 className="font-display text-4xl sm:text-6xl lg:text-[80px] lg:leading-[82px] tracking-[-1.5px] text-white text-balance">
@@ -74,7 +74,7 @@ export default function CasaVentanaApp() {
                 </h1>
 
                 <p className="text-base sm:text-lg leading-[26px] text-white/90 max-w-xl text-pretty">
-                  Nichée entre l’océan Pacifique et la forêt tropicale de Puntarenas, Casa Ventana est un refuge lumineux pour 6 voyageurs, entre piscine à débordement et nature préservée.
+                  Immergée dans la forêt tropicale de Matapalo à 5–10 minutes des premières plages, Casa Ventana offre une vue sur l’océan, une piscine privée et une brise naturelle permanente.
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -129,23 +129,23 @@ export default function CasaVentanaApp() {
 
               <div className="lg:col-span-6 flex flex-col items-start gap-6">
                 <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
-                  La Villa
+                  La Villa · Matapalo, Puntarenas
                 </span>
 
                 <h2 className="font-display text-3xl sm:text-5xl lg:text-[60px] lg:leading-[64px] tracking-[-1px] text-[#141414] text-balance">
-                  Un peu plus loin du quotidien.
+                  Immergée dans la forêt tropicale, face à l’océan.
                 </h2>
 
                 <p className="text-base leading-[26px] text-[#555553] max-w-prose text-pretty">
-                  Certains lieux vous demandent d’en faire plus. Casa Ventana vous invite à ralentir. Réveillez-vous face à l’océan, savourez votre café sous la canopée tropicale et laissez la journée s’écouler à votre rythme. Avec ses 3 chambres, sa piscine privée et sa vue mer, chaque séjour devient une parenthèse suspendue.
+                  Située à Matapalo dans la province de Puntarenas, juste à côté d’un parc protégé, Casa Ventana allie vue sur l’océan, piscine et nature intacte. Une petite brise constante traverse la maison pour ne jamais avoir chaud, tandis que depuis la terrasse vous observez toucans, singes, pizotes et perroquets.
                 </p>
 
                 <div className="w-full pt-4 border-t border-[#D9D7D0] flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#555553] tabular-nums">
-                  <span>320 m² habitables</span>
+                  <span>Panneaux solaires autonomes</span>
                   <span aria-hidden="true">·</span>
-                  <span>Teck & pierre calcaire</span>
+                  <span>Eau de puits extrêmement pure</span>
                   <span aria-hidden="true">·</span>
-                  <span>Location privative entière</span>
+                  <span>Plages à 5–10 min en voiture</span>
                 </div>
 
                 <a
@@ -184,15 +184,15 @@ export default function CasaVentanaApp() {
             >
               <div className="text-center max-w-2xl mx-auto flex flex-col items-center gap-5 pt-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#E2B44F]">
-                  Bien-être & Retraite
+                  Nature, Climat & Autonomie
                 </span>
 
                 <h2 className="font-display text-3xl sm:text-5xl lg:text-[60px] lg:leading-[64px] tracking-[-1px] text-white text-balance">
-                  Faites place à l’instant.
+                  Un climat idéal au cœur du vivant.
                 </h2>
 
                 <p className="text-base leading-[26px] text-white/85 text-pretty">
-                  Commencez la journée par une nage matinale face à l’horizon, respirez au rythme de la forêt tropicale ou profitez d’un soin sur la terrasse. À Casa Ventana, tout invite à écouter vos envies.
+                  Bordée par un parc protégé où s’épanouissent toucans, singes, pizotes et perroquets, la maison vit en totale autonomie grâce à ses panneaux solaires et son puits d’eau pure, rafraîchie par une brise permanente.
                 </p>
 
                 <button
@@ -235,23 +235,23 @@ export default function CasaVentanaApp() {
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-5 flex flex-col items-start gap-6">
                 <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
-                  Art de vivre
+                  Art de vivre & Alentours
                 </span>
 
                 <h2 className="font-display text-3xl sm:text-5xl lg:text-[60px] lg:leading-[64px] tracking-[-1px] text-[#141414] text-balance">
-                  Les saveurs de Matapalo.
+                  Liberté à la villa, lodges de haut standing autour.
                 </h2>
 
                 <p className="text-base leading-[26px] text-[#555553] text-pretty">
-                  La table de Casa Ventana célèbre les produits frais du Costa Rica. Fruits tropicaux du marché, poissons pêchés le matin, herbes du jardin et cuisine en plein air à partager face au coucher du soleil.
+                  Préparez votre café ou votre thé en toute indépendance dans votre chambre, cuisinez face au jardin ou profitez des nombreux lodges de haut standing autour de la maison pour savourer une cuisine de qualité lorsque vous n’avez pas envie de cuisiner.
                 </p>
 
                 <div className="w-full pt-3 border-t border-[#D9D7D0] flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#141414]">
-                  <span>Chef privé sur demande</span>
+                  <span>Lodges de haut standing voisins</span>
                   <span aria-hidden="true" className="text-[#807664]">·</span>
-                  <span>Produits locaux</span>
+                  <span>Cuisine de qualité</span>
                   <span aria-hidden="true" className="text-[#807664]">·</span>
-                  <span>Dîners face à la mer</span>
+                  <span>Plages à 5–10 min en voiture</span>
                 </div>
 
                 <button
@@ -318,7 +318,7 @@ export default function CasaVentanaApp() {
                     La villa entière, rien que pour vous.
                   </h2>
                   <p className="text-base leading-[26px] text-white/80 text-pretty">
-                    Casa Ventana se loue exclusivement dans son intégralité (3 chambres, jusqu’à 6 voyageurs) pour préserver votre intimité absolue à Matapalo.
+                    Casa Ventana se loue exclusivement dans son intégralité : 1 chambre principale et 2 chambres supplémentaires indépendantes (grande salle de bain avec grande douche, frigidaire, café et thé) à Matapalo, Puntarenas.
                   </p>
                 </div>
 
@@ -363,20 +363,20 @@ export default function CasaVentanaApp() {
                       Playa Matapalo · Costa Rica
                     </span>
                     <h3 className="font-display text-2xl text-white">
-                      Accès & Conciergerie
+                      Atouts & Alentours
                     </h3>
                     <ul className="space-y-1.5 text-sm text-white/80 mt-1">
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-[#E2B44F] shrink-0" aria-hidden="true" />
-                        <span>25 min de Quepos / Manuel Antonio</span>
+                        <span>Premières plages à 5–10 min en voiture</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-[#E2B44F] shrink-0" aria-hidden="true" />
-                        <span>Ménage quotidien & linge en lin inclus</span>
+                        <span>Lodges de haut standing à proximité</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-[#E2B44F] shrink-0" aria-hidden="true" />
-                        <span>Fibre haut débit & transfert privé</span>
+                        <span>Panneaux solaires & eau de puits pure</span>
                       </li>
                     </ul>
                   </div>
