@@ -334,7 +334,7 @@ export default function CasaVentanaApp() {
           </section>
 
           {/* Section 7 : Tarifs, Location privative & Localisation */}
-          <section id="tarifs" className="pb-20 px-4 sm:px-6">
+          <section id="tarifs" className="scroll-mt-18 pb-20 px-4 sm:px-6">
             <div className="max-w-7xl mx-auto rounded-[28px] bg-[#141414] text-white p-8 sm:p-12 lg:p-16 flex flex-col gap-10">
               <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-8 border-b border-white/15">
                 <div className="flex flex-col gap-3 max-w-2xl">
