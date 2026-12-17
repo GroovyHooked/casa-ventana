@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { X, Check, Calendar, Users } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -14,20 +15,19 @@ interface InquirySummary {
   arrival: string;
   departure: string;
   nights: number;
-  guests: string;
+  guests: '2' | '4' | '6';
   email: string;
   name: string;
   estimatedTotal: number;
-  options: string[];
+  options: ('chef' | 'yoga' | 'transfer')[];
 }
 
-const CONCIERGE_OPTIONS = [
-  'Chef privé à domicile',
-  'Yoga & soins sur la terrasse',
-  'Transfert aéroport (Quepos / SJO)',
-];
-
-function computeNightsAndEstimate(arrival: string, departure: string) {
+function computeNightsAndEstimate(
+  arrival: string,
+  departure: string,
+  highSeasonLabel: string,
+  greenSeasonLabel: string
+) {
   if (!arrival || !departure) return null;
   const start = new Date(`${arrival}T00:00:00`);
   const end = new Date(`${departure}T00:00:00`);
@@ -38,7 +38,7 @@ function computeNightsAndEstimate(arrival: string, departure: string) {
   const month = start.getMonth(); // 0 = Jan, 11 = Dec
   const isHighSeason = month === 11 || month <= 3; // Dec–Apr
   const rate = isHighSeason ? 890 : 690;
-  const seasonLabel = isHighSeason ? 'Haute Saison' : 'Saison Verte';
+  const seasonLabel = isHighSeason ? highSeasonLabel : greenSeasonLabel;
   return { nights, total: nights * rate, rate, seasonLabel };
 }
 
@@ -47,13 +47,16 @@ export default function BookingModal({
   onClose,
   initialSubject = '',
 }: BookingModalProps) {
+  const { locale, t } = useLanguage();
   const [arrival, setArrival] = useState('');
   const [departure, setDeparture] = useState('');
-  const [guests, setGuests] = useState('6 voyageurs');
+  const [guests, setGuests] = useState<'2' | '4' | '6'>('6');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState(initialSubject);
-  const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
+  const [selectedOptions, setSelectedOptions] = useState<
+    ('chef' | 'yoga' | 'transfer')[]
+  >([]);
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState<InquirySummary | null>(null);
 
@@ -67,13 +70,25 @@ export default function BookingModal({
   }, [isOpen, onClose]);
 
   const estimate = useMemo(
-    () => computeNightsAndEstimate(arrival, departure),
-    [arrival, departure]
+    () =>
+      computeNightsAndEstimate(
+        arrival,
+        departure,
+        t.bookingModal.highSeason,
+        t.bookingModal.greenSeason
+      ),
+    [arrival, departure, t.bookingModal.highSeason, t.bookingModal.greenSeason]
   );
 
   if (!isOpen) return null;
 
-  const toggleOption = (opt: string) => {
+  const numberLocale = locale === 'fr' ? 'fr-FR' : 'en-US';
+  const formatPrice = (amount: number) =>
+    locale === 'fr'
+      ? `${amount.toLocaleString(numberLocale)} $`
+      : `$${amount.toLocaleString(numberLocale)}`;
+
+  const toggleOption = (opt: 'chef' | 'yoga' | 'transfer') => {
     setSelectedOptions((prev) =>
       prev.includes(opt) ? prev.filter((item) => item !== opt) : [...prev, opt]
     );
@@ -84,23 +99,23 @@ export default function BookingModal({
     setErrorMsg('');
 
     if (!arrival || !departure) {
-      setErrorMsg('Veuillez sélectionner vos dates d’arrivée et de départ.');
+      setErrorMsg(t.bookingModal.errors.missingDates);
       return;
     }
 
     if (!estimate || estimate.nights <= 0) {
-      setErrorMsg('La date de départ doit être postérieure à la date d’arrivée.');
+      setErrorMsg(t.bookingModal.errors.invalidDates);
       return;
     }
 
     if (!name.trim()) {
-      setErrorMsg('Veuillez indiquer votre nom complet.');
+      setErrorMsg(t.bookingModal.errors.missingName);
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
-      setErrorMsg('Veuillez saisir une adresse email valide.');
+      setErrorMsg(t.bookingModal.errors.invalidEmail);
       return;
     }
 
@@ -128,6 +143,10 @@ export default function BookingModal({
     setSubmitted(summary);
   };
 
+  const submittedGuestLabel =
+    t.bookingModal.guestOptions.find((g) => g.value === submitted?.guests)
+      ?.label ?? '';
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm overflow-y-auto"
@@ -142,20 +161,20 @@ export default function BookingModal({
         <div className="flex items-start justify-between gap-4 mb-6">
           <div className="flex flex-col gap-1">
             <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
-              Matapalo · Puntarenas
+              {t.bookingModal.eyebrow}
             </span>
             <h2
               id="booking-modal-title"
               className="font-display text-3xl sm:text-4xl text-[#141414]"
             >
-              Réserver votre séjour
+              {t.bookingModal.title}
             </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fermer la fenêtre de réservation"
+            aria-label={t.bookingModal.closeAriaLabel}
             className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#D9D7D0] text-[#141414] hover:bg-[#F2F1ED] transition-colors shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -166,7 +185,9 @@ export default function BookingModal({
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-[#141414]">Arrivée</span>
+                <span className="text-sm font-medium text-[#141414]">
+                  {t.bookingModal.arrival}
+                </span>
                 <input
                   type="date"
                   value={arrival}
@@ -177,7 +198,9 @@ export default function BookingModal({
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-[#141414]">Départ</span>
+                <span className="text-sm font-medium text-[#141414]">
+                  {t.bookingModal.departure}
+                </span>
                 <input
                   type="date"
                   value={departure}
@@ -192,11 +215,15 @@ export default function BookingModal({
             {estimate && estimate.nights > 0 && (
               <div className="rounded-[16px] bg-[#F2F1ED] border border-[#D9D7D0]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span className="text-[#555553] tabular-nums">
-                  {estimate.nights} {estimate.nights > 1 ? 'nuits' : 'nuit'} ·{' '}
-                  {estimate.seasonLabel} ({estimate.rate} $ / nuit)
+                  {estimate.nights}{' '}
+                  {estimate.nights > 1
+                    ? t.bookingModal.nightPlural
+                    : t.bookingModal.nightSingular}{' '}
+                  · {estimate.seasonLabel} ({formatPrice(estimate.rate)}{' '}
+                  {t.ratesSection.perNight})
                 </span>
                 <span className="font-semibold text-[#141414] tabular-nums">
-                  Estimation : {estimate.total.toLocaleString('fr-FR')} $ USD
+                  {t.bookingModal.estimatePrefix} {formatPrice(estimate.total)} USD
                 </span>
               </div>
             )}
@@ -204,25 +231,27 @@ export default function BookingModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium text-[#141414]">
-                  Nom complet
+                  {t.bookingModal.fullName}
                 </span>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Camille Laurent"
+                  placeholder={t.bookingModal.namePlaceholder}
                   required
                   className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-[#141414]">Email</span>
+                <span className="text-sm font-medium text-[#141414]">
+                  {t.bookingModal.email}
+                </span>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="vous@domaine.fr"
+                  placeholder={t.bookingModal.emailPlaceholder}
                   required
                   className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                 />
@@ -232,28 +261,32 @@ export default function BookingModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium text-[#141414]">
-                  Voyageurs (max. 6)
+                  {t.bookingModal.guestsLabel}
                 </span>
                 <select
                   value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
+                  onChange={(e) =>
+                    setGuests(e.target.value as '2' | '4' | '6')
+                  }
                   className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                 >
-                  <option value="2 voyageurs">2 voyageurs</option>
-                  <option value="4 voyageurs">4 voyageurs</option>
-                  <option value="6 voyageurs">6 voyageurs</option>
+                  {t.bookingModal.guestOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
                 </select>
               </label>
 
               <label className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium text-[#141414]">
-                  Précision ou suite souhaitée
+                  {t.bookingModal.notesLabel}
                 </span>
                 <input
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Ex. Suite Océan, séjour famille..."
+                  placeholder={t.bookingModal.notesPlaceholder}
                   className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                 />
               </label>
@@ -261,23 +294,23 @@ export default function BookingModal({
 
             <div className="flex flex-col gap-2 pt-1">
               <span className="text-sm font-medium text-[#141414]">
-                Services sur demande
+                {t.bookingModal.servicesLabel}
               </span>
               <div className="flex flex-wrap gap-2">
-                {CONCIERGE_OPTIONS.map((opt) => {
-                  const active = selectedOptions.includes(opt);
+                {t.bookingModal.conciergeOptions.map((opt) => {
+                  const active = selectedOptions.includes(opt.id);
                   return (
                     <button
-                      key={opt}
+                      key={opt.id}
                       type="button"
-                      onClick={() => toggleOption(opt)}
+                      onClick={() => toggleOption(opt.id)}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                         active
                           ? 'bg-[#141414] text-white border-[#141414]'
                           : 'bg-[#F7F6F2] text-[#555553] border-[#D9D7D0] hover:text-[#141414]'
                       }`}
                     >
-                      {opt}
+                      {opt.label}
                     </button>
                   );
                 })}
@@ -297,7 +330,7 @@ export default function BookingModal({
               type="submit"
               className="mt-2 inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-6 py-3.5 text-sm font-medium hover:opacity-90 transition-opacity duration-150"
             >
-              Envoyer la demande de disponibilité
+              {t.bookingModal.submit}
             </button>
           </form>
         ) : (
@@ -307,23 +340,28 @@ export default function BookingModal({
             </div>
             <div className="flex flex-col gap-1">
               <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#795900] tabular-nums">
-                Référence {submitted.reference}
+                {t.bookingModal.success.referencePrefix} {submitted.reference}
               </span>
               <h3 className="font-display text-3xl text-[#141414]">
-                Demande transmise
+                {t.bookingModal.success.title}
               </h3>
             </div>
             <p className="text-sm leading-relaxed text-[#555553] max-w-md">
-              Merci {submitted.name}. Notre conciergerie à Matapalo vous confirmera les disponibilités de Casa Ventana à{' '}
+              {t.bookingModal.success.messageBeforeName} {submitted.name}
+              {t.bookingModal.success.messageAfterName}{' '}
               <span className="font-medium text-[#141414]">{submitted.email}</span>{' '}
-              sous 24 heures.
+              {t.bookingModal.success.messageAfterEmail}
             </p>
 
             <div className="w-full rounded-[20px] bg-[#F7F6F2] border border-[#D9D7D0]/70 p-4 text-left text-sm flex flex-col gap-2 tabular-nums">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-[#555553]">
                   <Calendar className="w-4 h-4" aria-hidden="true" />
-                  Séjour ({submitted.nights} nuits)
+                  {t.bookingModal.success.stayLabel} ({submitted.nights}{' '}
+                  {submitted.nights > 1
+                    ? t.bookingModal.nightPlural
+                    : t.bookingModal.nightSingular}
+                  )
                 </span>
                 <span className="font-medium text-[#141414]">
                   {submitted.arrival} → {submitted.departure}
@@ -332,14 +370,18 @@ export default function BookingModal({
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-[#555553]">
                   <Users className="w-4 h-4" aria-hidden="true" />
-                  Occupation
+                  {t.bookingModal.success.occupancyLabel}
                 </span>
-                <span className="font-medium text-[#141414]">{submitted.guests}</span>
+                <span className="font-medium text-[#141414]">
+                  {submittedGuestLabel}
+                </span>
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-[#D9D7D0]">
-                <span className="text-[#555553]">Estimation locative</span>
+                <span className="text-[#555553]">
+                  {t.bookingModal.success.estimateLabel}
+                </span>
                 <span className="font-semibold text-[#141414]">
-                  {submitted.estimatedTotal.toLocaleString('fr-FR')} $ USD
+                  {formatPrice(submitted.estimatedTotal)} USD
                 </span>
               </div>
             </div>
@@ -349,7 +391,7 @@ export default function BookingModal({
               onClick={onClose}
               className="mt-2 inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-6 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              Fermer
+              {t.bookingModal.success.close}
             </button>
           </div>
         )}

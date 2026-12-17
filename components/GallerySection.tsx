@@ -5,10 +5,11 @@ import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import {
-  GALLERY_CATEGORIES,
-  GALLERY_SHOWCASE_PHOTOS,
+  getGalleryCategories,
+  getGalleryPhotos,
   type GalleryCategory,
 } from '@/lib/villa-data';
+import { useLanguage } from '@/lib/i18n';
 
 interface GallerySectionProps {
   onOpenLightbox: (imageSrc: string) => void;
@@ -17,13 +18,17 @@ interface GallerySectionProps {
 export default function GallerySection({ onOpenLightbox }: GallerySectionProps) {
   const [activeCategory, setActiveCategory] = useState<'all' | GalleryCategory>('all');
   const [activeIndex, setActiveIndex] = useState(0);
+  const { locale, t } = useLanguage();
+
+  const categories = getGalleryCategories(locale);
+  const photos = getGalleryPhotos(locale);
 
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const filteredPhotos =
     activeCategory === 'all'
-      ? GALLERY_SHOWCASE_PHOTOS
-      : GALLERY_SHOWCASE_PHOTOS.filter((photo) => photo.category === activeCategory);
+      ? photos
+      : photos.filter((photo) => photo.category === activeCategory);
 
   const safeIndex = activeIndex < filteredPhotos.length ? activeIndex : 0;
   const activePhoto = filteredPhotos[safeIndex] ?? filteredPhotos[0];
@@ -66,22 +71,22 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
-              Galerie
+              {t.gallerySection.eyebrow}
             </span>
             <h2 className="font-display text-3xl sm:text-5xl lg:text-[60px] lg:leading-[64px] tracking-[-1px] text-[#141414] text-balance">
-              La villa en images.
+              {t.gallerySection.title}
             </h2>
             <p className="text-base leading-[26px] text-[#555553] text-pretty">
-              Lumière du matin sur la canopée, architecture ouverte sur le Pacifique et détails façonnés en bois précieux.
+              {t.gallerySection.description}
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filtrer la galerie par thème"
+            aria-label={t.gallerySection.tablistAriaLabel}
             className="flex flex-wrap items-center gap-2"
           >
-            {GALLERY_CATEGORIES.map((category) => {
+            {categories.map((category) => {
               const isActive = activeCategory === category.id;
               return (
                 <button
@@ -103,7 +108,7 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
           </div>
         </div>
 
-        {/* Main Viewer Card (Modal-style Stage) */}
+        {/* Main Viewer Card */}
         <div
           tabIndex={0}
           onKeyDown={(e) => {
@@ -116,12 +121,11 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
             }
           }}
           aria-roledescription="carousel"
-          aria-label="Visionneuse de la galerie photo Casa Ventana"
+          aria-label={t.gallerySection.carouselAriaLabel}
           className="rounded-[28px] bg-[#141414] border border-[#D9D7D0]/30 shadow-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414]"
         >
           {/* Stage */}
           <div className="relative h-[360px] sm:h-[480px] lg:h-[580px] w-full overflow-hidden select-none">
-            {/* Ambient blurred backdrop for portrait/landscape harmony */}
             <Image
               src={activePhoto.src}
               alt=""
@@ -150,7 +154,6 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
               </motion.div>
             </AnimatePresence>
 
-            {/* Bottom & Top subtle gradients */}
             <div
               className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none"
               aria-hidden="true"
@@ -165,7 +168,7 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
               <button
                 type="button"
                 onClick={() => onOpenLightbox(activePhoto.src)}
-                aria-label={`Agrandir en plein écran : ${activePhoto.title}`}
+                aria-label={`${t.gallerySection.fullscreenPrefix} ${activePhoto.title}`}
                 className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white hover:bg-black/80 transition-colors"
               >
                 <Expand className="w-4 h-4" aria-hidden="true" />
@@ -176,7 +179,7 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
             <button
               type="button"
               onClick={goPrev}
-              aria-label="Photographie précédente"
+              aria-label={t.gallerySection.prevPhoto}
               className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white hover:bg-black/80 transition-colors"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
@@ -185,7 +188,7 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
             <button
               type="button"
               onClick={goNext}
-              aria-label="Photographie suivante"
+              aria-label={t.gallerySection.nextPhoto}
               className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-white hover:bg-black/80 transition-colors"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
@@ -208,7 +211,7 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
           <div className="bg-[#1C1C1A] border-t border-white/10 px-3 sm:px-4 py-3">
             <div
               role="listbox"
-              aria-label="Miniatures de la galerie"
+              aria-label={t.gallerySection.thumbnailsAriaLabel}
               className="flex items-center gap-2.5 overflow-x-auto pb-1 scroll-smooth [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.22)_transparent]"
             >
               {filteredPhotos.map((photo, index) => {

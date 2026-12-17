@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Expand, ImageIcon } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n';
 
 interface VillaImageProps {
   src: string;
@@ -23,9 +24,11 @@ export default function VillaImage({
   sizes = '(max-width: 768px) 100vw, 50vw',
   className = 'object-cover',
   onZoom,
-  zoomLabel = 'Agrandir la photographie',
+  zoomLabel,
 }: VillaImageProps) {
   const [hasError, setHasError] = useState(false);
+  const { t } = useLanguage();
+  const resolvedZoomLabel = zoomLabel ?? t.villaImage.defaultZoomLabel;
 
   if (hasError) {
     return (
@@ -57,7 +60,7 @@ export default function VillaImage({
         <button
           type="button"
           onClick={onZoom}
-          aria-label={zoomLabel}
+          aria-label={resolvedZoomLabel}
           className="absolute bottom-3.5 right-3.5 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#141414]/70 text-white backdrop-blur-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 hover:bg-[#141414] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <Expand className="w-4 h-4" aria-hidden="true" />

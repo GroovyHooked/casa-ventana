@@ -2,21 +2,29 @@
 
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n';
+import type { Locale } from '@/lib/translations';
 
 interface NavbarProps {
   onOpenBooking: (presetSubject?: string) => void;
 }
 
-const NAV_LINKS = [
-  { href: '#villa', label: 'La Villa' },
-  { href: '#chambres', label: 'Chambres' },
-  { href: '#espaces', label: 'Espaces' },
-  { href: '#retraite', label: 'Nature & Climat' },
-  { href: '#art-de-vivre', label: 'Art de vivre' },
+const LOCALES: { code: Locale; label: string }[] = [
+  { code: 'fr', label: 'FR' },
+  { code: 'en', label: 'EN' },
 ];
 
 export default function Navbar({ onOpenBooking }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { locale, setLocale, t } = useLanguage();
+
+  const navLinks = [
+    { href: '#villa', label: t.navbar.links.villa },
+    { href: '#chambres', label: t.navbar.links.rooms },
+    { href: '#espaces', label: t.navbar.links.spaces },
+    { href: '#retraite', label: t.navbar.links.retreat },
+    { href: '#art-de-vivre', label: t.navbar.links.lifestyle },
+  ];
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -26,20 +34,47 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const renderLanguageSwitcher = (className = '') => (
+    <div
+      role="group"
+      aria-label={t.navbar.languageLabel}
+      className={`inline-flex items-center rounded-full border border-[#D9D7D0] bg-[#F7F6F2] p-0.5 shrink-0 ${className}`}
+    >
+      {LOCALES.map((item) => {
+        const isActive = locale === item.code;
+        return (
+          <button
+            key={item.code}
+            type="button"
+            onClick={() => setLocale(item.code)}
+            aria-pressed={isActive}
+            className={`px-2.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap ${
+              isActive
+                ? 'bg-[#141414] text-white'
+                : 'text-[#555553] hover:text-[#141414]'
+            }`}
+          >
+            {item.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
     <>
       {/* Top Announcement Strip */}
       <div className="w-full bg-[#141414] text-white py-2 px-4">
         <p className="max-w-7xl mx-auto text-center text-[13px] leading-5 text-white/90">
-          Matapalo, Puntarenas · Villa vue océan & piscine au cœur de la forêt tropicale du Costa Rica.
+          {t.navbar.announcement}
         </p>
       </div>
 
       {/* Floating Sticky Navigation Bar (3-zone Top Bar Contract) */}
       <header className="sticky top-3 z-40 px-4 sm:px-6 pt-3">
         <nav
-          aria-label="Navigation principale"
-          className="max-w-7xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-[#D9D7D0]/60 px-5 py-2.5 flex items-center justify-between gap-8"
+          aria-label={t.navbar.navAriaLabel}
+          className="max-w-7xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-[#D9D7D0]/60 px-5 py-2.5 flex items-center justify-between gap-4 sm:gap-8"
         >
           {/* Zone 1: Brand wordmark (single line, no clutter) */}
           <a
@@ -51,7 +86,7 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
 
           {/* Zone 2: 5 concise single-line text nav links */}
           <div className="hidden lg:flex items-center gap-7">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -62,21 +97,25 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
             ))}
           </div>
 
-          {/* Zone 3: 1 primary action (+ mobile menu trigger on <lg) */}
+          {/* Zone 3: Language switcher + 1 primary action (+ mobile menu trigger on <lg) */}
           <div className="flex items-center gap-2 shrink-0">
+            {renderLanguageSwitcher('hidden sm:inline-flex')}
+
             <button
               type="button"
               onClick={() => onOpenBooking()}
-              className="inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-5 py-2.5 text-sm font-medium transition-opacity duration-150 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414] whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium transition-opacity duration-150 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414] whitespace-nowrap shrink-0"
             >
-              Vérifier la disponibilité
+              {t.navbar.cta}
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+              aria-label={
+                mobileMenuOpen ? t.navbar.closeMenu : t.navbar.openMenu
+              }
               className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#D9D7D0] bg-white text-[#141414] hover:bg-[#F2F1ED] transition-colors shrink-0"
             >
               {mobileMenuOpen ? (
@@ -91,7 +130,7 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden max-w-7xl mx-auto mt-2 rounded-[24px] bg-white border border-[#D9D7D0] shadow-lg p-5 flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -106,8 +145,15 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
               onClick={() => setMobileMenuOpen(false)}
               className="px-4 py-3 rounded-xl text-base font-medium text-[#141414] hover:bg-[#F2F1ED] transition-colors"
             >
-              Tarifs & Localisation
+              {t.navbar.links.rates}
             </a>
+
+            <div className="mt-2 pt-3 border-t border-[#EFEEEA] px-4 flex items-center justify-between">
+              <span className="text-sm font-medium text-[#555553]">
+                {t.navbar.languageLabel}
+              </span>
+              {renderLanguageSwitcher()}
+            </div>
           </div>
         )}
       </header>
