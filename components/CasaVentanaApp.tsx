@@ -426,7 +426,7 @@ export default function CasaVentanaApp() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
               <div className="lg:col-span-4 flex flex-col gap-3">
                 <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#141414]">
-                  Casa Ventana
+                  Finca Ventanas
                 </span>
                 <p className="text-sm leading-[22px] text-[#555553]">
                   {t.footer.tagline}
@@ -539,7 +539,7 @@ export default function CasaVentanaApp() {
                 lineHeight: 0.85,
               }}
             >
-              Casa ventana
+              Finca Ventanas
             </p>
           </div>
         </footer>

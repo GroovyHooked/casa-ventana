@@ -81,7 +81,7 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
             href="#top"
             className="text-xs font-semibold uppercase tracking-[0.14em] text-[#141414] whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] rounded-full"
           >
-            Casa Ventana
+            Finca Ventanas
           </a>
 
           {/* Zone 2: 5 concise single-line text nav links */}
