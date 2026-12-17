@@ -106,6 +106,9 @@ export default function RoomsSection({
                       onZoom={() => onOpenLightbox(room.image)}
                       zoomLabel={`${t.roomsSection.zoomPrefix} ${room.name}`}
                     />
+                    <span className="pointer-events-none absolute top-3 left-3 inline-flex items-center rounded-full bg-white/92 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold tracking-[0.3px] text-[#141414] shadow-sm">
+                      {room.buildingLabel}
+                    </span>
                   </div>
 
                   <div className="px-2 flex flex-col gap-2.5">
@@ -170,6 +173,9 @@ export default function RoomsSection({
                     onZoom={() => onOpenLightbox(activeRoom.image)}
                     zoomLabel={`${t.roomsSection.zoomPrefix} ${activeRoom.name}`}
                   />
+                  <span className="pointer-events-none absolute top-4 left-4 inline-flex items-center rounded-full bg-white/92 backdrop-blur-sm px-3.5 py-1.5 text-xs font-semibold tracking-[0.3px] text-[#141414] shadow-sm">
+                    {activeRoom.buildingLabel}
+                  </span>
                 </div>
               </div>
 
