@@ -1,0 +1,583 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chambres &amp; Espaces — Casa ventana</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="df36801f1306ae49===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E2B44F',
+        'ink': '#141414',
+        'on-ink': '#FFFFFF',
+        'light-primary': '#795900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E2B44F',
+        'light-on-primary-container': '#261A00',
+        'light-secondary': '#6F5C34',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F7DCAB',
+        'light-on-secondary-container': '#261A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F7F6F2',
+        'light-on-background': '#141414',
+        'light-surface': '#F7F6F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F1ED',
+        'light-surface-container': '#EFEEEA',
+        'light-surface-container-high': '#E9E8E4',
+        'light-surface-container-highest': '#E3E2DF',
+        'light-on-surface': '#141414',
+        'light-on-surface-variant': '#555553',
+        'light-outline': '#807664',
+        'light-outline-variant': '#D9D7D0',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFD06C',
+        'dark-on-primary': '#402D00',
+        'dark-primary-container': '#E2B44F',
+        'dark-on-primary-container': '#261A00',
+        'dark-secondary': '#DDC393',
+        'dark-on-secondary': '#3E2E0B',
+        'dark-secondary-container': '#584721',
+        'dark-on-secondary-container': '#FADFAD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2DF',
+        'dark-surface': '#121412',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2DF',
+        'dark-on-surface-variant': '#D2C5B1',
+        'dark-outline': '#9A8F7D',
+        'dark-outline-variant': '#4E4636',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['80px', { lineHeight: '82px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['60px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- Barre d'annonce supérieure -->
+  <div class="w-full bg-ink text-on-ink py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-ink text-center">
+        Un séjour au rythme doux vous attend à Matapalo, Puntarenas.
+      </p>
+    </div>
+  </div>
+
+  <!-- Barre de navigation flottante -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6 pt-4">
+    <nav aria-label="Navigation principale" class="max-w-7xl mx-auto rounded-full bg-light-surface-container-lowest shadow-md px-5 py-2.5 flex items-center justify-between gap-4">
+      <a href="../casa-ventana-accueil/CasaVentanaAccueil.html" class="inline-flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink rounded-full">
+        <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">CASA VENTANA</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="../casa-ventana-accueil/CasaVentanaAccueil.html#villa" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">La Villa</a>
+        <a href="#" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface transition-colors duration-state-change">Chambres</a>
+        <a href="../casa-ventana-accueil/CasaVentanaAccueil.html#retraite" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Retraite</a>
+        <a href="../casa-ventana-accueil/CasaVentanaAccueil.html#art-de-vivre" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Art de vivre</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Contact</a>
+      </div>
+
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-open-booking type="button" class="inline-flex items-center gap-2.5 rounded-full bg-ink text-on-ink px-5 py-2.5 font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="label-lg">Vérifier la disponibilité</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- En-tête éditorial de page -->
+    <section class="pt-14 pb-12 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-col items-start gap-6">
+        <div class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">3 CHAMBRES · 6 VOYAGEURS · MATAPALO</span>
+        </div>
+
+        <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-light-on-surface text-balance max-w-4xl">
+          Trois refuges entre ciel, canopée et océan.
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+          Chaque chambre de Casa ventana possède sa propre atmosphère, sa salle d&#39;eau ouverte sur la nature et un accès privilégié aux espaces communs de la villa.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-2">
+          <a href="#suite-ocean" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-2 font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="body-md">Suite Océan · 42 m²</span>
+          </a>
+          <a href="#chambre-canopee" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-2 font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="body-md">Chambre Canopée · 34 m²</span>
+          </a>
+          <a href="#pavillon-piscine" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-2 font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="body-md">Pavillon Piscine · 38 m²</span>
+          </a>
+          <a href="#espaces-communs" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-2 font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="body-md">Espaces à partager</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chambre 01 : Suite Océan -->
+    <section id="suite-ocean" class="py-12 lg:py-16 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpldX0L3AGddnxkqAcq9NkGwpow9aoG3GbvkQk42Y04PY1uW--QH6WCqvfKC2AmVSH_v6vT6WEKxTYluAju1iynpO9VUQQHKr1Bt1tzzW6SVCq1tn-X85h2s2o7hb9OyUpqiahvr1s4vyNUGlHbLOnd2mjZurHANZK5IbxSq_RTzqGKMYjFd8GXLMzHVoacwD2uvTFqX3ZA8R8QP1fzFad10msrjapnwTVt4hCd5tGTxrh3A" alt="Suite Océan avec lit king-size et terrasse face au Pacifique" class="w-full h-full object-cover" data-stitch-original-src="0602677af5695184===../../images/room_ocean.jpg">
+            <div class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Vue mer panoramique</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col items-start gap-5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">CHAMBRE 01 · NIVEAU SUPÉRIEUR</span>
+
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">
+            Suite Océan
+          </h2>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Ouverte sur une vaste terrasse privée face au Pacifique, la Suite Océan conjugue lit king-size en teck, brise marine et salle de bain minérale à ciel ouvert.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Lit King-size</span>
+            </span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">42 m² · 2 voyageurs</span>
+            </span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Douche extérieure</span>
+            </span>
+          </div>
+
+          <button data-open-booking type="button" class="mt-2 inline-flex items-center gap-2.5 rounded-full bg-ink text-on-ink px-6 py-3 font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Réserver votre séjour</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chambre 02 : Chambre Canopée -->
+    <section id="chambre-canopee" class="py-12 lg:py-16 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col items-start gap-5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">CHAMBRE 02 · CÔTÉ FORÊT TROPICALE</span>
+
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">
+            Chambre Canopée
+          </h2>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Baignée d&#39;une lumière douce filtrée par les palmes, cette chambre enveloppante offre une vue directe sur la forêt tropicale et le chant matinal des toucans.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Lit Queen-size</span>
+            </span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">34 m² · 2 voyageurs</span>
+            </span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Terrasse ombragée</span>
+            </span>
+          </div>
+
+          <button data-open-booking type="button" class="mt-2 inline-flex items-center gap-2.5 rounded-full bg-ink text-on-ink px-6 py-3 font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Réserver votre séjour</span>
+          </button>
+        </div>
+
+        <div class="lg:col-span-6 order-1 lg:order-2">
+          <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5UKZTZd4GWHWL84e9NnjXA9rXs6d1Vsp14_JX7vqbwK9PT5a0afLDjTgVZezJeh92HVjrHi1J3Bcsv_xt4Gw4EfLOOihweT4QyxVqAJvMVO5neOg3Bp4Oek3MgK-X1cx0H-3CDcfJqPlIgj0y2OPYxuWsmxUXLWQGvG18BLkZ-yxK7bO5B0CcptPIOA9valw_OEIDrTSM2npApWzdDe16tRzLpqWEXkc02ChR8xD0K7_8hA" alt="Chambre Canopée entourée par la forêt tropicale de Matapalo" class="w-full h-full object-cover" data-stitch-original-src="ebff72cbcb0210e5===../../images/room_canopy.jpg">
+            <div class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Immersion jungle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chambre 03 : Pavillon Piscine -->
+    <section id="pavillon-piscine" class="py-12 lg:py-16 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-6">
+          <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwl9BdSqiZf5IBVoIrxxltyBXPBEt7IzekdtoSWdT3gXsQEa87jebEsG0bGHDnYU8TqwVFkHWOPCUWCGfKvj3f4oTxeCHqagxszSHjzeuFXiH_jXwAX0SY517tyvzjohGsFEFA0yWNz97Jx1kOh-fV8NXPTTVK9lpv_8WIr_VZGEn9QQnpDHhtpqnQ1n0fvATpZiP8ZGVGh6wXNQetdGgdoN7XzPQ_oksAHD2zHuu-plo" alt="Pavillon Piscine avec accès direct au deck en teck et bassin à débordement" class="w-full h-full object-cover" data-stitch-original-src="c5dafbbd3c18b493===../../images/room_pool.jpg">
+            <div class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Accès piscine</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col items-start gap-5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">CHAMBRE 03 · BORD DE PISCINE</span>
+
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">
+            Pavillon Piscine
+          </h2>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            De plain-pied sur le deck en teck, le Pavillon Piscine permet de plonger dans le bassin à débordement dès le réveil, à l&#39;abri d&#39;une végétation luxuriante.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">King ou 2 lits simples</span>
+            </span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">38 m² · 2 voyageurs</span>
+            </span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 text-light-on-surface shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Deck en teck</span>
+            </span>
+          </div>
+
+          <button data-open-booking type="button" class="mt-2 inline-flex items-center gap-2.5 rounded-full bg-ink text-on-ink px-6 py-3 font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Réserver votre séjour</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espaces Communs de la Villa -->
+    <section id="espaces-communs" class="py-16 lg:py-section px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">ESPACES COMMUNS</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Les espaces à partager.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Des lieux pensés pour se retrouver à six, entre salon ouvert sur la brise, piscine à débordement et terrasse panoramique.
+            </p>
+          </div>
+
+          <button data-open-booking type="button" class="inline-flex items-center gap-2.5 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-lowest self-start md:self-auto shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Vérifier la disponibilité</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="rounded-lg bg-light-surface-container-lowest p-4 shadow-sm flex flex-col gap-4 h-full">
+            <div class="rounded-DEFAULT overflow-hidden aspect-[4/3] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIGRFh07QxzyMe4UiLuewpjvy-7FFJZTtcXfDLLqPc_5yOa6xMDF2ZwtT9uLoX6rYZLysTdEVdBThUEMGbMtIDcugoCpFKtHXCMOMSmXPmjPl2XSEfrQZITx8yAXGil56iRIQrfGCW7PPMRKV7sBgZrWQuHZiHl0ltuySy6Zt3GrueKPr6D4llFZL2DgxGJnXV6UDYXpPLv6oH16-q_9NaTepRoF6z4comnjRRSfl4qUHXGPt6" alt="Grand salon ouvert sur la piscine et l&#39;océan à Casa ventana" class="w-full h-full object-cover" data-stitch-original-src="1e213522ac9aa06c===../../images/space_living.jpg">
+            </div>
+            <div class="px-2 pb-2 flex flex-col gap-2">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Grand Salon Ouvert</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Salon ventilé naturellement, grande table en bois massif et cuisine équipée ouverte sur l&#39;horizon.
+              </p>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest p-4 shadow-sm flex flex-col gap-4 h-full">
+            <div class="rounded-DEFAULT overflow-hidden aspect-[4/3] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBb-opATwgps7id6TrD7z_AwLoRRHc7jEZyo5zWzWeYUW6FHszH3EE4Vo1IX845gERsga_I-pnpubCpW398ufZEs2rvY5W-dcxVIhtZJmDnzD0TdHr77GY07YIr3k7OJlNFPwkiNgZIZSS2zsPAmw8D6olkUveoBZ5DiJ5izsMAN5BQH7qDp7q1x1uSgIuik94dGY1Aidj5d8wp-Z3kZZny55RR96hUo6CyaQbWN3m3QGxkZe16Wdt6-w" alt="Piscine à débordement et bains de soleil face à l&#39;océan Pacifique" class="w-full h-full object-cover" data-stitch-original-src="118d6865f859d676===../../images/space_pool_deck.jpg">
+            </div>
+            <div class="px-2 pb-2 flex flex-col gap-2">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Piscine à Débordement</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Bassin de 14 mètres face à la mer, bains de soleil en teck et douche extérieure sous les palmiers.
+              </p>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest p-4 shadow-sm flex flex-col gap-4 h-full">
+            <div class="rounded-DEFAULT overflow-hidden aspect-[4/3] bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQ36yiOjZttPFgld3xuLoy_3HvHUiCurtWkG01vzriwoL6A20lpHuiDzgk9Z9MsYmOj-vfZMZxR0OsK1ViZ_DsxDTMWfXnS5kI8Ht8RPlIJy4GmLp3qxAg80EZqYDWWaiuOfRtn5YnGBgFt58ti-BrnvvHOS-o6aN-FTXkvifM9661r9wI2A61bIs8zHLQ2zPfdU-eara6k1K9-N-pZ_haw43EalK4He3s1gnWXHQ9laboGXOdDpEiXA" alt="Terrasse en teck surplombant la canopée tropicale de Matapalo" class="w-full h-full object-cover" data-stitch-original-src="8ce8fba30ed1d649===../../images/space_yoga_deck.jpg">
+            </div>
+            <div class="px-2 pb-2 flex flex-col gap-2">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Terrasse &amp; Yoga Deck</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Plateforme suspendue au-dessus de la canopée pour la pratique matinale ou les couchers de soleil.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bannière finale de réservation privative -->
+    <section class="pb-20 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto rounded-xl bg-ink text-on-ink p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-ink">LOCATION PRIVATIVE ENTIÈRE</span>
+          </div>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-ink text-balance">
+            La villa entière, rien que pour vous.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-ink/85 text-pretty">
+            Casa ventana se loue exclusivement dans son intégralité (3 chambres, jusqu&#39;à 6 voyageurs) pour préserver votre intimité absolue à Matapalo.
+          </p>
+        </div>
+
+        <button data-open-booking type="button" class="inline-flex items-center gap-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface px-7 py-3.5 font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg">Vérifier la disponibilité</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (identique à la page d'accueil) -->
+  <footer id="contact" class="bg-light-surface-container-lowest rounded-t-xl pt-16 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">CASA VENTANA</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Une villa privée d&#39;exception à Matapalo, Puntarenas.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Playa Matapalo, Canton d&#39;Aguirre<br>Puntarenas, Costa Rica
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">LA VILLA</span>
+          <a href="#" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">Chambres &amp; Espaces</a>
+          <a href="../casa-ventana-accueil/CasaVentanaAccueil.html#art-de-vivre" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">Expériences</a>
+          <a href="../casa-ventana-accueil/CasaVentanaAccueil.html#retraite" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">Bien-être</a>
+          <button data-open-booking type="button" data-design-text-token="body-md" class="text-left font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">Disponibilités</button>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">CONTACT</span>
+          <a href="mailto:bonjour@casaventana.cr" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">bonjour@casaventana.cr</a>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">+506 2777 0148</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">3 chambres · 6 voyageurs · Piscine</span>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface">SUIVRE</span>
+          <a href="#contact" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">Instagram</a>
+          <a href="#contact" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant hover:text-light-on-surface">Pinterest</a>
+        </div>
+      </div>
+
+      <div class="border-t border-light-outline-variant py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-light-on-surface-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md">© 2026 Casa ventana. Tous droits réservés.</p>
+        <div class="flex items-center gap-6">
+          <a href="#contact" data-design-text-token="body-md" class="font-body text-body-md hover:text-light-on-surface">Politique de confidentialité</a>
+          <a href="#contact" data-design-text-token="body-md" class="font-body text-body-md hover:text-light-on-surface">Conditions générales</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full px-4 sm:px-8 pt-4 select-none overflow-hidden" aria-hidden="true">
+      <p class="font-display text-light-on-surface text-center leading-none tracking-tight whitespace-nowrap" style="font-size: clamp(64px, 16vw, 230px); line-height: 0.85;">
+        Casa ventana
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modale de demande de disponibilité / réservation -->
+  <div id="booking-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-scrim/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest p-6 sm:p-8 shadow-xl relative">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">MATAPALO · PUNTARENAS</span>
+          <h2 id="booking-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile text-light-on-surface">Réserver votre séjour</h2>
+        </div>
+        <button id="close-booking" type="button" aria-label="Fermer la fenêtre de réservation" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-lg">close</span>
+        </button>
+      </div>
+
+      <form id="booking-form" class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Arrivée</span>
+            <input type="date" required class="rounded-DEFAULT border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-ink focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Départ</span>
+            <input type="date" required class="rounded-DEFAULT border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-ink focus:ring-0">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Voyageurs (max. 6)</span>
+            <select class="rounded-DEFAULT border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-ink focus:ring-0">
+              <option>2 voyageurs</option>
+              <option>4 voyageurs</option>
+              <option selected>6 voyageurs</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email</span>
+            <input type="email" required placeholder="vous@domaine.fr" class="rounded-DEFAULT border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-ink focus:ring-0">
+          </label>
+        </div>
+
+        <button type="submit" class="mt-2 inline-flex items-center justify-center gap-2.5 rounded-full bg-ink text-on-ink px-6 py-3 font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg">Envoyer la demande de disponibilité</span>
+        </button>
+      </form>
+
+      <div id="booking-confirmation" hidden class="py-6 text-center flex flex-col items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined">check</span>
+        </div>
+        <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Demande transmise</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Notre conciergerie à Matapalo vous confirmera les disponibilités de Casa ventana sous 24 heures.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('booking-modal');
+      const form = document.getElementById('booking-form');
+      const confirmation = document.getElementById('booking-confirmation');
+      const closeBtn = document.getElementById('close-booking');
+      const openers = document.querySelectorAll('[data-open-booking]');
+
+      function openModal() {
+        form.hidden = false;
+        confirmation.hidden = true;
+        modal.hidden = false;
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      openers.forEach(function (btn) {
+        btn.addEventListener('click', openModal);
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        form.hidden = true;
+        confirmation.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>
