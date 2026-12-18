@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight, Wind, Trees, Sun, MapPin, Clock, Check } from "lucide-react";
@@ -22,8 +22,11 @@ import GallerySection from "./GallerySection";
 import AccessSection from "./AccessSection";
 import FaqSection from "./FaqSection";
 
+import type { LegalDocType } from "./LegalModal";
+
 const BookingModal = dynamic(() => import("./BookingModal"), { ssr: false });
 const LightboxModal = dynamic(() => import("./LightboxModal"), { ssr: false });
+const LegalModal = dynamic(() => import("./LegalModal"), { ssr: false });
 
 const WELLNESS_ICONS = {
   souffle: Wind,
@@ -35,6 +38,7 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingPreset, setBookingPreset] = useState("");
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
   const { locale, t } = useLanguage();
   const legalPaths = LEGAL_PATHS[locale];
   const guidePaths = GUIDE_PATHS[locale];
@@ -58,6 +62,17 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
       locale,
       preset_subject: presetSubject || "general",
     });
+  };
+
+  const handleOpenLegal = (
+    e: MouseEvent<HTMLAnchorElement>,
+    docType: Exclude<LegalDocType, null>,
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    setLegalDoc(docType);
   };
 
   return (
@@ -571,12 +586,14 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
               <div className="flex items-center gap-6">
                 <Link
                   href={legalPaths.privacy}
+                  onClick={(e) => handleOpenLegal(e, "privacy")}
                   className="text-sm hover:text-[#141414] transition-colors"
                 >
                   {t.footer.privacy}
                 </Link>
                 <Link
                   href={legalPaths.terms}
+                  onClick={(e) => handleOpenLegal(e, "terms")}
                   className="text-sm hover:text-[#141414] transition-colors"
                 >
                   {t.footer.terms}
@@ -618,6 +635,10 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
             onClose={() => setLightboxSrc(null)}
             onSelectImage={(src) => setLightboxSrc(src)}
           />
+        )}
+
+        {legalDoc && (
+          <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
         )}
       </div>
   );
