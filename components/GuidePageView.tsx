@@ -103,6 +103,7 @@ export default function GuidePageView({
             <Link
               href={otherLocalePath}
               hrefLang={LOCALE_CONFIG[otherLocale].hrefLang}
+              scroll={false}
               className="rounded-full border border-[#D9D7D0] px-3 py-1.5 text-xs font-semibold text-[#555553] hover:text-[#141414] hover:bg-[#F2F1ED] transition-colors"
             >
               {otherLocale.toUpperCase()}

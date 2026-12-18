@@ -50,8 +50,12 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
             key={item.code}
             href={config.path}
             hrefLang={config.hrefLang}
+            scroll={false}
             aria-current={isActive ? "page" : undefined}
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={(e) => {
+              if (isActive) e.preventDefault();
+              setMobileMenuOpen(false);
+            }}
             className={`px-2.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap ${
               isActive
                 ? "bg-[#141414] text-white"
