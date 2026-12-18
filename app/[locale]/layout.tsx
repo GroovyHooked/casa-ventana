@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { instrumentSerif, instrumentSans } from '@/lib/fonts';
 import { LanguageProvider } from '@/lib/i18n';
 import {
@@ -107,6 +108,8 @@ export default async function LocaleLayout({
   const locale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const { htmlLang } = LOCALE_CONFIG[locale];
   const translations = TRANSLATIONS[locale];
+  const rawGaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
+  const gaMeasurementId = /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : '';
 
   return (
     <html
@@ -117,6 +120,17 @@ export default async function LocaleLayout({
         suppressHydrationWarning
         className="min-h-screen bg-[#F7F6F2] text-[#141414] font-sans antialiased selection:bg-[#E2B44F] selection:text-[#261A00]"
       >
+        {gaMeasurementId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaMeasurementId}', { anonymize_ip: true });`}
+            </Script>
+          </>
+        )}
         <LanguageProvider initialLocale={locale} translations={translations}>
           {children}
         </LanguageProvider>

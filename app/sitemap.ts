@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import {
+  GUIDE_PATHS,
   LEGAL_PATHS,
   LOCALES,
   OG_IMAGE_PATH,
@@ -25,6 +26,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       en: `${SITE_URL}/en`,
       fr: `${SITE_URL}/fr`,
       'x-default': `${SITE_URL}/en`,
+    },
+  };
+
+  const osaGuideAlternates = {
+    languages: {
+      'en-US': `${SITE_URL}${GUIDE_PATHS.en.osa}`,
+      en: `${SITE_URL}${GUIDE_PATHS.en.osa}`,
+      fr: `${SITE_URL}${GUIDE_PATHS.fr.osa}`,
+      'x-default': `${SITE_URL}${GUIDE_PATHS.en.osa}`,
+    },
+  };
+
+  const accessGuideAlternates = {
+    languages: {
+      'en-US': `${SITE_URL}${GUIDE_PATHS.en.access}`,
+      en: `${SITE_URL}${GUIDE_PATHS.en.access}`,
+      fr: `${SITE_URL}${GUIDE_PATHS.fr.access}`,
+      'x-default': `${SITE_URL}${GUIDE_PATHS.en.access}`,
     },
   };
 
@@ -55,6 +74,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: homeAlternates,
       images: SITEMAP_IMAGES,
     })),
+    {
+      url: `${SITE_URL}${GUIDE_PATHS.en.osa}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: osaGuideAlternates,
+      images: [`${SITE_URL}/images/gallery/vue-aerienne-cote-pacifique.jpg`],
+    },
+    {
+      url: `${SITE_URL}${GUIDE_PATHS.fr.osa}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: osaGuideAlternates,
+      images: [`${SITE_URL}/images/gallery/vue-aerienne-cote-pacifique.jpg`],
+    },
+    {
+      url: `${SITE_URL}${GUIDE_PATHS.en.access}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: accessGuideAlternates,
+      images: [`${SITE_URL}/images/gallery/vue-aerienne-jungle-ocean.jpg`],
+    },
+    {
+      url: `${SITE_URL}${GUIDE_PATHS.fr.access}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: accessGuideAlternates,
+      images: [`${SITE_URL}/images/gallery/vue-aerienne-jungle-ocean.jpg`],
+    },
     {
       url: `${SITE_URL}${LEGAL_PATHS.en.privacy}`,
       lastModified,
