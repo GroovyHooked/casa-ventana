@@ -95,8 +95,8 @@ export default function StructuredData({ locale }: { locale: Locale }) {
           additionalType: 'EntirePlace',
           name:
             locale === 'en'
-              ? 'Main Villa & Two-Story Guest Casita'
-              : 'Villa principale & Casita d’invités',
+              ? 'Main Villa & Two-Story Private Casita'
+              : 'Villa principale & Casita privée',
           numberOfBedrooms: 3,
           numberOfBathroomsTotal: 3,
           occupancy: {
