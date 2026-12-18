@@ -66,6 +66,12 @@ export interface SeasonalRate {
   note: string;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 const VILLA_STATS_BY_LOCALE: Record<Locale, VillaStat[]> = {
   fr: [
     { label: 'Chambres indépendantes', value: '03', detail: '1 master villa · 2 casita invités' },
@@ -169,7 +175,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
       longDescription:
         'The centerpiece of Finca Ventanas, the Master Suite occupies a privileged wing of the main villa. It flows directly into the open-plan living space—lounge, dining room, and kitchen—while floor-to-ceiling glass doors open onto the terrace, pool, and Pacific horizon. It includes a spacious bathroom with a walk-in shower, a private fridge, and a coffee & tea station.',
       capacity: '2 guests',
-      surface: '42 m²',
+      surface: '450 sq ft',
       bedding: 'Teak King-size bed',
       highlight: 'Living area · Pool deck · Walk-in shower',
       specs: [
@@ -193,7 +199,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
       longDescription:
         'Reached by an exterior wooden staircase, the upper suite crowns the intimate two-story guest building right beside the main villa. Designed for complete privacy, it opens onto a private balcony with rocking chairs facing the treetops and ocean, complete with a spacious walk-in shower bathroom, private fridge, and coffee & tea station.',
       capacity: '2 guests',
-      surface: '36 m²',
+      surface: '390 sq ft',
       bedding: 'Teak King-size bed',
       highlight: 'Private balcony · Independent entry · Coffee/Tea',
       specs: [
@@ -217,7 +223,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
       longDescription:
         'Set on the lower level of the two-story guest building right next to the main house, this step-free guest suite is framed by glass doors on two sides for effortless cross-breeze and lush garden views. It offers full independence with a spacious walk-in shower bathroom, private fridge, and coffee & tea station.',
       capacity: '2 guests',
-      surface: '34 m²',
+      surface: '365 sq ft',
       bedding: 'Cedar Queen-size bed',
       highlight: 'Step-free · Dual garden views · Coffee/Tea',
       specs: [
@@ -260,7 +266,7 @@ const COMMON_SPACES_BY_LOCALE: Record<Locale, CommonSpace[]> = {
       id: 'grand-salon',
       number: '01',
       title: 'Breezy Great Room',
-      dimensions: '85 m² · Constant breeze',
+      dimensions: '915 sq ft · Constant breeze',
       description:
         'Open living room crossed by a steady gentle breeze so you never feel hot, with an equipped kitchen and canopy views.',
       image: '/images/gallery/grand-salon-canape-lin.jpg',
@@ -270,7 +276,7 @@ const COMMON_SPACES_BY_LOCALE: Record<Locale, CommonSpace[]> = {
       id: 'piscine-debordement',
       number: '02',
       title: 'Infinity Pool & Ocean View',
-      dimensions: '14 m × 4 m · Facing the Pacific',
+      dimensions: '46 × 13 ft · Facing the Pacific',
       description:
         'Ocean-view infinity pool with teak loungers and a front-row perch for spotting toucans, monkeys, coatis, and parrots.',
       image: '/images/gallery/piscine-horizon-pacifique.jpg',
@@ -337,7 +343,7 @@ const CULINARY_MOMENTS_BY_LOCALE: Record<Locale, CulinaryMoment[]> = {
     },
     {
       time: 'Journée — À 10 min en voiture',
-      title: 'Plages de surf de Matapalo',
+      title: 'Plages de surf de Cabo Matapalo',
       detail: 'Vagues et plages sauvages, puis retour à la fraîcheur de la piscine. Corcovado à 30 min pour les explorateurs.',
     },
     {
@@ -354,7 +360,7 @@ const CULINARY_MOMENTS_BY_LOCALE: Record<Locale, CulinaryMoment[]> = {
     },
     {
       time: 'Daytime — 10 min by car',
-      title: 'Matapalo’s surf beaches',
+      title: 'Cabo Matapalo’s surf beaches',
       detail: 'Waves and wild beaches, then back to the cool pool. Corcovado is 30 minutes away for explorers.',
     },
     {
@@ -1158,4 +1164,105 @@ export function getGalleryPhotos(locale: Locale): GalleryPhoto[] {
     title: photo[locale].title,
     subtitle: photo[locale].subtitle,
   }));
+}
+
+const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
+  fr: [
+    {
+      id: 'getting-there',
+      question: 'Comment rejoindre Finca Ventanas depuis San José (SJO) ?',
+      answer:
+        'L’option la plus rapide est un vol intérieur de moins de 45 minutes entre l’aéroport international de San José (SJO) et Puerto Jiménez, suivi d’environ 40 minutes sur la route 245 vers Carate jusqu’à Cabo Matapalo. Il est aussi possible de venir par la route en 6 à 7 heures via l’autoroute panaméricaine et la côte Pacifique Sud.',
+    },
+    {
+      id: 'four-by-four',
+      question: 'Faut-il un véhicule 4x4 pour séjourner à Cabo Matapalo ?',
+      answer:
+        'Un véhicule 4x4 est recommandé pour emprunter la route 245 vers Carate et l’accès à la propriété, en particulier pendant la saison verte (mai à novembre). Vous pouvez louer un 4x4 directement à l’aérodrome de Puerto Jiménez ou réserver un taxi local.',
+    },
+    {
+      id: 'beaches-corcovado',
+      question:
+        'À quelle distance se trouvent les plages de surf et le parc national de Corcovado ?',
+      answer:
+        'Les plages sauvages et spots de surf de Cabo Matapalo sont à 10 minutes en voiture de la villa, et l’accès vers le parc national de Corcovado se situe à environ 30 minutes.',
+    },
+    {
+      id: 'climate-autonomy',
+      question: 'Comment vit-on le climat à la villa toute l’année ?',
+      answer:
+        'Perchée à 335 m d’altitude au-dessus de l’océan Pacifique, Finca Ventanas bénéficie d’une brise océanique constante qui traverse ses espaces ouverts du matin au soir. La propriété fonctionne en autonomie grâce à son système solaire et à son puits d’eau pure.',
+    },
+    {
+      id: 'wildlife-whales',
+      question:
+        'Quelle est la meilleure période pour observer la faune et les baleines à bosse ?',
+      answer:
+        'Les quatre espèces de singes de la péninsule d’Osa (hurleurs, capucins, atèles et saïmiris), les toucans, les perroquets et les pizotes vivent toute l’année autour des sentiers de la villa. Les baleines à bosse longent la côte pacifique d’août à octobre.',
+    },
+    {
+      id: 'included-min-stay',
+      question:
+        'Que comprend la location privative et quelle est la durée minimum de séjour ?',
+      answer:
+        'Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (1 master suite dans la villa principale et 2 suites indépendantes dans la casita attenante). Les tarifs (890 $ USD/nuit en Haute Saison de décembre à avril, 5 nuits minimum ; 690 $ USD/nuit en Saison Verte de mai à novembre, 3 nuits minimum) incluent le ménage quotidien, le linge en lin biologique, l’entretien de la piscine à débordement et l’accompagnement de notre conciergerie locale.',
+    },
+    {
+      id: 'groceries-dining',
+      question: 'Comment s’organiser pour les courses et les repas sur place ?',
+      answer:
+        'La villa dispose d’une grande cuisine ouverte équipée et chaque suite possède son frigidaire privé et un coin café/thé. Vous pouvez faire vos courses au supermarché BM de Puerto Jiménez, demander notre service de courses livrées ou un chef privé à domicile, ou réserver une table dans les lodges voisins situés à courte distance.',
+    },
+  ],
+  en: [
+    {
+      id: 'getting-there',
+      question: 'How do I get to Finca Ventanas from San José (SJO)?',
+      answer:
+        'The fastest option is a domestic flight of under 45 minutes from San José International Airport (SJO) to Puerto Jiménez, followed by a 40-minute drive along Route 245 toward Carate to Cabo Matapalo. You can also drive from San José in 6 to 7 hours via the Pan-American Highway and South Pacific coast.',
+    },
+    {
+      id: 'four-by-four',
+      question: 'Do I need a 4x4 vehicle in Cabo Matapalo?',
+      answer:
+        'Yes, a 4x4 is recommended for Route 245 toward Carate and the driveway to the property, especially during Green Season (May through November). Rental 4x4s can be delivered right to the Puerto Jiménez airstrip, or we can arrange a local taxi transfer.',
+    },
+    {
+      id: 'beaches-corcovado',
+      question:
+        'How far is the villa from surf beaches and Corcovado National Park?',
+      answer:
+        'Cabo Matapalo’s wild beaches and renowned surf breaks are 10 minutes away by car, and the gateway toward Corcovado National Park is about 30 minutes away.',
+    },
+    {
+      id: 'climate-autonomy',
+      question: 'What is the climate like at the villa year-round?',
+      answer:
+        'Perched at 1,100 feet (335 m) above the Pacific Ocean, Finca Ventanas catches a steady ocean breeze that keeps its open-plan living spaces cool and comfortable all day long. The estate runs off-grid on its own solar panel system and pure deep-well water.',
+    },
+    {
+      id: 'wildlife-whales',
+      question:
+        'When is the best time to see humpback whales and Osa Peninsula wildlife?',
+      answer:
+        'All four monkey species of the Osa Peninsula (howler, capuchin, spider, and squirrel monkeys), along with toucans, parrots, and coatis, live around the villa’s trails year-round. Humpback whales migrate along the Pacific coast from August to October.',
+    },
+    {
+      id: 'included-min-stay',
+      question:
+        'What is included in a full-villa rental, and what is the minimum stay?',
+      answer:
+        'Finca Ventanas is rented exclusively as a private estate for up to 6 guests (1 master suite in the main villa plus 2 independent guest suites in the adjacent two-story casita). Rates ($890 USD/night in High Season Dec–Apr, 5-night minimum; $690 USD/night in Green Season May–Nov, 3-night minimum) include daily housekeeping, organic linen bedding, infinity pool maintenance, and local concierge support.',
+    },
+    {
+      id: 'groceries-dining',
+      question: 'How do groceries, dining, and private chef services work?',
+      answer:
+        'The villa features a fully equipped open kitchen, and each suite has its own private fridge and coffee/tea station. Guests typically stock up at the BM supermarket in Puerto Jiménez, request our grocery delivery or private in-villa chef service, or book breakfast, lunch, or dinner at nearby Cabo Matapalo lodges.',
+    },
+  ],
+};
+
+export function getFaqItems(locale: Locale): FaqItem[] {
+  return FAQ_BY_LOCALE[locale];
 }

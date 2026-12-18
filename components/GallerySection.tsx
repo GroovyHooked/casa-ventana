@@ -105,9 +105,11 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
               return (
                 <button
                   key={category.id}
+                  id={`gallery-tab-${category.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-controls="gallery-panel"
                   onClick={() => handleCategoryChange(category.id)}
                   className={`inline-flex items-center justify-center rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap ${
                     isActive
@@ -124,6 +126,9 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
 
         {/* Main Viewer Card */}
         <div
+          id="gallery-panel"
+          role="tabpanel"
+          aria-labelledby={`gallery-tab-${activeCategory}`}
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === 'ArrowRight') {
@@ -250,7 +255,7 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
                   >
                     <Image
                       src={photo.src}
-                      alt={photo.title}
+                      alt={photo.alt}
                       fill
                       sizes="96px"
                       className="object-cover"
