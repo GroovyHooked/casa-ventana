@@ -285,11 +285,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       imageZoomLabel: "Agrandir la vue aérienne de Finca Ventanas",
     },
     roomsSection: {
-      eyebrow: "1 Master Suite dans la villa · 2 Suites Invités dans la casita",
+      eyebrow: "1 Master Suite dans la villa · 2 Suites Privées dans la casita",
       title:
-        "Une master suite dans la villa, deux suites invités indépendantes.",
+        "Une master suite dans la villa, deux suites privées indépendantes.",
       description:
-        "La master bedroom occupe la maison principale et s’ouvre directement sur l’espace à vivre — salon, salle à manger et cuisine — ainsi que sur la piscine. Juste à côté, un pavillon d’invités sur deux niveaux abrite deux chambres superposées, idéales pour partager la villa tout en préservant l’intimité de chacun.",
+        "La master bedroom occupe la maison principale et s’ouvre directement sur l’espace à vivre — salon, salle à manger et cuisine — ainsi que sur la piscine. Juste à côté, la casita sur deux niveaux abrite deux chambres superposées, idéales pour partager la villa tout en préservant l’intimité de chacun.",
       cta: "Réserver votre séjour",
       tablistAriaLabel: "Explorer les chambres",
       allSuitesTab: "Toutes les suites",
@@ -395,7 +395,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: "Location privative entière",
       title: "La maison entière, rien que pour vous.",
       description:
-        "Pendant votre séjour, Finca Ventanas est entièrement à vous : 1 master suite dans la villa principale et 2 suites d’invités indépendantes dans la casita attenante (grande salle de bain, douche à l’italienne, frigidaire, café et thé). Votre refuge privé, en toute intimité, au cœur de la péninsule d’Osa.",
+        "Pendant votre séjour, Finca Ventanas est entièrement à vous : 1 master suite dans la villa principale et 2 suites privées indépendantes dans la casita attenante (grande salle de bain, douche à l’italienne, frigidaire, café et thé). Votre refuge privé, en toute intimité, au cœur de la péninsule d’Osa.",
       cta: "Vérifier la disponibilité",
       perNight: "/ nuit",
       locationCard: {
@@ -585,10 +585,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     roomsSection: {
       eyebrow:
-        "1 Master Suite in the Main Villa · 2 Guest Suites in the Casita",
-      title: "One master suite in the villa, two private guest suites.",
+        "1 Master Suite in the Main Villa · 2 Private Suites in the Casita",
+      title: "One master suite in the villa, two private suites.",
       description:
-        "The master bedroom sits inside the main house, opening directly onto the living room, dining area, kitchen, and pool terrace. Just steps away, a two-story guest casita houses two stacked bedrooms—ideal for gathering effortlessly while giving every guest complete privacy.",
+        "The master bedroom sits inside the main house, opening directly onto the living room, dining area, kitchen, and pool terrace. Just steps away, a two-story casita houses two stacked bedrooms—ideal for gathering effortlessly while giving every guest complete privacy.",
       cta: "Book your stay",
       tablistAriaLabel: "Explore bedrooms",
       allSuitesTab: "All suites",
@@ -694,7 +694,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: "Full Private Rental",
       title: "The whole house, exclusively yours.",
       description:
-        "During your stay, Finca Ventanas is entirely yours: 1 master suite in the main villa and 2 independent guest suites in the adjacent casita (spacious walk-in shower bathroom, private fridge, coffee and tea). Your own private hideaway in the heart of the Osa Peninsula.",
+        "During your stay, Finca Ventanas is entirely yours: 1 master suite in the main villa and 2 independent private suites in the adjacent casita (spacious walk-in shower bathroom, private fridge, coffee and tea). Your own private hideaway in the heart of the Osa Peninsula.",
       cta: "Check availability",
       perNight: "/ night",
       locationCard: {
