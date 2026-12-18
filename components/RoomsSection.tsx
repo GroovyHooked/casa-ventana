@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import { Users, Check } from 'lucide-react';
-import { getRooms, type RoomItem } from '@/lib/villa-data';
+import type { RoomItem } from '@/lib/villa-data';
 import { useLanguage } from '@/lib/i18n';
 import VillaImage from './VillaImage';
 
 interface RoomsSectionProps {
+  rooms: RoomItem[];
   onOpenBooking: (presetSubject?: string) => void;
   onOpenLightbox: (imageSrc: string) => void;
 }
@@ -14,12 +15,12 @@ interface RoomsSectionProps {
 type FilterKey = 'all' | RoomItem['id'];
 
 export default function RoomsSection({
+  rooms,
   onOpenBooking,
   onOpenLightbox,
 }: RoomsSectionProps) {
   const [selectedView, setSelectedView] = useState<FilterKey>('all');
-  const { locale, t } = useLanguage();
-  const rooms = getRooms(locale);
+  const { t } = useLanguage();
 
   return (
     <section id="chambres" className="py-16 lg:py-20 px-4 sm:px-6">
@@ -131,7 +132,7 @@ export default function RoomsSection({
                   </p>
 
                   <div className="flex items-center gap-2 text-sm text-[#555553] pt-1 tabular-nums">
-                    <Users className="w-4 h-4 text-[#807664]" aria-hidden="true" />
+                    <Users className="w-4 h-4 text-[#6B6253]" aria-hidden="true" />
                     <span>
                       {room.capacity} · {room.surface} · {room.bedding}
                     </span>

@@ -1,21 +1,22 @@
 'use client';
 
 import { Compass, Sun, Wind } from 'lucide-react';
-import { getCommonSpaces } from '@/lib/villa-data';
+import type { CommonSpace } from '@/lib/villa-data';
 import { useLanguage } from '@/lib/i18n';
 import VillaImage from './VillaImage';
 
 interface SpacesSectionProps {
+  commonSpaces: CommonSpace[];
   onOpenBooking: (presetSubject?: string) => void;
   onOpenLightbox: (imageSrc: string) => void;
 }
 
 export default function SpacesSection({
+  commonSpaces,
   onOpenBooking,
   onOpenLightbox,
 }: SpacesSectionProps) {
-  const { locale, t } = useLanguage();
-  const commonSpaces = getCommonSpaces(locale);
+  const { t } = useLanguage();
 
   return (
     <section id="espaces" className="py-16 lg:py-20 px-4 sm:px-6">

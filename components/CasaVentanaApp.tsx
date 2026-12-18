@@ -1,15 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { MotionConfig, motion } from "motion/react";
 import { Wind, Trees, Sun, MapPin, Clock, Check } from "lucide-react";
-import {
-  getVillaStats,
-  getWellnessPillars,
-  getCulinaryMoments,
-  getSeasonalRates,
-} from "@/lib/villa-data";
+import type { VillaPageData } from "@/lib/villa-data";
 import { useLanguage } from "@/lib/i18n";
 import {
   CONTACT_EMAIL,
@@ -24,8 +19,9 @@ import SpacesSection from "./SpacesSection";
 import GallerySection from "./GallerySection";
 import AccessSection from "./AccessSection";
 import FaqSection from "./FaqSection";
-import BookingModal from "./BookingModal";
-import LightboxModal from "./LightboxModal";
+
+const BookingModal = dynamic(() => import("./BookingModal"), { ssr: false });
+const LightboxModal = dynamic(() => import("./LightboxModal"), { ssr: false });
 
 const WELLNESS_ICONS = {
   souffle: Wind,
@@ -33,17 +29,24 @@ const WELLNESS_ICONS = {
   autonomie: Sun,
 } as const;
 
-export default function CasaVentanaApp() {
+export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingPreset, setBookingPreset] = useState("");
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const { locale, t } = useLanguage();
   const legalPaths = LEGAL_PATHS[locale];
 
-  const villaStats = getVillaStats(locale);
-  const wellnessPillars = getWellnessPillars(locale);
-  const culinaryMoments = getCulinaryMoments(locale);
-  const seasonalRates = getSeasonalRates(locale);
+  const {
+    villaStats,
+    rooms,
+    commonSpaces,
+    wellnessPillars,
+    culinaryMoments,
+    seasonalRates,
+    galleryCategories,
+    galleryPhotos,
+    faqItems,
+  } = data;
 
   const handleOpenBooking = (presetSubject = "") => {
     setBookingPreset(presetSubject);
@@ -51,22 +54,16 @@ export default function CasaVentanaApp() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div
-        id="top"
-        className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#141414]"
-      >
-        <Navbar onOpenBooking={handleOpenBooking} />
+    <div
+      id="top"
+      className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#141414]"
+    >
+      <Navbar onOpenBooking={handleOpenBooking} />
 
-        <main className="flex-1">
-          {/* Section 1 : Hero plein cadre */}
-          <section className="px-4 sm:px-6 pt-4 pb-10">
-            <motion.div
-              initial={{ opacity: 0.92, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-7xl mx-auto relative rounded-[28px] overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[700px] flex flex-col justify-between"
-            >
+      <main className="flex-1">
+        {/* Section 1 : Hero plein cadre */}
+        <section className="px-4 sm:px-6 pt-4 pb-10">
+          <div className="max-w-7xl mx-auto relative rounded-[28px] overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[700px] flex flex-col justify-between">
               <div className="absolute inset-0">
                 <VillaImage
                   src="/images/gallery/villa-crepuscule-jardin.jpg"
@@ -126,7 +123,7 @@ export default function CasaVentanaApp() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Full-width 4-Column Villa Summary Strip */}
             <div className="max-w-7xl mx-auto mt-8 pt-6 pb-6 border-b border-[#D9D7D0] grid grid-cols-2 lg:grid-cols-4 gap-6">
@@ -138,7 +135,7 @@ export default function CasaVentanaApp() {
                   <span className="font-display text-3xl sm:text-4xl text-[#141414] tabular-nums">
                     {stat.value}
                   </span>
-                  <span className="text-xs text-[#807664]">{stat.detail}</span>
+                  <span className="text-xs text-[#6B6253]">{stat.detail}</span>
                 </div>
               ))}
             </div>
@@ -196,15 +193,21 @@ export default function CasaVentanaApp() {
 
           {/* Section 3 : Espaces Communs */}
           <SpacesSection
+            commonSpaces={commonSpaces}
             onOpenBooking={handleOpenBooking}
             onOpenLightbox={(src) => setLightboxSrc(src)}
           />
 
           {/* Section 3b : Galerie photo */}
-          <GallerySection onOpenLightbox={(src) => setLightboxSrc(src)} />
+          <GallerySection
+            categories={galleryCategories}
+            photos={galleryPhotos}
+            onOpenLightbox={(src) => setLightboxSrc(src)}
+          />
 
           {/* Section 4 : Chambres & Refuges */}
           <RoomsSection
+            rooms={rooms}
             onOpenBooking={handleOpenBooking}
             onOpenLightbox={(src) => setLightboxSrc(src)}
           />
@@ -284,11 +287,11 @@ export default function CasaVentanaApp() {
 
                 <div className="w-full pt-3 border-t border-[#D9D7D0] flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#141414]">
                   <span>{t.lifestyleSection.highlights[0]}</span>
-                  <span aria-hidden="true" className="text-[#807664]">
+                  <span aria-hidden="true" className="text-[#6B6253]">
                     ·
                   </span>
                   <span>{t.lifestyleSection.highlights[1]}</span>
-                  <span aria-hidden="true" className="text-[#807664]">
+                  <span aria-hidden="true" className="text-[#6B6253]">
                     ·
                   </span>
                   <span>{t.lifestyleSection.highlights[2]}</span>
@@ -325,7 +328,7 @@ export default function CasaVentanaApp() {
                         {t.lifestyleSection.cardTitle}
                       </span>
                       <Clock
-                        className="w-4 h-4 text-[#807664]"
+                        className="w-4 h-4 text-[#6B6253]"
                         aria-hidden="true"
                       />
                     </div>
@@ -438,7 +441,7 @@ export default function CasaVentanaApp() {
           </section>
 
           {/* Section 8 : Questions fréquentes */}
-          <FaqSection onOpenBooking={handleOpenBooking} />
+          <FaqSection items={faqItems} onOpenBooking={handleOpenBooking} />
         </main>
 
         {/* Footer */}
@@ -584,12 +587,14 @@ export default function CasaVentanaApp() {
           />
         )}
 
-        <LightboxModal
-          activeImageSrc={lightboxSrc}
-          onClose={() => setLightboxSrc(null)}
-          onSelectImage={(src) => setLightboxSrc(src)}
-        />
+        {lightboxSrc && (
+          <LightboxModal
+            photos={galleryPhotos}
+            activeImageSrc={lightboxSrc}
+            onClose={() => setLightboxSrc(null)}
+            onSelectImage={(src) => setLightboxSrc(src)}
+          />
+        )}
       </div>
-    </MotionConfig>
   );
 }

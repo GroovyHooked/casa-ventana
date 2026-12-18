@@ -106,6 +106,7 @@ export default async function LocaleLayout({
   const { locale: rawLocale } = await params;
   const locale = isValidLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
   const { htmlLang } = LOCALE_CONFIG[locale];
+  const translations = TRANSLATIONS[locale];
 
   return (
     <html
@@ -116,7 +117,9 @@ export default async function LocaleLayout({
         suppressHydrationWarning
         className="min-h-screen bg-[#F7F6F2] text-[#141414] font-sans antialiased selection:bg-[#E2B44F] selection:text-[#261A00]"
       >
-        <LanguageProvider initialLocale={locale}>{children}</LanguageProvider>
+        <LanguageProvider initialLocale={locale} translations={translations}>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, type ReactNode } from 'react';
-import { TRANSLATIONS, type Locale, type Translations } from './translations';
+import type { Locale, Translations } from './translations';
 
 interface LanguageContextValue {
   locale: Locale;
@@ -12,16 +12,18 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({
   initialLocale,
+  translations,
   children,
 }: {
   initialLocale: Locale;
+  translations: Translations;
   children: ReactNode;
 }) {
   return (
     <LanguageContext.Provider
       value={{
         locale: initialLocale,
-        t: TRANSLATIONS[initialLocale],
+        t: translations,
       }}
     >
       {children}
