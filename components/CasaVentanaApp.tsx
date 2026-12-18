@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
 import { Wind, Trees, Sun, MapPin, Clock, Check } from "lucide-react";
 import {
@@ -14,6 +15,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
+  LEGAL_PATHS,
 } from "@/lib/site-config";
 import Navbar from "./Navbar";
 import VillaImage from "./VillaImage";
@@ -21,9 +23,9 @@ import RoomsSection from "./RoomsSection";
 import SpacesSection from "./SpacesSection";
 import GallerySection from "./GallerySection";
 import AccessSection from "./AccessSection";
+import FaqSection from "./FaqSection";
 import BookingModal from "./BookingModal";
 import LightboxModal from "./LightboxModal";
-import LegalModal, { type LegalDocType } from "./LegalModal";
 
 const WELLNESS_ICONS = {
   souffle: Wind,
@@ -35,8 +37,8 @@ export default function CasaVentanaApp() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingPreset, setBookingPreset] = useState("");
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
-  const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
   const { locale, t } = useLanguage();
+  const legalPaths = LEGAL_PATHS[locale];
 
   const villaStats = getVillaStats(locale);
   const wellnessPillars = getWellnessPillars(locale);
@@ -90,13 +92,14 @@ export default function CasaVentanaApp() {
               />
 
               {/* Bloc haut : localisation & titre au-dessus du toit */}
-              <div className="relative z-10 text-center px-6 pt-8 sm:pt-10 lg:pt-12 max-w-4xl mx-auto flex flex-col items-center gap-2.5 sm:gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-white/95 drop-shadow-sm">
-                  {t.hero.locationTag}
-                </span>
-
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[68px] lg:leading-[1.06] tracking-[-1.2px] text-white text-balance drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]">
-                  {t.hero.title}
+              <div className="relative z-10 text-center px-6 pt-8 sm:pt-10 lg:pt-12 max-w-4xl mx-auto">
+                <h1 className="flex flex-col items-center gap-2.5 sm:gap-3">
+                  <span className="text-[11px] font-sans font-semibold uppercase tracking-[1.5px] text-white/95 drop-shadow-sm">
+                    {t.hero.locationTag}
+                  </span>
+                  <span className="font-display text-4xl sm:text-5xl lg:text-[68px] lg:leading-[1.06] tracking-[-1.2px] text-white text-balance drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]">
+                    {t.hero.title}
+                  </span>
                 </h1>
               </div>
 
@@ -433,6 +436,9 @@ export default function CasaVentanaApp() {
               </div>
             </div>
           </section>
+
+          {/* Section 8 : Questions fréquentes */}
+          <FaqSection onOpenBooking={handleOpenBooking} />
         </main>
 
         {/* Footer */}
@@ -536,20 +542,18 @@ export default function CasaVentanaApp() {
             <div className="border-t border-[#D9D7D0] py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#555553]">
               <p className="text-sm">{t.footer.copyright}</p>
               <div className="flex items-center gap-6">
-                <button
-                  type="button"
-                  onClick={() => setLegalDoc("privacy")}
+                <Link
+                  href={legalPaths.privacy}
                   className="text-sm hover:text-[#141414] transition-colors"
                 >
                   {t.footer.privacy}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLegalDoc("terms")}
+                </Link>
+                <Link
+                  href={legalPaths.terms}
                   className="text-sm hover:text-[#141414] transition-colors"
                 >
                   {t.footer.terms}
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -585,8 +589,6 @@ export default function CasaVentanaApp() {
           onClose={() => setLightboxSrc(null)}
           onSelectImage={(src) => setLightboxSrc(src)}
         />
-
-        <LegalModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
       </div>
     </MotionConfig>
   );

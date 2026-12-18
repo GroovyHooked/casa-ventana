@@ -128,6 +128,22 @@ export interface Translations {
       bullets: [string, string, string];
     };
   };
+  faqSection: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    cta: string;
+    bookingSubject: string;
+  };
+  legalPages: {
+    backToVilla: string;
+    homeBreadcrumb: string;
+    privacyMetaTitle: string;
+    privacyMetaDescription: string;
+    termsMetaTitle: string;
+    termsMetaDescription: string;
+    lastUpdated: string;
+  };
   footer: {
     tagline: string;
     addressLine1: string;
@@ -239,21 +255,21 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       languageLabel: "Langue",
     },
     hero: {
-      locationTag: "Matapalo · Péninsule d’Osa · Costa Rica",
+      locationTag: "Villa privée · Cabo Matapalo, Péninsule d’Osa, Costa Rica",
       title: "La jungle est votre jardin.",
       subtitle:
         "Le Pacifique pour horizon, la forêt tropicale dès le pas de la porte. Bienvenue à la Finca Ventanas.",
       ctaPrimary: "Vérifier la disponibilité",
       ctaSecondary: "Découvrir la villa",
       imageAlt:
-        "Vue extérieure de Finca Ventanas au crépuscule avec piscine à débordement et forêt tropicale",
+        "Finca Ventanas au crépuscule à Cabo Matapalo avec sa façade illuminée, son rancho, son jardin tropical, sa piscine et la forêt de la péninsule d’Osa",
       imageZoomLabel: "Agrandir la vue de Finca Ventanas",
     },
     villaSection: {
-      eyebrow: "La Villa · Péninsule d’Osa",
+      eyebrow: "La Villa · Cabo Matapalo, Péninsule d’Osa",
       title: "Perchée au-dessus du Pacifique, au cœur du vivant.",
       description:
-        "À 335 mètres d’altitude, Finca Ventanas surplombe l’océan Pacifique et l’un des écosystèmes les plus riches en biodiversité de la planète. Une brise océanique constante traverse la maison du matin au soir. Ici, les sons de la forêt remplacent le bruit du quotidien, et toucans, singes et perroquets se donnent rendez-vous devant la terrasse.",
+        "À 335 mètres d’altitude à Cabo Matapalo, Finca Ventanas surplombe l’océan Pacifique et l’un des écosystèmes les plus riches en biodiversité de la planète. Une brise océanique constante traverse la maison du matin au soir. Ici, les sons de la forêt remplacent le bruit du quotidien, et toucans, singes et perroquets se donnent rendez-vous devant la terrasse.",
       highlights: [
         "335 m d’altitude · Brise constante",
         "Plages de surf à 10 min",
@@ -261,8 +277,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       ],
       cta: "Explorer Finca Ventanas",
       imageAlt:
-        "Perspective traversante depuis l'entrée de Finca Ventanas vers l'océan Pacifique",
-      imageZoomLabel: "Agrandir la vue traversante de Finca Ventanas",
+        "Vue aérienne de Finca Ventanas nichée entre la jungle dense de la péninsule d’Osa et l’océan Pacifique à Cabo Matapalo, Costa Rica",
+      imageZoomLabel: "Agrandir la vue aérienne de Finca Ventanas",
     },
     roomsSection: {
       eyebrow: "1 Master Suite dans la villa · 2 Suites Invités dans la casita",
@@ -377,7 +393,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       cta: "Vérifier la disponibilité",
       perNight: "/ nuit",
       locationCard: {
-        eyebrow: "Matapalo · Péninsule d’Osa",
+        eyebrow: "Cabo Matapalo · Péninsule d’Osa",
         title: "Atouts & Alentours",
         bullets: [
           "Plages de surf à 10 min",
@@ -386,10 +402,29 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         ],
       },
     },
+    faqSection: {
+      eyebrow: "Questions fréquentes",
+      title: "Préparer votre séjour à Cabo Matapalo.",
+      description:
+        "Accès depuis San José, véhicule 4x4, saisons, faune sauvage et prestations incluses : tout ce qu’il faut savoir avant de réserver votre villa sur la péninsule d’Osa.",
+      cta: "Poser une question",
+      bookingSubject: "Question sur un séjour à Finca Ventanas",
+    },
+    legalPages: {
+      backToVilla: "Retour à Finca Ventanas",
+      homeBreadcrumb: "Accueil",
+      privacyMetaTitle: "Politique de confidentialité — Finca Ventanas",
+      privacyMetaDescription:
+        "Politique de confidentialité et traitement des données personnelles des demandes de réservation de Finca Ventanas à Cabo Matapalo, Costa Rica.",
+      termsMetaTitle: "Conditions générales de location — Finca Ventanas",
+      termsMetaDescription:
+        "Conditions générales de location privative de Finca Ventanas : capacité 6 voyageurs, séjours minimums, services inclus et conciergerie locale.",
+      lastUpdated: "Dernière mise à jour : 2026",
+    },
     footer: {
       tagline:
-        "La jungle pour jardin, le Pacifique pour horizon. Une villa privée sur la péninsule d’Osa.",
-      addressLine1: "Matapalo, route 245 vers Carate",
+        "La jungle pour jardin, le Pacifique pour horizon. Une villa privée à Cabo Matapalo, sur la péninsule d’Osa.",
+      addressLine1: "Cabo Matapalo, route 245 vers Carate",
       addressLine2: "Péninsule d’Osa, Puntarenas, Costa Rica",
       villaHeading: "La Villa",
       villaLinks: {
@@ -409,7 +444,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       terms: "Conditions générales",
     },
     bookingModal: {
-      eyebrow: "Matapalo · Péninsule d’Osa",
+      eyebrow: "Cabo Matapalo · Péninsule d’Osa",
       title: "Réserver votre séjour",
       closeAriaLabel: "Fermer la fenêtre de réservation",
       arrival: "Arrivée",
@@ -430,7 +465,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         { value: "6", label: "6 voyageurs" },
       ],
       notesLabel: "Précision ou suite souhaitée",
-      notesPlaceholder: "Ex. Suite Océan, séjour famille...",
+      notesPlaceholder: "Ex. Master Suite, séjour famille...",
       servicesLabel: "Services sur demande",
       conciergeOptions: [
         { id: "chef", label: "Chef privé à domicile" },
@@ -469,7 +504,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       nextAriaLabel: "Photographie suivante",
     },
     legalModal: {
-      eyebrow: "Finca Ventanas · Matapalo",
+      eyebrow: "Finca Ventanas · Cabo Matapalo",
       privacyTitle: "Politique de confidentialité",
       termsTitle: "Conditions générales",
       closeAriaLabel: "Fermer",
@@ -515,21 +550,21 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       languageLabel: "Language",
     },
     hero: {
-      locationTag: "Matapalo · Osa Peninsula · Costa Rica",
+      locationTag: "Private Villa · Cabo Matapalo, Osa Peninsula, Costa Rica",
       title: "The jungle is your garden.",
       subtitle:
         "The Pacific on the horizon, the rainforest right at your door. Welcome to Finca Ventanas.",
       ctaPrimary: "Check availability",
       ctaSecondary: "Discover the villa",
       imageAlt:
-        "Exterior view of Finca Ventanas at dusk with infinity pool and tropical rainforest",
+        "Finca Ventanas at dusk in Cabo Matapalo with illuminated facade, palm rancho, tropical garden, pool, and Osa Peninsula rainforest",
       imageZoomLabel: "Enlarge view of Finca Ventanas",
     },
     villaSection: {
-      eyebrow: "The Villa · Osa Peninsula",
+      eyebrow: "The Villa · Cabo Matapalo, Osa Peninsula",
       title: "Perched above the Pacific, in the heart of the wild.",
       description:
-        "At 1,100 feet, Finca Ventanas overlooks the Pacific Ocean and one of the most biodiverse ecosystems on the planet. A constant ocean breeze flows through the house from morning to night. Here, the sounds of the rainforest replace the noise of everyday life, and toucans, monkeys, and parrots gather right in front of the terrace.",
+        "At 1,100 feet in Cabo Matapalo, Finca Ventanas overlooks the Pacific Ocean and one of the most biodiverse ecosystems on the planet. A constant ocean breeze flows through the house from morning to night. Here, the sounds of the rainforest replace the noise of everyday life, and toucans, monkeys, and parrots gather right in front of the terrace.",
       highlights: [
         "1,100 ft elevation · Constant breeze",
         "Surf beaches 10 min away",
@@ -537,8 +572,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       ],
       cta: "Explore Finca Ventanas",
       imageAlt:
-        "Through-view from the entrance of Finca Ventanas toward the Pacific Ocean",
-      imageZoomLabel: "Enlarge through-view of Finca Ventanas",
+        "Aerial view of Finca Ventanas nestled between dense Osa Peninsula rainforest and the Pacific Ocean in Cabo Matapalo, Costa Rica",
+      imageZoomLabel: "Enlarge aerial view of Finca Ventanas",
     },
     roomsSection: {
       eyebrow:
@@ -653,7 +688,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       cta: "Check availability",
       perNight: "/ night",
       locationCard: {
-        eyebrow: "Matapalo · Osa Peninsula",
+        eyebrow: "Cabo Matapalo · Osa Peninsula",
         title: "Highlights & Surroundings",
         bullets: [
           "Surf beaches 10 min away",
@@ -662,10 +697,29 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         ],
       },
     },
+    faqSection: {
+      eyebrow: "Frequently Asked Questions",
+      title: "Planning your Cabo Matapalo stay.",
+      description:
+        "Flights from San José, 4x4 advice, seasons, wildlife, and what is included—everything you need to know before booking your Osa Peninsula villa.",
+      cta: "Ask a question",
+      bookingSubject: "Question about a stay at Finca Ventanas",
+    },
+    legalPages: {
+      backToVilla: "Back to Finca Ventanas",
+      homeBreadcrumb: "Home",
+      privacyMetaTitle: "Privacy Policy — Finca Ventanas",
+      privacyMetaDescription:
+        "Privacy Policy and personal data handling for availability and booking inquiries at Finca Ventanas in Cabo Matapalo, Osa Peninsula, Costa Rica.",
+      termsMetaTitle: "Terms & Conditions — Finca Ventanas",
+      termsMetaDescription:
+        "Private villa rental Terms & Conditions for Finca Ventanas: up to 6 guests, seasonal minimum stays, included housekeeping, and local concierge.",
+      lastUpdated: "Last updated: 2026",
+    },
     footer: {
       tagline:
-        "The jungle is your garden, the Pacific your horizon. A private villa on the Osa Peninsula.",
-      addressLine1: "Matapalo, Route 245 toward Carate",
+        "The jungle is your garden, the Pacific your horizon. A private villa in Cabo Matapalo on the Osa Peninsula.",
+      addressLine1: "Cabo Matapalo, Route 245 toward Carate",
       addressLine2: "Osa Peninsula, Puntarenas, Costa Rica",
       villaHeading: "The Villa",
       villaLinks: {
@@ -685,7 +739,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       terms: "Terms & Conditions",
     },
     bookingModal: {
-      eyebrow: "Matapalo · Osa Peninsula",
+      eyebrow: "Cabo Matapalo · Osa Peninsula",
       title: "Book your stay",
       closeAriaLabel: "Close booking window",
       arrival: "Check-in",
@@ -696,7 +750,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       highSeason: "High Season",
       greenSeason: "Green Season",
       fullName: "Full name",
-      namePlaceholder: "Camille Laurent",
+      namePlaceholder: "Claire Mitchell",
       email: "Email",
       emailPlaceholder: "you@domain.com",
       guestsLabel: "Guests (max. 6)",
@@ -706,7 +760,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         { value: "6", label: "6 guests" },
       ],
       notesLabel: "Notes or preferred suite",
-      notesPlaceholder: "e.g. Ocean Suite, family stay...",
+      notesPlaceholder: "e.g. Master Suite, family stay...",
       servicesLabel: "Optional services",
       conciergeOptions: [
         { id: "chef", label: "Private in-villa chef" },
@@ -744,7 +798,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       nextAriaLabel: "Next photo",
     },
     legalModal: {
-      eyebrow: "Finca Ventanas · Matapalo",
+      eyebrow: "Finca Ventanas · Cabo Matapalo",
       privacyTitle: "Privacy Policy",
       termsTitle: "Terms & Conditions",
       closeAriaLabel: "Close",
