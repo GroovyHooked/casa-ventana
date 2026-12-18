@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { X, Check, Calendar, Users, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { BOOKING_REF_PREFIX } from '@/lib/site-config';
 import type { ConciergeOptionId } from '@/lib/translations';
 
@@ -178,6 +179,14 @@ export default function BookingModal({
       } catch {
         // Ignore storage quota errors in restricted frames
       }
+
+      trackEvent('booking_inquiry_submitted', {
+        locale,
+        nights: summary.nights,
+        guests: Number(summary.guests),
+        value: summary.estimatedTotal,
+        currency: 'USD',
+      });
 
       setSubmitted(summary);
     } catch {

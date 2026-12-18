@@ -3,13 +3,15 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Wind, Trees, Sun, MapPin, Clock, Check } from "lucide-react";
+import { ArrowRight, Wind, Trees, Sun, MapPin, Clock, Check } from "lucide-react";
 import type { VillaPageData } from "@/lib/villa-data";
+import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
+  GUIDE_PATHS,
   LEGAL_PATHS,
 } from "@/lib/site-config";
 import Navbar from "./Navbar";
@@ -35,6 +37,7 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const { locale, t } = useLanguage();
   const legalPaths = LEGAL_PATHS[locale];
+  const guidePaths = GUIDE_PATHS[locale];
 
   const {
     villaStats,
@@ -51,6 +54,10 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
   const handleOpenBooking = (presetSubject = "") => {
     setBookingPreset(presetSubject);
     setBookingOpen(true);
+    trackEvent("booking_modal_open", {
+      locale,
+      preset_subject: presetSubject || "general",
+    });
   };
 
   return (
@@ -234,15 +241,24 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
                   {t.retreatSection.description}
                 </p>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleOpenBooking(t.retreatSection.bookingSubject)
-                  }
-                  className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 text-white px-6 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-white/20 whitespace-nowrap"
-                >
-                  {t.retreatSection.cta}
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleOpenBooking(t.retreatSection.bookingSubject)
+                    }
+                    className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 text-white px-6 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-white/20 whitespace-nowrap"
+                  >
+                    {t.retreatSection.cta}
+                  </button>
+                  <Link
+                    href={guidePaths.osa}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white text-[#141414] px-5 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-[#F2F1ED] whitespace-nowrap"
+                  >
+                    <span>{t.retreatSection.guideLink}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
@@ -501,12 +517,14 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
                 </span>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
+                  onClick={() => trackEvent("contact_email_click", { locale })}
                   className="text-sm text-[#555553] hover:text-[#141414] transition-colors"
                 >
                   {CONTACT_EMAIL}
                 </a>
                 <a
                   href={CONTACT_PHONE_HREF}
+                  onClick={() => trackEvent("contact_phone_click", { locale })}
                   className="text-sm text-[#555553] hover:text-[#141414] transition-colors tabular-nums"
                 >
                   {CONTACT_PHONE}
@@ -526,12 +544,18 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
                 >
                   {t.footer.galleryLink}
                 </a>
-                <a
-                  href="#acces"
+                <Link
+                  href={guidePaths.osa}
                   className="text-left text-sm text-[#555553] hover:text-[#141414] transition-colors"
                 >
-                  {t.footer.accessLink}
-                </a>
+                  {t.footer.osaGuideLink}
+                </Link>
+                <Link
+                  href={guidePaths.access}
+                  className="text-left text-sm text-[#555553] hover:text-[#141414] transition-colors"
+                >
+                  {t.footer.accessGuideLink}
+                </Link>
                 <button
                   type="button"
                   onClick={() => handleOpenBooking()}

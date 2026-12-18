@@ -1,7 +1,9 @@
 'use client';
 
-import { Car, Info, Plane, ShoppingBasket } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Car, Info, Plane, ShoppingBasket } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
+import { GUIDE_PATHS } from '@/lib/site-config';
 
 const ACCESS_ICONS = {
   plane: Plane,
@@ -14,8 +16,9 @@ interface AccessSectionProps {
 }
 
 export default function AccessSection({ onOpenBooking }: AccessSectionProps) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const section = t.accessSection;
+  const accessGuidePath = GUIDE_PATHS[locale].access;
 
   return (
     <section id="acces" className="scroll-mt-18 py-16 lg:py-20 px-4 sm:px-6">
@@ -33,13 +36,22 @@ export default function AccessSection({ onOpenBooking }: AccessSectionProps) {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenBooking(section.bookingSubject)}
-            className="inline-flex items-center justify-center rounded-full border border-[#D9D7D0] bg-transparent text-[#141414] px-5 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-white self-start md:self-auto shrink-0 whitespace-nowrap"
-          >
-            {section.cta}
-          </button>
+          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto shrink-0">
+            <Link
+              href={accessGuidePath}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#D9D7D0] bg-white text-[#141414] px-5 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-[#F2F1ED] whitespace-nowrap"
+            >
+              <span>{section.guideLink}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => onOpenBooking(section.bookingSubject)}
+              className="inline-flex items-center justify-center rounded-full border border-[#D9D7D0] bg-transparent text-[#141414] px-5 py-2.5 text-sm font-medium transition-colors duration-150 hover:bg-white whitespace-nowrap"
+            >
+              {section.cta}
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">

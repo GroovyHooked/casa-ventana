@@ -88,6 +88,7 @@ export interface Translations {
     title: string;
     description: string;
     cta: string;
+    guideLink: string;
     bookingSubject: string;
   };
   lifestyleSection: {
@@ -114,6 +115,7 @@ export interface Translations {
     }[];
     note: string;
     cta: string;
+    guideLink: string;
     bookingSubject: string;
   };
   ratesSection: {
@@ -160,6 +162,8 @@ export interface Translations {
     discoverHeading: string;
     galleryLink: string;
     accessLink: string;
+    osaGuideLink: string;
+    accessGuideLink: string;
     availabilityButton: string;
     copyright: string;
     privacy: string;
@@ -331,6 +335,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       description:
         "Les sentiers de randonnée partent juste devant la maison : on y croise les quatre espèces de singes de la péninsule d’Osa, des oiseaux aux couleurs éclatantes et une faune fascinante. D’août à octobre, les baleines à bosse longent la côte pacifique. Pendant ce temps, la maison vit en autonomie grâce à ses panneaux solaires et à son puits d’eau pure.",
       cta: "Planifier votre retraite",
+      guideLink: "Guide Péninsule d’Osa & Corcovado",
       bookingSubject: "Planification de retraite bien-être",
     },
     lifestyleSection: {
@@ -383,6 +388,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       ],
       note: "Réservez votre transport à l’avance, surtout en haute saison, et contactez-nous avant votre arrivée : notre gardien vous transmettra l’itinéraire et les dernières nouvelles sur l’état des routes.",
       cta: "Organiser mon arrivée",
+      guideLink: "Lire le guide d’accès complet",
       bookingSubject: "Organisation de l’arrivée — transport & courses",
     },
     ratesSection: {
@@ -438,6 +444,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       discoverHeading: "Découvrir",
       galleryLink: "Galerie photo",
       accessLink: "S’y rendre",
+      osaGuideLink: "Guide Osa & Corcovado",
+      accessGuideLink: "Guide d’accès (SJO → PJM)",
       availabilityButton: "Disponibilités",
       copyright: "© 2026 Finca Ventanas. Tous droits réservés.",
       privacy: "Politique de confidentialité",
@@ -626,6 +634,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       description:
         "Hiking trails start right outside the house, where you may meet all four monkey species of the Osa Peninsula, brilliantly colored birds, and fascinating wildlife. From August to October, humpback whales migrate along the Pacific coast. Meanwhile, the house runs off-grid on its own solar power and pure well water.",
       cta: "Plan your retreat",
+      guideLink: "Osa Peninsula & Corcovado guide",
       bookingSubject: "Wellness retreat inquiry",
     },
     lifestyleSection: {
@@ -678,6 +687,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       ],
       note: "Book your transport ahead, especially in high season, and get in touch before you arrive: our caretaker will share directions and the latest road conditions.",
       cta: "Plan my arrival",
+      guideLink: "Read full travel guide",
       bookingSubject: "Arrival planning — transport & groceries",
     },
     ratesSection: {
@@ -733,6 +743,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       discoverHeading: "Discover",
       galleryLink: "Photo gallery",
       accessLink: "Getting there",
+      osaGuideLink: "Osa & Corcovado Guide",
+      accessGuideLink: "Travel Guide (SJO → PJM)",
       availabilityButton: "Availability",
       copyright: "© 2026 Finca Ventanas. All rights reserved.",
       privacy: "Privacy Policy",

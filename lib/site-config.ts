@@ -28,6 +28,19 @@ export const LEGAL_PATHS: Record<Locale, { privacy: string; terms: string }> = {
   },
 };
 
+export type GuideSlugKey = 'osa' | 'access';
+
+export const GUIDE_PATHS: Record<Locale, Record<GuideSlugKey, string>> = {
+  en: {
+    osa: '/en/osa-peninsula-corcovado',
+    access: '/en/getting-to-cabo-matapalo',
+  },
+  fr: {
+    osa: '/fr/peninsule-osa-corcovado',
+    access: '/fr/acces-cabo-matapalo',
+  },
+};
+
 export const LOCALES: readonly Locale[] = ['en', 'fr'] as const;
 export const DEFAULT_LOCALE: Locale = 'en';
 
