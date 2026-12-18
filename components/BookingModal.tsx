@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { X, Check, Calendar, Users, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
+import { BOOKING_REF_PREFIX } from '@/lib/site-config';
 import type { ConciergeOptionId } from '@/lib/translations';
 
 interface BookingModalProps {
@@ -157,7 +158,8 @@ export default function BookingModal({
 
       const summary: InquirySummary = {
         reference:
-          data.reference || `CV-${Math.floor(100000 + Math.random() * 900000)}`,
+          data.reference ||
+          `${BOOKING_REF_PREFIX}-${Math.floor(100000 + Math.random() * 900000)}`,
         arrival,
         departure,
         nights: data.nights ?? estimate.nights,
@@ -170,7 +172,7 @@ export default function BookingModal({
 
       try {
         window.localStorage.setItem(
-          'casa_ventana_last_inquiry',
+          'finca_ventanas_last_inquiry',
           JSON.stringify(summary)
         );
       } catch {

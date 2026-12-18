@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { BOOKING_REF_PREFIX } from "@/lib/site-config";
 
 type GuestOption = "2" | "4" | "6";
 type ConciergeOption = "chef" | "yoga" | "transfer" | "groceries";
@@ -30,6 +31,30 @@ const OPTION_LABELS: Record<ConciergeOption, string> = {
   transfer: "Taxi depuis l’aérodrome de Puerto Jiménez",
   groceries: "Courses livrées à la villa",
 };
+
+const API_ERRORS = {
+  fr: {
+    invalidJson: "Requête JSON invalide.",
+    invalidDates: "Dates d’arrivée et de départ invalides.",
+    departureBeforeArrival:
+      "La date de départ doit être postérieure à la date d’arrivée.",
+    missingName: "Veuillez indiquer votre nom complet.",
+    invalidEmail: "Veuillez saisir une adresse email valide.",
+    notConfigured: "Le service d’envoi d’email n’est pas encore configuré.",
+    sendFailed: "Impossible d’envoyer votre demande pour le moment.",
+    unexpected: "Une erreur est survenue lors de l’envoi de votre demande.",
+  },
+  en: {
+    invalidJson: "Invalid JSON request.",
+    invalidDates: "Invalid check-in or check-out dates.",
+    departureBeforeArrival: "Check-out date must be after check-in date.",
+    missingName: "Please enter your full name.",
+    invalidEmail: "Please enter a valid email address.",
+    notConfigured: "The email service is not configured yet.",
+    sendFailed: "Unable to send your request right now. Please try again later.",
+    unexpected: "An unexpected error occurred while sending your request.",
+  },
+} as const;
 
 function escapeHtml(value: string): string {
   return value
@@ -79,16 +104,19 @@ export async function POST(request: Request) {
     body = (await request.json()) as BookingRequestBody;
   } catch {
     return NextResponse.json(
-      { error: "Requête JSON invalide." },
+      { error: API_ERRORS.en.invalidJson },
       { status: 400 },
     );
   }
+
+  const locale = body.locale === "en" ? "en" : "fr";
+  const errors = API_ERRORS[locale];
 
   // Honeypot anti-spam: silently accept if filled by a bot
   if (body.website && body.website.trim().length > 0) {
     return NextResponse.json({
       ok: true,
-      reference: `CV-${Math.floor(100000 + Math.random() * 900000)}`,
+      reference: `${BOOKING_REF_PREFIX}-${Math.floor(100000 + Math.random() * 900000)}`,
     });
   }
 
@@ -98,7 +126,6 @@ export async function POST(request: Request) {
   const email = (body.email ?? "").trim();
   const notes = (body.notes ?? "").trim().slice(0, 2000);
   const guestsRaw = (body.guests ?? "6").trim() as GuestOption;
-  const locale = body.locale === "en" ? "en" : "fr";
 
   if (
     !arrival ||
@@ -107,7 +134,7 @@ export async function POST(request: Request) {
     !isValidIsoDate(departure)
   ) {
     return NextResponse.json(
-      { error: "Dates d’arrivée et de départ invalides." },
+      { error: errors.invalidDates },
       { status: 400 },
     );
   }
@@ -115,14 +142,14 @@ export async function POST(request: Request) {
   const stay = computeStayDetails(arrival, departure);
   if (stay.nights <= 0) {
     return NextResponse.json(
-      { error: "La date de départ doit être postérieure à la date d’arrivée." },
+      { error: errors.departureBeforeArrival },
       { status: 400 },
     );
   }
 
   if (!name || name.length > 200) {
     return NextResponse.json(
-      { error: "Veuillez indiquer votre nom complet." },
+      { error: errors.missingName },
       { status: 400 },
     );
   }
@@ -130,7 +157,7 @@ export async function POST(request: Request) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email) || email.length > 254) {
     return NextResponse.json(
-      { error: "Veuillez saisir une adresse email valide." },
+      { error: errors.invalidEmail },
       { status: 400 },
     );
   }
@@ -152,12 +179,12 @@ export async function POST(request: Request) {
       "[api/booking] Configuration manquante : RESEND_API_KEY ou BOOKING_RECIPIENT_EMAIL non défini.",
     );
     return NextResponse.json(
-      { error: "Le service d’envoi d’email n’est pas encore configuré." },
+      { error: errors.notConfigured },
       { status: 500 },
     );
   }
 
-  const reference = `CV-${Math.floor(100000 + Math.random() * 900000)}`;
+  const reference = `${BOOKING_REF_PREFIX}-${Math.floor(100000 + Math.random() * 900000)}`;
   const arrivalFr = formatDateFr(arrival);
   const departureFr = formatDateFr(departure);
   const formattedTotal = `${stay.total.toLocaleString("fr-FR")} $ USD`;
@@ -317,7 +344,7 @@ export async function POST(request: Request) {
     if (error) {
       console.error("[api/booking] Erreur Resend:", error);
       return NextResponse.json(
-        { error: "Impossible d’envoyer votre demande pour le moment." },
+        { error: errors.sendFailed },
         { status: 502 },
       );
     }
@@ -332,7 +359,7 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error("[api/booking] Erreur inattendue:", err);
     return NextResponse.json(
-      { error: "Une erreur est survenue lors de l’envoi de votre demande." },
+      { error: errors.unexpected },
       { status: 500 },
     );
   }

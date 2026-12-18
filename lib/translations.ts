@@ -6,6 +6,7 @@ export interface Translations {
   meta: {
     title: string;
     description: string;
+    ogImageAlt: string;
   };
   navbar: {
     announcement: string;
@@ -213,10 +214,11 @@ export interface Translations {
 export const TRANSLATIONS: Record<Locale, Translations> = {
   fr: {
     meta: {
-      title:
-        "Finca Ventanas — Villa privée dans la jungle, péninsule d’Osa, Costa Rica",
+      title: "Finca Ventanas — Villa privée Péninsule d’Osa, Costa Rica",
       description:
-        "La jungle pour jardin, le Pacifique pour horizon. Perchée à 335 m au-dessus de l’océan sur la péninsule d’Osa, Finca Ventanas est une villa privée pour 6 voyageurs, à 30 minutes du parc national de Corcovado.",
+        "Louez une villa privée 3 chambres avec piscine à débordement à Cabo Matapalo, péninsule d’Osa (Costa Rica). 6 voyageurs, à 30 min du parc de Corcovado.",
+      ogImageAlt:
+        "Finca Ventanas au crépuscule avec sa piscine à débordement à Cabo Matapalo, péninsule d’Osa, Costa Rica",
     },
     navbar: {
       announcement:
@@ -488,10 +490,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
 
   en: {
     meta: {
-      title:
-        "Finca Ventanas — Private Jungle Villa on the Osa Peninsula, Costa Rica",
+      title: "Finca Ventanas — Private Villa in Cabo Matapalo, Costa Rica",
       description:
-        "The jungle is your garden, the Pacific your horizon. Perched 1,100 feet above the ocean on the Osa Peninsula, Finca Ventanas is a private villa for up to 6 guests, 30 minutes from Corcovado National Park.",
+        "Rent a private 3-bedroom luxury jungle villa in Cabo Matapalo, Osa Peninsula. Infinity ocean-view pool, 10 min from surf beaches & 30 min from Corcovado.",
+      ogImageAlt:
+        "Finca Ventanas luxury private villa at dusk with infinity pool in Cabo Matapalo, Osa Peninsula, Costa Rica",
     },
     navbar: {
       announcement:

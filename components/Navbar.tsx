@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { LOCALE_CONFIG } from "@/lib/site-config";
 import type { Locale } from "@/lib/translations";
 
 interface NavbarProps {
@@ -16,7 +18,7 @@ const LOCALES: { code: Locale; label: string }[] = [
 
 export default function Navbar({ onOpenBooking }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { locale, setLocale, t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   const navLinks = [
     { href: "#villa", label: t.navbar.links.villa },
@@ -42,12 +44,14 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
     >
       {LOCALES.map((item) => {
         const isActive = locale === item.code;
+        const config = LOCALE_CONFIG[item.code];
         return (
-          <button
+          <Link
             key={item.code}
-            type="button"
-            onClick={() => setLocale(item.code)}
-            aria-pressed={isActive}
+            href={config.path}
+            hrefLang={config.hrefLang}
+            aria-current={isActive ? "page" : undefined}
+            onClick={() => setMobileMenuOpen(false)}
             className={`px-2.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap ${
               isActive
                 ? "bg-[#141414] text-white"
@@ -55,7 +59,7 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
             }`}
           >
             {item.label}
-          </button>
+          </Link>
         );
       })}
     </div>
