@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
+import { CONTACT_EMAIL } from '@/lib/site-config';
 
 export type LegalDocType = 'privacy' | 'terms' | null;
 
@@ -67,9 +68,12 @@ export default function LegalModal({ docType, onClose }: LegalModalProps) {
               <p>{t.legalModal.privacyParagraphs[0]}</p>
               <p>
                 {t.legalModal.privacyParagraphs[1]}{' '}
-                <span className="text-[#141414] font-medium">
-                  bonjour@casaventana.cr
-                </span>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="text-[#141414] font-medium underline underline-offset-2"
+                >
+                  {CONTACT_EMAIL}
+                </a>
                 .
               </p>
             </>

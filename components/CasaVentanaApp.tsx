@@ -10,6 +10,11 @@ import {
   getSeasonalRates,
 } from "@/lib/villa-data";
 import { useLanguage } from "@/lib/i18n";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+} from "@/lib/site-config";
 import Navbar from "./Navbar";
 import VillaImage from "./VillaImage";
 import RoomsSection from "./RoomsSection";
@@ -486,14 +491,17 @@ export default function CasaVentanaApp() {
                   {t.footer.contactHeading}
                 </span>
                 <a
-                  href="mailto:bonjour@casaventana.cr"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="text-sm text-[#555553] hover:text-[#141414] transition-colors"
                 >
-                  bonjour@casaventana.cr
+                  {CONTACT_EMAIL}
                 </a>
-                <span className="text-sm text-[#555553] tabular-nums">
-                  +506 2777 0148
-                </span>
+                <a
+                  href={CONTACT_PHONE_HREF}
+                  className="text-sm text-[#555553] hover:text-[#141414] transition-colors tabular-nums"
+                >
+                  {CONTACT_PHONE}
+                </a>
                 <span className="text-sm text-[#555553] tabular-nums">
                   {t.footer.summaryLine}
                 </span>
