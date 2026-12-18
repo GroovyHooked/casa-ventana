@@ -1,16 +1,16 @@
 'use client';
 
 import { ChevronDown } from 'lucide-react';
-import { getFaqItems } from '@/lib/villa-data';
+import type { FaqItem } from '@/lib/villa-data';
 import { useLanguage } from '@/lib/i18n';
 
 interface FaqSectionProps {
+  items: FaqItem[];
   onOpenBooking: (presetSubject?: string) => void;
 }
 
-export default function FaqSection({ onOpenBooking }: FaqSectionProps) {
-  const { locale, t } = useLanguage();
-  const items = getFaqItems(locale);
+export default function FaqSection({ items, onOpenBooking }: FaqSectionProps) {
+  const { t } = useLanguage();
 
   return (
     <section id="faq" className="scroll-mt-18 pb-20 px-4 sm:px-6">

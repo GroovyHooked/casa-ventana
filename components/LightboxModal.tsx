@@ -3,22 +3,23 @@
 import { useEffect } from 'react';
 import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { getGalleryPhotos } from '@/lib/villa-data';
+import type { GalleryPhoto } from '@/lib/villa-data';
 import { useLanguage } from '@/lib/i18n';
 
 interface LightboxModalProps {
+  photos: GalleryPhoto[];
   activeImageSrc: string | null;
   onClose: () => void;
   onSelectImage: (src: string) => void;
 }
 
 export default function LightboxModal({
+  photos,
   activeImageSrc,
   onClose,
   onSelectImage,
 }: LightboxModalProps) {
-  const { locale, t } = useLanguage();
-  const photos = getGalleryPhotos(locale);
+  const { t } = useLanguage();
 
   const currentIndex = activeImageSrc
     ? photos.findIndex((p) => p.src === activeImageSrc)
@@ -99,7 +100,6 @@ export default function LightboxModal({
             alt={currentPhoto.alt}
             fill
             sizes="100vw"
-            referrerPolicy="no-referrer"
             className="object-contain"
           />
         </div>

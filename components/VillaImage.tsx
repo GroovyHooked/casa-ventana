@@ -37,7 +37,7 @@ export default function VillaImage({
         aria-label={alt}
         className="w-full h-full bg-gradient-to-br from-[#EFEEEA] via-[#E3E2DF] to-[#D9D7D0] flex flex-col items-center justify-center p-6 text-center text-[#555553]"
       >
-        <ImageIcon className="w-7 h-7 mb-2 text-[#807664]" strokeWidth={1.5} />
+        <ImageIcon className="w-7 h-7 mb-2 text-[#6B6253]" strokeWidth={1.5} />
         <p className="font-display text-lg text-[#141414]">Finca Ventanas</p>
         <p className="text-xs text-[#555553] max-w-xs mt-1">{alt}</p>
       </div>
@@ -51,8 +51,8 @@ export default function VillaImage({
         alt={alt}
         fill={fill}
         priority={priority}
+        fetchPriority={priority ? 'high' : undefined}
         sizes={sizes}
-        referrerPolicy="no-referrer"
         onError={() => setHasError(true)}
         className={className}
       />

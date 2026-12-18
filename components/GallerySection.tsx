@@ -2,26 +2,24 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
-import {
-  getGalleryCategories,
-  getGalleryPhotos,
-  type GalleryCategory,
-} from '@/lib/villa-data';
+import type { GalleryCategory, GalleryPhoto } from '@/lib/villa-data';
 import { useLanguage } from '@/lib/i18n';
 
 interface GallerySectionProps {
+  categories: { id: 'all' | GalleryCategory; label: string }[];
+  photos: GalleryPhoto[];
   onOpenLightbox: (imageSrc: string) => void;
 }
 
-export default function GallerySection({ onOpenLightbox }: GallerySectionProps) {
+export default function GallerySection({
+  categories,
+  photos,
+  onOpenLightbox,
+}: GallerySectionProps) {
   const [activeCategory, setActiveCategory] = useState<'all' | GalleryCategory>('all');
   const [activeIndex, setActiveIndex] = useState(0);
-  const { locale, t } = useLanguage();
-
-  const categories = getGalleryCategories(locale);
-  const photos = getGalleryPhotos(locale);
+  const { t } = useLanguage();
 
   const thumbnailStripRef = useRef<HTMLDivElement | null>(null);
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -149,29 +147,24 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
               src={activePhoto.src}
               alt=""
               fill
-              sizes="100vw"
+              sizes="64px"
+              quality={20}
               aria-hidden="true"
               className="object-cover scale-110 blur-2xl opacity-30 pointer-events-none"
             />
 
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={activePhoto.src}
-                initial={{ opacity: 0, scale: 0.985 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.01 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-full h-full"
-              >
-                <Image
-                  src={activePhoto.src}
-                  alt={activePhoto.alt}
-                  fill
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                  className="object-contain p-2 sm:p-4"
-                />
-              </motion.div>
-            </AnimatePresence>
+            <div
+              key={activePhoto.src}
+              className="relative w-full h-full transition-opacity duration-200"
+            >
+              <Image
+                src={activePhoto.src}
+                alt={activePhoto.alt}
+                fill
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-contain p-2 sm:p-4"
+              />
+            </div>
 
             <div
               className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none"
@@ -258,6 +251,7 @@ export default function GallerySection({ onOpenLightbox }: GallerySectionProps) 
                       alt={photo.alt}
                       fill
                       sizes="96px"
+                      quality={60}
                       className="object-cover"
                     />
                   </button>

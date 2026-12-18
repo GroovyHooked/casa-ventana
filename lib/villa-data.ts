@@ -1266,3 +1266,29 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
 export function getFaqItems(locale: Locale): FaqItem[] {
   return FAQ_BY_LOCALE[locale];
 }
+
+export interface VillaPageData {
+  villaStats: VillaStat[];
+  rooms: RoomItem[];
+  commonSpaces: CommonSpace[];
+  wellnessPillars: WellnessPillar[];
+  culinaryMoments: CulinaryMoment[];
+  seasonalRates: SeasonalRate[];
+  galleryCategories: { id: 'all' | GalleryCategory; label: string }[];
+  galleryPhotos: GalleryPhoto[];
+  faqItems: FaqItem[];
+}
+
+export function getVillaPageData(locale: Locale): VillaPageData {
+  return {
+    villaStats: getVillaStats(locale),
+    rooms: getRooms(locale),
+    commonSpaces: getCommonSpaces(locale),
+    wellnessPillars: getWellnessPillars(locale),
+    culinaryMoments: getCulinaryMoments(locale),
+    seasonalRates: getSeasonalRates(locale),
+    galleryCategories: getGalleryCategories(locale),
+    galleryPhotos: getGalleryPhotos(locale),
+    faqItems: getFaqItems(locale),
+  };
+}
