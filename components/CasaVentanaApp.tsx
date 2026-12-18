@@ -58,13 +58,14 @@ export default function CasaVentanaApp() {
               initial={{ opacity: 0.92, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-7xl mx-auto relative rounded-[28px] overflow-hidden min-h-[540px] lg:min-h-[640px] flex items-center justify-center"
+              className="max-w-7xl mx-auto relative rounded-[28px] overflow-hidden min-h-[560px] sm:min-h-[620px] lg:min-h-[700px] flex flex-col justify-between"
             >
               <div className="absolute inset-0">
                 <VillaImage
                   src="/images/gallery/villa-crepuscule-jardin.jpg"
                   alt={t.hero.imageAlt}
                   priority
+                  className="object-cover object-center"
                   sizes="(max-width: 1280px) 100vw, 1280px"
                   onZoom={() =>
                     setLightboxSrc(
@@ -75,24 +76,32 @@ export default function CasaVentanaApp() {
                 />
               </div>
               <div
-                className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/30 pointer-events-none"
+                className="absolute inset-x-0 top-0 h-[42%] bg-gradient-to-b from-black/65 via-black/25 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none"
                 aria-hidden="true"
               />
 
-              <div className="relative z-10 text-center px-6 py-16 max-w-3xl mx-auto flex flex-col items-center gap-6">
-                <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-white/90">
+              {/* Bloc haut : localisation & titre au-dessus du toit */}
+              <div className="relative z-10 text-center px-6 pt-8 sm:pt-10 lg:pt-12 max-w-4xl mx-auto flex flex-col items-center gap-2.5 sm:gap-3">
+                <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-white/95 drop-shadow-sm">
                   {t.hero.locationTag}
                 </span>
 
-                <h1 className="font-display text-4xl sm:text-6xl lg:text-[80px] lg:leading-[82px] tracking-[-1.5px] text-white text-balance">
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[68px] lg:leading-[1.06] tracking-[-1.2px] text-white text-balance drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]">
                   {t.hero.title}
                 </h1>
+              </div>
 
-                <p className="text-base sm:text-lg leading-[26px] text-white/90 max-w-xl text-pretty">
+              {/* Bloc bas : sous-titre & actions sur la pelouse */}
+              <div className="relative z-10 text-center px-6 pb-8 sm:pb-10 lg:pb-12 max-w-2xl mx-auto flex flex-col items-center gap-4 sm:gap-5">
+                <p className="text-sm sm:text-base lg:text-lg leading-[24px] sm:leading-[26px] text-white/95 max-w-xl text-pretty drop-shadow-[0_1px_12px_rgba(0,0,0,0.4)]">
                   {t.hero.subtitle}
                 </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <div className="flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
                     onClick={() => handleOpenBooking()}
