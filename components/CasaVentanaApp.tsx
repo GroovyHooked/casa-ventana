@@ -186,20 +186,20 @@ export default function CasaVentanaApp() {
             </div>
           </section>
 
-          {/* Section 3 : Chambres & Refuges */}
-          <RoomsSection
-            onOpenBooking={handleOpenBooking}
-            onOpenLightbox={(src) => setLightboxSrc(src)}
-          />
-
-          {/* Section 4 : Espaces Communs */}
+          {/* Section 3 : Espaces Communs */}
           <SpacesSection
             onOpenBooking={handleOpenBooking}
             onOpenLightbox={(src) => setLightboxSrc(src)}
           />
 
-          {/* Section 4b : Galerie photo */}
+          {/* Section 3b : Galerie photo */}
           <GallerySection onOpenLightbox={(src) => setLightboxSrc(src)} />
+
+          {/* Section 4 : Chambres & Refuges */}
+          <RoomsSection
+            onOpenBooking={handleOpenBooking}
+            onOpenLightbox={(src) => setLightboxSrc(src)}
+          />
 
           {/* Section 5 : Bien-être & Retraite */}
           <section id="retraite" className="py-12 lg:py-16 px-4 sm:px-6">
