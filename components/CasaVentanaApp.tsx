@@ -1,13 +1,15 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useState, useMemo, type MouseEvent } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Wind, Trees, Sun, MapPin, Clock, Check } from "lucide-react";
+import { ArrowRight, Wind, Trees, Sun, MapPin, Clock, Check, Calendar } from "lucide-react";
 import type { VillaPageData } from "@/lib/villa-data";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n";
+import { calculateStay } from "@/lib/availability";
+import { useAvailability } from "@/hooks/use-availability";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -24,6 +26,7 @@ import SpacesSection from "./SpacesSection";
 import GallerySection from "./GallerySection";
 import AccessSection from "./AccessSection";
 import FaqSection from "./FaqSection";
+import AvailabilityCalendar from "./AvailabilityCalendar";
 
 import type { LegalDocType } from "./LegalModal";
 
@@ -40,11 +43,31 @@ const WELLNESS_ICONS = {
 export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingPreset, setBookingPreset] = useState("");
+  const [selectedArrival, setSelectedArrival] = useState("");
+  const [selectedDeparture, setSelectedDeparture] = useState("");
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
   const { locale, t } = useLanguage();
+  const { status: availabilityStatus, unavailableSet } = useAvailability(true);
   const legalPaths = LEGAL_PATHS[locale];
   const guidePaths = GUIDE_PATHS[locale];
+
+  const inlineEstimate = useMemo(() => {
+    const stay = calculateStay(selectedArrival, selectedDeparture);
+    if (!stay || stay.nights <= 0 || !stay.meetsMinStay) return null;
+    return {
+      ...stay,
+      seasonLabel:
+        stay.season === "high"
+          ? t.bookingModal.highSeason
+          : t.bookingModal.greenSeason,
+    };
+  }, [
+    selectedArrival,
+    selectedDeparture,
+    t.bookingModal.highSeason,
+    t.bookingModal.greenSeason,
+  ]);
 
   const {
     villaStats,
@@ -482,6 +505,63 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
                   </div>
                 </div>
               </div>
+
+              {/* Live Availability Calendar */}
+              <div className="pt-8 border-t border-white/15 flex flex-col gap-6">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                  <div className="flex flex-col gap-2 max-w-2xl">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[1.5px] text-[#E2B44F]">
+                      <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                      {t.availability.sectionEyebrow}
+                    </span>
+                    <h3 className="font-display text-2xl sm:text-3xl text-white">
+                      {t.availability.sectionTitle}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-white/75 text-pretty">
+                      {t.availability.sectionSubtitle}
+                    </p>
+                  </div>
+
+                  {inlineEstimate && (
+                    <div className="flex flex-wrap items-center gap-4">
+                      <div className="text-sm tabular-nums text-white/85">
+                        <span className="font-semibold text-white">
+                          {inlineEstimate.nights}{" "}
+                          {inlineEstimate.nights > 1
+                            ? t.bookingModal.nightPlural
+                            : t.bookingModal.nightSingular}
+                        </span>{" "}
+                        · {inlineEstimate.seasonLabel} ·{" "}
+                        <span className="font-semibold text-[#E2B44F]">
+                          {locale === "fr"
+                            ? `${inlineEstimate.total.toLocaleString("fr-FR")} $ USD`
+                            : `$${inlineEstimate.total.toLocaleString("en-US")} USD`}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenBooking()}
+                        className="inline-flex items-center justify-center rounded-full bg-[#E2B44F] text-[#261A00] px-6 py-2.5 text-sm font-semibold transition-opacity duration-150 hover:opacity-90 shrink-0 whitespace-nowrap"
+                      >
+                        {t.availability.requestSelectedDatesCta}
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <AvailabilityCalendar
+                  arrival={selectedArrival}
+                  departure={selectedDeparture}
+                  onChange={({ arrival, departure }) => {
+                    setSelectedArrival(arrival);
+                    setSelectedDeparture(departure);
+                  }}
+                  unavailableSet={unavailableSet}
+                  status={availabilityStatus}
+                  variant="dark"
+                  monthsToShow={2}
+                />
+              </div>
             </div>
           </section>
 
@@ -646,10 +726,12 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
 
         {bookingOpen && (
           <BookingModal
-            key={bookingPreset || "default"}
+            key={`${bookingPreset || "default"}-${selectedArrival}-${selectedDeparture}`}
             isOpen={bookingOpen}
             onClose={() => setBookingOpen(false)}
             initialSubject={bookingPreset}
+            initialArrival={selectedArrival}
+            initialDeparture={selectedDeparture}
           />
         )}
 

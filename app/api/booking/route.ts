@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { BOOKING_REF_PREFIX } from "@/lib/site-config";
+import { calculateStay, isValidIsoDate } from "@/lib/availability";
 
-type GuestOption = "2" | "4" | "6";
+type GuestOption = "1" | "2" | "3" | "4" | "5" | "6";
 type ConciergeOption = "chef" | "yoga" | "transfer" | "groceries";
 
 interface BookingRequestBody {
@@ -17,7 +18,7 @@ interface BookingRequestBody {
   website?: string; // honeypot
 }
 
-const VALID_GUESTS = new Set<GuestOption>(["2", "4", "6"]);
+const VALID_GUESTS = new Set<GuestOption>(["1", "2", "3", "4", "5", "6"]);
 const VALID_OPTIONS = new Set<ConciergeOption>([
   "chef",
   "yoga",
@@ -38,6 +39,10 @@ const API_ERRORS = {
     invalidDates: "Dates d’arrivée et de départ invalides.",
     departureBeforeArrival:
       "La date de départ doit être postérieure à la date d’arrivée.",
+    minStayHigh:
+      "Le séjour minimum en Haute Saison (décembre à avril) est de 5 nuits.",
+    minStayGreen:
+      "Le séjour minimum en Saison Verte (mai à novembre) est de 3 nuits.",
     missingName: "Veuillez indiquer votre nom complet.",
     invalidEmail: "Veuillez saisir une adresse email valide.",
     notConfigured: "Le service d’envoi d’email n’est pas encore configuré.",
@@ -48,6 +53,10 @@ const API_ERRORS = {
     invalidJson: "Invalid JSON request.",
     invalidDates: "Invalid check-in or check-out dates.",
     departureBeforeArrival: "Check-out date must be after check-in date.",
+    minStayHigh:
+      "The minimum stay during High Season (December to April) is 5 nights.",
+    minStayGreen:
+      "The minimum stay during Green Season (May to November) is 3 nights.",
     missingName: "Please enter your full name.",
     invalidEmail: "Please enter a valid email address.",
     notConfigured: "The email service is not configured yet.",
@@ -65,26 +74,25 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function isValidIsoDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const date = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(date.getTime());
-}
-
 function computeStayDetails(arrival: string, departure: string) {
-  const start = new Date(`${arrival}T00:00:00Z`);
-  const end = new Date(`${departure}T00:00:00Z`);
-  const diffMs = end.getTime() - start.getTime();
-  const nights = Math.round(diffMs / (1000 * 60 * 60 * 24));
-  const month = start.getUTCMonth(); // 0 = Jan, 11 = Dec
-  const isHighSeason = month === 11 || month <= 3; // Dec–Apr
-  const rate = isHighSeason ? 890 : 690;
-  const seasonLabel = isHighSeason ? "Haute Saison" : "Saison Verte";
+  const calc = calculateStay(arrival, departure);
+  if (!calc) {
+    return {
+      nights: 0,
+      rate: 0,
+      total: 0,
+      season: "green" as const,
+      meetsMinStay: false,
+      seasonLabel: "Saison Verte",
+    };
+  }
   return {
-    nights,
-    rate,
-    total: nights > 0 ? nights * rate : 0,
-    seasonLabel,
+    nights: calc.nights,
+    rate: calc.rate,
+    total: calc.total,
+    season: calc.season,
+    meetsMinStay: calc.meetsMinStay,
+    seasonLabel: calc.season === "high" ? "Haute Saison" : "Saison Verte",
   };
 }
 
@@ -147,6 +155,16 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!stay.meetsMinStay) {
+    return NextResponse.json(
+      {
+        error:
+          stay.season === "high" ? errors.minStayHigh : errors.minStayGreen,
+      },
+      { status: 400 },
+    );
+  }
+
   if (!name || name.length > 200) {
     return NextResponse.json(
       { error: errors.missingName },
@@ -193,6 +211,9 @@ export async function POST(request: Request) {
 
   const subject = `[Finca Ventanas] Demande ${reference} — ${name} (${arrival} → ${departure})`;
 
+  const guestLabelFr =
+    guests === "1" ? "1 voyageur" : `${guests} voyageurs`;
+
   const textBody = [
     `Nouvelle demande de disponibilité — Finca Ventanas`,
     `Référence : ${reference}`,
@@ -208,7 +229,7 @@ export async function POST(request: Request) {
     `Arrivée : ${arrivalFr} (${arrival})`,
     `Départ : ${departureFr} (${departure})`,
     `Durée : ${stay.nights} ${stay.nights > 1 ? "nuits" : "nuit"}`,
-    `Voyageurs : ${guests} voyageurs`,
+    `Voyageurs : ${guestLabelFr}`,
     `Saison : ${stay.seasonLabel} (${formattedRate})`,
     `Estimation locative : ${formattedTotal}`,
     ``,
@@ -289,7 +310,7 @@ export async function POST(request: Request) {
             </tr>
             <tr>
               <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:13px;color:#555553;">Voyageurs</td>
-              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;color:#141414;text-align:right;">${escapeHtml(guests)} voyageurs</td>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;color:#141414;text-align:right;">${escapeHtml(guestLabelFr)}</td>
             </tr>
             <tr>
               <td style="padding:12px 0;font-size:14px;font-weight:600;color:#141414;">Estimation locative</td>
