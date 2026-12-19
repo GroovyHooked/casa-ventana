@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Wind, Trees, Sun, MapPin, Clock, Check } from "lucide-react";
 import type { VillaPageData } from "@/lib/villa-data";
@@ -13,6 +14,8 @@ import {
   CONTACT_PHONE_HREF,
   GUIDE_PATHS,
   LEGAL_PATHS,
+  LOGO_IMAGE_PATH,
+  SITE_NAME,
 } from "@/lib/site-config";
 import Navbar from "./Navbar";
 import VillaImage from "./VillaImage";
@@ -183,6 +186,17 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
               </div>
 
               <div className="lg:col-span-6 flex flex-col items-start gap-6">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-2 shadow-sm border border-[#D9D7D0]/60 flex items-center justify-center shrink-0">
+                  <Image
+                    src={LOGO_IMAGE_PATH}
+                    alt={`${SITE_NAME} — Cabo Matapalo, Costa Rica`}
+                    width={128}
+                    height={128}
+                    sizes="(max-width: 640px) 112px, 128px"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+
                 <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
                   {t.villaSection.eyebrow}
                 </span>
@@ -482,10 +496,21 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
         >
           <div className="max-w-7xl mx-auto px-6 sm:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
-              <div className="lg:col-span-4 flex flex-col gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#141414]">
-                  Finca Ventanas
-                </span>
+              <div className="lg:col-span-4 flex flex-col items-start gap-4">
+                <a
+                  href="#top"
+                  aria-label={SITE_NAME}
+                  className="inline-block rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414]"
+                >
+                  <Image
+                    src={LOGO_IMAGE_PATH}
+                    alt={`${SITE_NAME} — Cabo Matapalo, Costa Rica`}
+                    width={160}
+                    height={160}
+                    sizes="(max-width: 640px) 144px, 160px"
+                    className="w-36 h-36 sm:w-40 sm:h-40 object-contain"
+                  />
+                </a>
                 <p className="text-sm leading-[22px] text-[#555553]">
                   {t.footer.tagline}
                 </p>

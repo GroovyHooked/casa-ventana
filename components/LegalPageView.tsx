@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import {
@@ -6,6 +7,7 @@ import {
   CONTACT_PHONE_HREF,
   LEGAL_PATHS,
   LOCALE_CONFIG,
+  LOGO_IMAGE_PATH,
   SITE_NAME,
   SITE_URL,
 } from '@/lib/site-config';
@@ -61,13 +63,22 @@ export default function LegalPageView({ locale, kind }: LegalPageViewProps) {
       <header className="px-4 sm:px-6 pt-5">
         <nav
           aria-label={t.navbar.navAriaLabel}
-          className="max-w-4xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-[#D9D7D0]/60 px-5 py-3 flex items-center justify-between gap-4"
+          className="max-w-4xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-[#D9D7D0]/60 pl-2 pr-3 sm:pl-2.5 sm:pr-4 py-1.5 flex items-center justify-between gap-4"
         >
           <Link
             href={homePath}
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#141414] whitespace-nowrap"
+            className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#141414] whitespace-nowrap rounded-full pr-1"
           >
-            {SITE_NAME}
+            <Image
+              src={LOGO_IMAGE_PATH}
+              alt=""
+              width={40}
+              height={40}
+              priority
+              sizes="40px"
+              className="w-10 h-10 object-contain shrink-0"
+            />
+            <span>{SITE_NAME}</span>
           </Link>
 
           <div className="flex items-center gap-3">

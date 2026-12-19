@@ -1,10 +1,11 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import Image from 'next/image';
 import { X, Check, Calendar, Users, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
-import { BOOKING_REF_PREFIX } from '@/lib/site-config';
+import { BOOKING_REF_PREFIX, LOGO_IMAGE_PATH } from '@/lib/site-config';
 import type { ConciergeOptionId } from '@/lib/translations';
 
 interface BookingModalProps {
@@ -212,16 +213,26 @@ export default function BookingModal({
     >
       <div className="w-full max-w-xl rounded-[28px] bg-white p-6 sm:p-8 shadow-xl relative my-auto">
         <div className="flex items-start justify-between gap-4 mb-6">
-          <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
-              {t.bookingModal.eyebrow}
-            </span>
-            <h2
-              id="booking-modal-title"
-              className="font-display text-3xl sm:text-4xl text-[#141414]"
-            >
-              {t.bookingModal.title}
-            </h2>
+          <div className="flex items-center gap-3.5">
+            <Image
+              src={LOGO_IMAGE_PATH}
+              alt=""
+              width={56}
+              height={56}
+              sizes="56px"
+              className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0"
+            />
+            <div className="flex flex-col gap-1">
+              <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#555553]">
+                {t.bookingModal.eyebrow}
+              </span>
+              <h2
+                id="booking-modal-title"
+                className="font-display text-3xl sm:text-4xl text-[#141414]"
+              >
+                {t.bookingModal.title}
+              </h2>
+            </div>
           </div>
 
           <button
