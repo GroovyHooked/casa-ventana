@@ -222,17 +222,6 @@ export default function RoomsSection({
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     type="button"
-                    onClick={() =>
-                      onOpenBooking(
-                        `${t.roomsSection.bookingSubjectPrefix} ${room.name}`
-                      )
-                    }
-                    className="inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-6 py-3 text-sm font-medium transition-opacity duration-150 hover:opacity-90 whitespace-nowrap"
-                  >
-                    {t.roomsSection.cta}
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => setSelectedView('all')}
                     className="inline-flex items-center justify-center rounded-full border border-[#D9D7D0] bg-transparent text-[#141414] px-5 py-3 text-sm font-medium transition-colors duration-150 hover:bg-[#F2F1ED] whitespace-nowrap"
                   >
