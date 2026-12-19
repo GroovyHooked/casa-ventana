@@ -186,7 +186,7 @@ export default function CasaVentanaApp({ data }: { data: VillaPageData }) {
               </div>
 
               <div className="lg:col-span-6 flex flex-col items-start gap-6">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-2 shadow-sm border border-[#D9D7D0]/60 flex items-center justify-center shrink-0">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#F7F6F2] p-2 shadow-sm border border-[#D9D7D0]/60 flex items-center justify-center shrink-0">
                   <Image
                     src={LOGO_IMAGE_PATH}
                     alt={`${SITE_NAME} — Cabo Matapalo, Costa Rica`}
