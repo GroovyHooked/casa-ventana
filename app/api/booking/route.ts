@@ -306,7 +306,7 @@ export async function POST(request: Request) {
 
           <div style="margin-bottom:24px;">
             <p style="margin:0 0 6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#555553;">
-              Précision ou suite souhaitée
+              Précisions / notes
             </p>
             <p style="margin:0;padding:12px 16px;background:#F7F6F2;border-radius:12px;font-size:14px;line-height:1.5;color:#141414;">
               ${safeNotes}

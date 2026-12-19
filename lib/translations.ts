@@ -54,7 +54,6 @@ export interface Translations {
     details: string;
     viewAllRooms: string;
     zoomPrefix: string;
-    bookingSubjectPrefix: string;
   };
   spacesSection: {
     eyebrow: string;
@@ -297,7 +296,6 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       details: "Détails",
       viewAllRooms: "Voir les 3 chambres",
       zoomPrefix: "Agrandir",
-      bookingSubjectPrefix: "Demande de disponibilité —",
     },
     spacesSection: {
       eyebrow: "Espaces communs",
@@ -472,8 +470,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         { value: "4", label: "4 voyageurs" },
         { value: "6", label: "6 voyageurs" },
       ],
-      notesLabel: "Précision ou suite souhaitée",
-      notesPlaceholder: "Ex. Master Suite, séjour famille...",
+      notesLabel: "Précisions",
+      notesPlaceholder: "Ex. séjour en famille, questions...",
       servicesLabel: "Services sur demande",
       conciergeOptions: [
         { id: "chef", label: "Chef privé à domicile" },
@@ -596,7 +594,6 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       details: "Details",
       viewAllRooms: "View all 3 bedrooms",
       zoomPrefix: "Enlarge",
-      bookingSubjectPrefix: "Availability inquiry —",
     },
     spacesSection: {
       eyebrow: "Shared Spaces",
@@ -771,8 +768,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         { value: "4", label: "4 guests" },
         { value: "6", label: "6 guests" },
       ],
-      notesLabel: "Notes or preferred suite",
-      notesPlaceholder: "e.g. Master Suite, family stay...",
+      notesLabel: "Notes",
+      notesPlaceholder: "e.g. family stay, special requests...",
       servicesLabel: "Optional services",
       conciergeOptions: [
         { id: "chef", label: "Private in-villa chef" },
