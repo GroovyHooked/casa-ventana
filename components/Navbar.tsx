@@ -22,8 +22,8 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
 
   const navLinks = [
     { href: "#villa", label: t.navbar.links.villa },
-    { href: "#chambres", label: t.navbar.links.rooms },
     { href: "#espaces", label: t.navbar.links.spaces },
+    { href: "#chambres", label: t.navbar.links.rooms },
     { href: "#retraite", label: t.navbar.links.retreat },
     { href: "#art-de-vivre", label: t.navbar.links.lifestyle },
   ];
