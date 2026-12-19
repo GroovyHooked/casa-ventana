@@ -10,6 +10,7 @@ export const CONTACT_PHONE = '+506 2777 0148';
 export const CONTACT_PHONE_HREF = 'tel:+50627770148';
 export const BOOKING_REF_PREFIX = 'FV';
 export const OG_IMAGE_PATH = '/images/og-finca-ventanas.jpg';
+export const LOGO_IMAGE_PATH = '/images/logo-finca-ventanas.png';
 
 // Approximate coordinates for Cabo Matapalo, Osa Peninsula (fine-tune with exact property GPS)
 export const PROPERTY_GEO = {

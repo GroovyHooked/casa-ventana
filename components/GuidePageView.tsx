@@ -8,6 +8,7 @@ import {
   GUIDE_PATHS,
   LEGAL_PATHS,
   LOCALE_CONFIG,
+  LOGO_IMAGE_PATH,
   SITE_NAME,
   SITE_URL,
   type GuideSlugKey,
@@ -90,13 +91,22 @@ export default function GuidePageView({
       <header className="sticky top-3 z-40 px-4 sm:px-6 pt-3">
         <nav
           aria-label={t.navbar.navAriaLabel}
-          className="max-w-5xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-[#D9D7D0]/60 px-5 py-2.5 flex items-center justify-between gap-4"
+          className="max-w-5xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-[#D9D7D0]/60 pl-2 pr-3 sm:pl-2.5 sm:pr-4 py-1.5 flex items-center justify-between gap-4"
         >
           <Link
             href={homePath}
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#141414] whitespace-nowrap"
+            className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#141414] whitespace-nowrap rounded-full pr-1"
           >
-            {SITE_NAME}
+            <Image
+              src={LOGO_IMAGE_PATH}
+              alt=""
+              width={40}
+              height={40}
+              priority
+              sizes="40px"
+              className="w-10 h-10 object-contain shrink-0"
+            />
+            <span>{SITE_NAME}</span>
           </Link>
 
           <div className="flex items-center gap-2.5">
@@ -257,8 +267,19 @@ export default function GuidePageView({
       <footer className="bg-white border-t border-[#D9D7D0]/60 py-8 px-4 sm:px-6 mt-8">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#555553]">
           <div className="flex flex-wrap items-center gap-4">
-            <Link href={homePath} className="font-semibold text-[#141414]">
-              {SITE_NAME}
+            <Link
+              href={homePath}
+              className="inline-flex items-center gap-2 font-semibold text-[#141414]"
+            >
+              <Image
+                src={LOGO_IMAGE_PATH}
+                alt=""
+                width={36}
+                height={36}
+                sizes="36px"
+                className="w-9 h-9 object-contain shrink-0"
+              />
+              <span>{SITE_NAME}</span>
             </Link>
             <a
               href={`mailto:${CONTACT_EMAIL}`}

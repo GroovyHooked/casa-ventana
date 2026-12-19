@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import { LOCALE_CONFIG } from "@/lib/site-config";
+import { LOCALE_CONFIG, LOGO_IMAGE_PATH, SITE_NAME } from "@/lib/site-config";
 import type { Locale } from "@/lib/translations";
 
 interface NavbarProps {
@@ -82,18 +83,27 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
       <header className="sticky top-3 z-40 px-4 sm:px-6 pt-3">
         <nav
           aria-label={t.navbar.navAriaLabel}
-          className="max-w-7xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-[#D9D7D0]/60 px-5 py-2.5 flex items-center justify-between gap-4 sm:gap-8"
+          className="max-w-7xl mx-auto rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-[#D9D7D0]/60 pl-2 pr-3 sm:pl-2.5 sm:pr-4 py-1.5 flex items-center justify-between gap-4 sm:gap-6"
         >
-          {/* Zone 1: Brand wordmark (single line, no clutter) */}
+          {/* Zone 1: Brand emblem + wordmark (single line, crisp legibility) */}
           <a
             href="#top"
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#141414] whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] rounded-full"
+            className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#141414] whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#141414] rounded-full pr-1"
           >
-            Finca Ventanas
+            <Image
+              src={LOGO_IMAGE_PATH}
+              alt=""
+              width={44}
+              height={44}
+              priority
+              sizes="44px"
+              className="w-10 h-10 xl:w-11 xl:h-11 object-contain shrink-0"
+            />
+            <span>{SITE_NAME}</span>
           </a>
 
           {/* Zone 2: 5 concise single-line text nav links */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.href}
