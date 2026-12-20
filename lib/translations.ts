@@ -184,7 +184,7 @@ export interface Translations {
     email: string;
     emailPlaceholder: string;
     guestsLabel: string;
-    guestOptions: { value: "2" | "4" | "6"; label: string }[];
+    guestOptions: { value: "1" | "2" | "3" | "4" | "5" | "6"; label: string }[];
     notesLabel: string;
     notesPlaceholder: string;
     servicesLabel: string;
@@ -192,6 +192,9 @@ export interface Translations {
     errors: {
       missingDates: string;
       invalidDates: string;
+      minStayHigh: string;
+      minStayGreen: string;
+      overlapUnavailable: string;
       missingName: string;
       invalidEmail: string;
       sendFailed: string;
@@ -227,6 +230,30 @@ export interface Translations {
   };
   villaImage: {
     defaultZoomLabel: string;
+  };
+  availability: {
+    sectionEyebrow: string;
+    sectionTitle: string;
+    sectionSubtitle: string;
+    prevMonthAria: string;
+    nextMonthAria: string;
+    selectArrivalHint: string;
+    selectDepartureHint: string;
+    clearDates: string;
+    legendAvailable: string;
+    legendUnavailable: string;
+    legendSelected: string;
+    syncNotice: string;
+    loadingNotice: string;
+    fallbackNotice: string;
+    minStayHighHint: string;
+    minStayGreenHint: string;
+    minStayHighError: string;
+    minStayGreenError: string;
+    overlapError: string;
+    checkoutOnlyLabel: string;
+    requestSelectedDatesCta: string;
+    chooseDatesCta: string;
   };
 }
 
@@ -466,8 +493,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       emailPlaceholder: "vous@domaine.fr",
       guestsLabel: "Voyageurs (max. 6)",
       guestOptions: [
+        { value: "1", label: "1 voyageur" },
         { value: "2", label: "2 voyageurs" },
+        { value: "3", label: "3 voyageurs" },
         { value: "4", label: "4 voyageurs" },
+        { value: "5", label: "5 voyageurs" },
         { value: "6", label: "6 voyageurs" },
       ],
       notesLabel: "Précisions",
@@ -483,6 +513,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         missingDates: "Veuillez sélectionner vos dates d’arrivée et de départ.",
         invalidDates:
           "La date de départ doit être postérieure à la date d’arrivée.",
+        minStayHigh:
+          "Le séjour minimum en Haute Saison (décembre à avril) est de 5 nuits.",
+        minStayGreen:
+          "Le séjour minimum en Saison Verte (mai à novembre) est de 3 nuits.",
+        overlapUnavailable:
+          "Cette plage inclut des nuits déjà réservées sur Airbnb.",
         missingName: "Veuillez indiquer votre nom complet.",
         invalidEmail: "Veuillez saisir une adresse email valide.",
         sendFailed:
@@ -526,6 +562,36 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     villaImage: {
       defaultZoomLabel: "Agrandir la photographie",
+    },
+    availability: {
+      sectionEyebrow: "Calendrier en direct",
+      sectionTitle: "Disponibilités de la villa",
+      sectionSubtitle:
+        "Sélectionnez vos dates d’arrivée et de départ pour pré-remplir votre demande (5 nuits min. déc.–avr., 3 nuits min. mai–nov.).",
+      prevMonthAria: "Mois précédent",
+      nextMonthAria: "Mois suivant",
+      selectArrivalHint: "Choisissez votre date d’arrivée",
+      selectDepartureHint: "Choisissez votre date de départ",
+      clearDates: "Effacer",
+      legendAvailable: "Disponible",
+      legendUnavailable: "Indisponible",
+      legendSelected: "Votre séjour",
+      syncNotice:
+        "Disponibilités synchronisées depuis Airbnb (léger délai de mise à jour possible — confirmation finale par email).",
+      loadingNotice: "Synchronisation des disponibilités…",
+      fallbackNotice:
+        "Le calendrier en direct est momentanément indisponible. Vous pouvez tout de même sélectionner vos dates et nous envoyer votre demande par email.",
+      minStayHighHint: "Haute Saison : 5 nuits minimum",
+      minStayGreenHint: "Saison Verte : 3 nuits minimum",
+      minStayHighError:
+        "Séjour minimum de 5 nuits en Haute Saison (décembre à avril).",
+      minStayGreenError:
+        "Séjour minimum de 3 nuits en Saison Verte (mai à novembre).",
+      overlapError:
+        "Cette période chevauche des nuits déjà réservées. Veuillez choisir d’autres dates.",
+      checkoutOnlyLabel: "Départ possible",
+      requestSelectedDatesCta: "Demander ces dates",
+      chooseDatesCta: "Vérifier la disponibilité",
     },
   },
 
@@ -764,8 +830,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       emailPlaceholder: "you@domain.com",
       guestsLabel: "Guests (max. 6)",
       guestOptions: [
+        { value: "1", label: "1 guest" },
         { value: "2", label: "2 guests" },
+        { value: "3", label: "3 guests" },
         { value: "4", label: "4 guests" },
+        { value: "5", label: "5 guests" },
         { value: "6", label: "6 guests" },
       ],
       notesLabel: "Notes",
@@ -780,6 +849,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       errors: {
         missingDates: "Please select your check-in and check-out dates.",
         invalidDates: "Check-out date must be after check-in date.",
+        minStayHigh:
+          "The minimum stay during High Season (December to April) is 5 nights.",
+        minStayGreen:
+          "The minimum stay during Green Season (May to November) is 3 nights.",
+        overlapUnavailable:
+          "This date range includes nights already booked on Airbnb.",
         missingName: "Please enter your full name.",
         invalidEmail: "Please enter a valid email address.",
         sendFailed:
@@ -823,6 +898,36 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     villaImage: {
       defaultZoomLabel: "Enlarge photograph",
+    },
+    availability: {
+      sectionEyebrow: "Live Calendar",
+      sectionTitle: "Villa availability",
+      sectionSubtitle:
+        "Select your check-in and check-out dates to pre-fill your inquiry (5-night min. Dec–Apr, 3-night min. May–Nov).",
+      prevMonthAria: "Previous month",
+      nextMonthAria: "Next month",
+      selectArrivalHint: "Select your check-in date",
+      selectDepartureHint: "Select your check-out date",
+      clearDates: "Clear",
+      legendAvailable: "Available",
+      legendUnavailable: "Unavailable",
+      legendSelected: "Your stay",
+      syncNotice:
+        "Availability synced from Airbnb (a slight update delay may occur — final confirmation by email).",
+      loadingNotice: "Syncing live availability…",
+      fallbackNotice:
+        "Live availability could not be loaded right now. You can still pick your preferred dates and send your inquiry by email.",
+      minStayHighHint: "High Season: 5-night minimum",
+      minStayGreenHint: "Green Season: 3-night minimum",
+      minStayHighError:
+        "Minimum stay is 5 nights during High Season (December to April).",
+      minStayGreenError:
+        "Minimum stay is 3 nights during Green Season (May to November).",
+      overlapError:
+        "This range overlaps with already booked nights. Please choose different dates.",
+      checkoutOnlyLabel: "Check-out available",
+      requestSelectedDatesCta: "Request these dates",
+      chooseDatesCta: "Check availability",
     },
   },
 };

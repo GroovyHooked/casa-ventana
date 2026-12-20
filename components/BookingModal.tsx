@@ -7,11 +7,22 @@ import { useLanguage } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
 import { BOOKING_REF_PREFIX, LOGO_IMAGE_PATH } from '@/lib/site-config';
 import type { ConciergeOptionId } from '@/lib/translations';
+import {
+  calculateStay,
+  formatDisplayDate,
+  rangeOverlapsUnavailable,
+} from '@/lib/availability';
+import { useAvailability } from '@/hooks/use-availability';
+import AvailabilityCalendar from './AvailabilityCalendar';
+
+type GuestCount = '1' | '2' | '3' | '4' | '5' | '6';
 
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialSubject?: string;
+  initialArrival?: string;
+  initialDeparture?: string;
 }
 
 interface InquirySummary {
@@ -19,42 +30,25 @@ interface InquirySummary {
   arrival: string;
   departure: string;
   nights: number;
-  guests: '2' | '4' | '6';
+  guests: GuestCount;
   email: string;
   name: string;
   estimatedTotal: number;
   options: ConciergeOptionId[];
 }
 
-function computeNightsAndEstimate(
-  arrival: string,
-  departure: string,
-  highSeasonLabel: string,
-  greenSeasonLabel: string
-) {
-  if (!arrival || !departure) return null;
-  const start = new Date(`${arrival}T00:00:00`);
-  const end = new Date(`${departure}T00:00:00`);
-  const diffMs = end.getTime() - start.getTime();
-  const nights = Math.round(diffMs / (1000 * 60 * 60 * 24));
-  if (nights <= 0) return { nights, total: 0, rate: 0, seasonLabel: '' };
-
-  const month = start.getMonth(); // 0 = Jan, 11 = Dec
-  const isHighSeason = month === 11 || month <= 3; // Dec–Apr
-  const rate = isHighSeason ? 890 : 690;
-  const seasonLabel = isHighSeason ? highSeasonLabel : greenSeasonLabel;
-  return { nights, total: nights * rate, rate, seasonLabel };
-}
-
 export default function BookingModal({
   isOpen,
   onClose,
   initialSubject = '',
+  initialArrival = '',
+  initialDeparture = '',
 }: BookingModalProps) {
   const { locale, t } = useLanguage();
-  const [arrival, setArrival] = useState('');
-  const [departure, setDeparture] = useState('');
-  const [guests, setGuests] = useState<'2' | '4' | '6'>('6');
+  const { status: availabilityStatus, unavailableSet } = useAvailability(isOpen);
+  const [arrival, setArrival] = useState(initialArrival);
+  const [departure, setDeparture] = useState(initialDeparture);
+  const [guests, setGuests] = useState<GuestCount>('6');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState(initialSubject);
@@ -75,16 +69,17 @@ export default function BookingModal({
     return () => window.removeEventListener('keydown', handleKey);
   }, [isOpen, onClose]);
 
-  const estimate = useMemo(
-    () =>
-      computeNightsAndEstimate(
-        arrival,
-        departure,
-        t.bookingModal.highSeason,
-        t.bookingModal.greenSeason
-      ),
-    [arrival, departure, t.bookingModal.highSeason, t.bookingModal.greenSeason]
-  );
+  const estimate = useMemo(() => {
+    const stay = calculateStay(arrival, departure);
+    if (!stay) return null;
+    return {
+      ...stay,
+      seasonLabel:
+        stay.season === 'high'
+          ? t.bookingModal.highSeason
+          : t.bookingModal.greenSeason,
+    };
+  }, [arrival, departure, t.bookingModal.highSeason, t.bookingModal.greenSeason]);
 
   if (!isOpen) return null;
 
@@ -112,6 +107,23 @@ export default function BookingModal({
 
     if (!estimate || estimate.nights <= 0) {
       setErrorMsg(t.bookingModal.errors.invalidDates);
+      return;
+    }
+
+    if (!estimate.meetsMinStay) {
+      setErrorMsg(
+        estimate.season === 'high'
+          ? t.bookingModal.errors.minStayHigh
+          : t.bookingModal.errors.minStayGreen
+      );
+      return;
+    }
+
+    if (
+      availabilityStatus === 'ready' &&
+      rangeOverlapsUnavailable(arrival, departure, unavailableSet)
+    ) {
+      setErrorMsg(t.bookingModal.errors.overlapUnavailable);
       return;
     }
 
@@ -258,34 +270,20 @@ export default function BookingModal({
               aria-hidden="true"
               className="hidden"
             />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-[#141414]">
-                  {t.bookingModal.arrival}
-                </span>
-                <input
-                  type="date"
-                  value={arrival}
-                  onChange={(e) => setArrival(e.target.value)}
-                  required
-                  className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
-                />
-              </label>
-
-              <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-[#141414]">
-                  {t.bookingModal.departure}
-                </span>
-                <input
-                  type="date"
-                  value={departure}
-                  min={arrival || undefined}
-                  onChange={(e) => setDeparture(e.target.value)}
-                  required
-                  className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
-                />
-              </label>
-            </div>
+            <AvailabilityCalendar
+              arrival={arrival}
+              departure={departure}
+              onChange={({ arrival: nextArrival, departure: nextDeparture }) => {
+                setArrival(nextArrival);
+                setDeparture(nextDeparture);
+                setErrorMsg('');
+              }}
+              unavailableSet={unavailableSet}
+              status={availabilityStatus}
+              variant="light"
+              monthsToShow={1}
+              compact
+            />
 
             {estimate && estimate.nights > 0 && (
               <div className="rounded-[16px] bg-[#F2F1ED] border border-[#D9D7D0]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -340,9 +338,7 @@ export default function BookingModal({
                 </span>
                 <select
                   value={guests}
-                  onChange={(e) =>
-                    setGuests(e.target.value as '2' | '4' | '6')
-                  }
+                  onChange={(e) => setGuests(e.target.value as GuestCount)}
                   className="rounded-[16px] border border-[#D9D7D0] bg-[#F7F6F2] px-3.5 py-2.5 text-sm text-[#141414] focus:border-[#141414] focus:outline-none"
                 >
                   {t.bookingModal.guestOptions.map((opt) => (
@@ -443,7 +439,9 @@ export default function BookingModal({
                   )
                 </span>
                 <span className="font-medium text-[#141414]">
-                  {submitted.arrival} → {submitted.departure}
+                  {formatDisplayDate(submitted.arrival, locale, { short: true })}{' '}
+                  →{' '}
+                  {formatDisplayDate(submitted.departure, locale, { short: true })}
                 </span>
               </div>
               <div className="flex items-center justify-between">
