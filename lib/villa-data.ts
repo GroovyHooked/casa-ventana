@@ -303,10 +303,10 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
     },
     {
       id: 'autonomie',
-      step: '03 — Solaire & eau de puits pure',
-      title: 'Solaire & eau de puits pure',
+      step: '03 — Solaire, eau pure & jardin',
+      title: 'Solaire, eau pure & jardin',
       description:
-        'La villa est alimentée par son propre système de panneaux solaires et dispose d’un puits fournissant une eau extrêmement pure.',
+        'La villa est alimentée par ses panneaux solaires et son puits d’eau pure. Le jardin offre fruits, légumes et herbes selon la saison, ainsi qu’un poulailler de poules élevées en plein air et nourries avec une alimentation de grande qualité.',
     },
   ],
   en: [
@@ -326,10 +326,10 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
     },
     {
       id: 'autonomie',
-      step: '03 — Solar power & pure well water',
-      title: 'Solar power & pure well water',
+      step: '03 — Solar, pure water & garden',
+      title: 'Solar, pure water & garden',
       description:
-        'The villa is powered by its own solar panel system and draws from a deep well providing exceptionally pure water.',
+        'The villa runs on its own solar panels and pure deep-well water. The garden grows seasonal fruits, vegetables, and herbs alongside a coop of free-range hens fed top-quality feed.',
     },
   ],
 };
@@ -338,8 +338,9 @@ const CULINARY_MOMENTS_BY_LOCALE: Record<Locale, CulinaryMoment[]> = {
   fr: [
     {
       time: 'Matin — Réveil en forêt',
-      title: 'Café face à la canopée',
-      detail: 'Chaque suite a son frigidaire et son coin café/thé. Les singes hurleurs se chargent du réveil.',
+      title: 'Café & œufs frais du matin',
+      detail:
+        'Coin café/thé dans chaque suite et œufs frais tous les matins au poulailler (poules élevées en plein air, nourriture de grande qualité), avec fruits, légumes et herbes du jardin selon la saison.',
     },
     {
       time: 'Journée — À 10 min en voiture',
@@ -355,8 +356,9 @@ const CULINARY_MOMENTS_BY_LOCALE: Record<Locale, CulinaryMoment[]> = {
   en: [
     {
       time: 'Morning — Waking up in the forest',
-      title: 'Coffee facing the canopy',
-      detail: 'Each suite has its own fridge and coffee/tea corner. The howler monkeys take care of the wake-up call.',
+      title: 'Coffee & fresh morning eggs',
+      detail:
+        'Coffee/tea corner in each suite and fresh eggs every morning from the coop (free-range hens fed top-quality feed), alongside seasonal fruits, vegetables, and herbs from the garden.',
     },
     {
       time: 'Daytime — 10 min by car',
@@ -1211,7 +1213,7 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       id: 'groceries-dining',
       question: 'Comment s’organiser pour les courses et les repas sur place ?',
       answer:
-        'La villa dispose d’une grande cuisine ouverte équipée et chaque suite possède son frigidaire privé et un coin café/thé. Vous pouvez faire vos courses au supermarché BM de Puerto Jiménez, demander notre service de courses livrées ou un chef privé à domicile, ou réserver une table dans les lodges voisins situés à courte distance.',
+        'La villa dispose d’une grande cuisine ouverte équipée et chaque suite possède son frigidaire privé et un coin café/thé. Sur place, un poulailler abrite des poules élevées en plein air avec une nourriture de grande qualité pour des œufs frais tous les matins, et le jardin donne fruits, légumes et herbes selon la saison. Vous pouvez aussi faire vos courses au supermarché BM de Puerto Jiménez, demander notre service de courses livrées ou un chef privé à domicile, ou réserver une table dans les lodges voisins.',
     },
   ],
   en: [
@@ -1258,7 +1260,7 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       id: 'groceries-dining',
       question: 'How do groceries, dining, and private chef services work?',
       answer:
-        'The villa features a fully equipped open kitchen, and each suite has its own private fridge and coffee/tea station. Guests typically stock up at the BM supermarket in Puerto Jiménez, request our grocery delivery or private in-villa chef service, or book breakfast, lunch, or dinner at nearby Cabo Matapalo lodges.',
+        'The villa features a fully equipped open kitchen, and each suite has its own private fridge and coffee/tea station. On the estate, a coop of free-range hens fed top-quality feed provides fresh eggs every morning, and the garden grows seasonal fruits, vegetables, and herbs. Guests can also stock up at the BM supermarket in Puerto Jiménez, request our grocery delivery or private in-villa chef service, or book breakfast, lunch, or dinner at nearby Cabo Matapalo lodges.',
     },
   ],
 };

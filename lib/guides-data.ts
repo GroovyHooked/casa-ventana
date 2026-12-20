@@ -167,6 +167,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
             'Because Cabo Matapalo is peacefully secluded, stopping in Puerto Jiménez on your way to the villa is the easiest way to stock the open kitchen and each suite’s private fridge.',
           ],
           bullets: [
+            'On the estate, a chicken coop with free-range hens fed top-quality feed gives fresh eggs every morning, complemented by seasonal fruits, vegetables, and herbs from the garden.',
             'BM Supermarket in Puerto Jiménez is well stocked with fresh produce, coffee, wines, and everyday staples.',
             'Prefer to arrive light? For an additional fee, our concierge can shop and deliver your groceries directly to the villa before check-in.',
             'Several nearby Cabo Matapalo lodges serve breakfast, lunch, and dinner by reservation—no need to drive back into town.',
@@ -315,6 +316,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
             'La villa étant nichée au calme dans la jungle, faire une halte à Puerto Jiménez avant de prendre la route 245 est la solution la plus pratique pour remplir la grande cuisine ouverte et le frigidaire privé de chaque suite.',
           ],
           bullets: [
+            'Sur le domaine, un poulailler (poules élevées en plein air, nourriture de grande qualité) donne des œufs frais tous les matins, accompagnés des fruits, légumes et herbes du jardin selon la saison.',
             'Le supermarché BM de Puerto Jiménez est très bien achalandé en produits frais, fruits tropicaux, vins et produits essentiels.',
             'Sur demande et moyennant supplément, notre équipe peut préparer vos courses et les livrer directement à la villa avant votre arrivée.',
             'Plusieurs lodges voisins à Cabo Matapalo servent petit-déjeuner, déjeuner et dîner sur réservation, sans reprendre la route de la ville.',

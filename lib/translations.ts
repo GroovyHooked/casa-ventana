@@ -367,11 +367,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: "Art de vivre & Alentours",
       title: "Liberté à la villa, bonnes tables autour.",
       description:
-        "Café ou thé à votre rythme dans votre suite, dîner face à la jungle dans la grande cuisine ouverte, ou table réservée dans l’un des lodges voisins qui servent petit-déjeuner, déjeuner et dîner — sans avoir à reprendre la route de Puerto Jiménez.",
+        "Café ou thé à votre rythme, œufs frais du poulailler et cueillettes du jardin selon la saison pour cuisiner face à la jungle, ou table réservée dans l’un des lodges voisins — sans avoir à reprendre la route de Puerto Jiménez.",
       highlights: [
+        "Œufs frais & jardin selon la saison",
         "Lodges voisins sur réservation",
         "Courses livrées sur demande",
-        "Plages de surf à 10 min",
       ],
       cta: "Réserver votre séjour",
       bookingSubject: "Séjour avec service de chef privé",
@@ -408,7 +408,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
           title: "Courses & repas",
           meta: "Supermarché BM · Puerto Jiménez",
           description:
-            "La maison est isolée : pensez à faire vos courses au supermarché BM de Puerto Jiménez, très bien achalandé. Sur demande et moyennant supplément, nous organisons aussi vos courses et leur livraison à la propriété.",
+            "La maison est isolée : pensez à faire vos courses au supermarché BM de Puerto Jiménez, très bien achalandé. Sur place, le poulailler offre des œufs frais chaque matin et le jardin donne fruits, légumes et herbes selon la saison. Sur demande et moyennant supplément, nous organisons aussi vos courses et leur livraison à la propriété.",
         },
       ],
       note: "Réservez votre transport à l’avance, surtout en haute saison, et contactez-nous avant votre arrivée : notre gardien vous transmettra l’itinéraire et les dernières nouvelles sur l’état des routes.",
@@ -704,11 +704,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: "Lifestyle & Surroundings",
       title: "Freedom at the villa, good tables nearby.",
       description:
-        "Coffee or tea at your own pace in your suite, dinner facing the jungle in the large open kitchen, or a table at one of the nearby lodges serving breakfast, lunch, and dinner — no need to drive back to Puerto Jiménez.",
+        "Coffee or tea at your own pace, fresh eggs from the coop and seasonal harvests from the garden to cook facing the jungle, or a table at one of the nearby lodges — no need to drive back to Puerto Jiménez.",
       highlights: [
+        "Fresh eggs & seasonal garden",
         "Nearby lodges by reservation",
         "Grocery delivery on request",
-        "Surf beaches 10 min away",
       ],
       cta: "Book your stay",
       bookingSubject: "Stay with private chef service",
@@ -745,7 +745,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
           title: "Groceries & meals",
           meta: "BM supermarket · Puerto Jiménez",
           description:
-            "The house is remote, so we recommend bringing groceries from the well-stocked BM supermarket in Puerto Jiménez. On request and for an additional fee, we can also arrange grocery shopping and delivery to the property.",
+            "The house is remote, so we recommend bringing groceries from the well-stocked BM supermarket in Puerto Jiménez. On the estate, the chicken coop provides fresh eggs every morning and the garden grows seasonal fruits, vegetables, and herbs. On request and for an additional fee, we can also arrange grocery shopping and delivery to the property.",
         },
       ],
       note: "Book your transport ahead, especially in high season, and get in touch before you arrive: our caretaker will share directions and the latest road conditions.",
