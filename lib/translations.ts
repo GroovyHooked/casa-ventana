@@ -335,7 +335,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         eyebrow: "03 · Autonomie & Sérénité",
         title: "Solaire & Eau pure",
         description:
-          "Perchée à 335 m d’altitude, la villa vit au rythme de la nature grâce à ses panneaux solaires, son puits d’eau pure, son potager de saison et les œufs frais du poulailler.",
+          "Perchée à 335 m d’altitude, la villa vit au rythme de la nature grâce à ses panneaux solaires, son puits d’eau pure, sa piscine sans chlore traitée au peroxyde d’hydrogène, son potager de saison et les œufs frais du poulailler.",
         viewLabel: "Énergie solaire",
         breezeLabel: "Eau de puits",
         cta: "Vérifier la disponibilité",
@@ -556,7 +556,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       ],
       termsParagraphs: [
         "Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (3 chambres privatives). Le séjour minimum est de 3 nuits toute l’année.",
-        "Les tarifs incluent le ménage quotidien, le linge de maison en lin biologique, l’entretien de la piscine à débordement et l’accompagnement de notre conciergerie locale à Puntarenas.",
+        "Les tarifs incluent le ménage quotidien, le linge de maison en lin biologique, l’entretien de la piscine à débordement (traitée écologiquement au peroxyde d’hydrogène, sans chlore) et l’accompagnement de notre conciergerie locale à Puntarenas.",
       ],
       acknowledge: "Compris",
     },
@@ -672,7 +672,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         eyebrow: "03 · Autonomy & Serenity",
         title: "Solar & Pure Water",
         description:
-          "Perched at 1,100 ft (335 m) elevation, the villa lives in rhythm with nature thanks to its solar panels, pure water well, seasonal garden, and fresh eggs from the chicken coop.",
+          "Perched at 1,100 ft (335 m) elevation, the villa lives in rhythm with nature thanks to its solar panels, pure water well, chlorine-free pool treated with hydrogen peroxide, seasonal garden, and fresh eggs from the chicken coop.",
         viewLabel: "Solar power",
         breezeLabel: "Well water",
         cta: "Check availability",
@@ -892,7 +892,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       ],
       termsParagraphs: [
         "Finca Ventanas is rented exclusively in its entirety for a maximum of 6 guests (3 private bedrooms). The minimum stay is 3 nights year-round.",
-        "Rates include daily housekeeping, organic linen bedding, infinity pool maintenance, and support from our local concierge team in Puntarenas.",
+        "Rates include daily housekeeping, organic linen bedding, infinity pool maintenance (ecologically treated with hydrogen peroxide, chlorine-free), and support from our local concierge team in Puntarenas.",
       ],
       acknowledge: "Got it",
     },

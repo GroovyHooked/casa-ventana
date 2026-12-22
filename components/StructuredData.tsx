@@ -31,7 +31,7 @@ export default function StructuredData({ locale }: { locale: Locale }) {
   const amenities =
     locale === 'en'
       ? [
-          'Infinity Pool',
+          'Eco-friendly Infinity Pool (hydrogen peroxide, chlorine-free)',
           'Ocean View',
           'Rainforest View',
           'Solar Powered Off-Grid Estate',
@@ -47,7 +47,7 @@ export default function StructuredData({ locale }: { locale: Locale }) {
           'Local Concierge',
         ]
       : [
-          'Piscine à débordement',
+          'Piscine à débordement écologique (peroxyde d’hydrogène, sans chlore)',
           'Vue sur l’océan Pacifique',
           'Vue sur la forêt tropicale',
           'Autonomie solaire',

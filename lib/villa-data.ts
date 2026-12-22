@@ -256,7 +256,7 @@ const COMMON_SPACES_BY_LOCALE: Record<Locale, CommonSpace[]> = {
       title: 'Piscine & Vue Océan',
       dimensions: '14 m × 4 m · Face au Pacifique',
       description:
-        'Piscine avec vue sur l’océan, transats en teck et poste d’observation privilégié sur les toucans, singes, pizotes et perroquets.',
+        'Piscine face à l’océan traitée écologiquement au peroxyde d’hydrogène, sans chlore, pour le respect du corps et de la nature. Transats en teck et poste d’observation sur les toucans, singes, pizotes et perroquets.',
       image: '/images/gallery/piscine-horizon-pacifique.jpg',
       imageAlt: 'Piscine à débordement et terrasse en teck face à l’océan Pacifique',
     },
@@ -278,7 +278,7 @@ const COMMON_SPACES_BY_LOCALE: Record<Locale, CommonSpace[]> = {
       title: 'Infinity Pool & Ocean View',
       dimensions: '46 × 13 ft · Facing the Pacific',
       description:
-        'Ocean-view infinity pool with teak loungers and a front-row perch for spotting toucans, monkeys, coatis, and parrots.',
+        'Ocean-view infinity pool ecologically treated with hydrogen peroxide—chlorine-free to respect both body and nature—with teak loungers and a front-row perch for spotting toucans, monkeys, coatis, and parrots.',
       image: '/images/gallery/piscine-horizon-pacifique.jpg',
       imageAlt: 'Infinity pool and teak terrace overlooking the Pacific Ocean',
     },
@@ -306,7 +306,7 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
       step: '03 — Solaire, eau pure & jardin',
       title: 'Solaire, eau pure & jardin',
       description:
-        'La villa est alimentée par ses panneaux solaires et son puits d’eau pure. Le jardin offre fruits, légumes et herbes selon la saison, ainsi qu’un poulailler de poules élevées en plein air et nourries avec une alimentation de grande qualité.',
+        'La villa est alimentée par ses panneaux solaires et son puits d’eau pure, et la piscine est traitée de façon écologique au peroxyde d’hydrogène, sans chlore, pour respecter le corps et la nature. Le jardin offre fruits, légumes et herbes selon la saison, ainsi qu’un poulailler de poules élevées en plein air et nourries avec une alimentation de grande qualité.',
     },
   ],
   en: [
@@ -329,7 +329,7 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
       step: '03 — Solar, pure water & garden',
       title: 'Solar, pure water & garden',
       description:
-        'The villa runs on its own solar panels and pure deep-well water. The garden grows seasonal fruits, vegetables, and herbs alongside a coop of free-range hens fed top-quality feed.',
+        'The villa runs on its own solar panels and pure deep-well water, and the pool is ecologically treated with hydrogen peroxide—completely chlorine-free—to respect both the body and nature. The garden grows seasonal fruits, vegetables, and herbs alongside a coop of free-range hens fed top-quality feed.',
     },
   ],
 };
@@ -3353,7 +3353,7 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       id: 'climate-autonomy',
       question: 'Comment vit-on le climat à la villa toute l’année ?',
       answer:
-        'Perchée à 335 m d’altitude au-dessus de l’océan Pacifique, Finca Ventanas bénéficie d’une brise océanique constante qui traverse ses espaces ouverts du matin au soir. La propriété fonctionne en autonomie grâce à son système solaire et à son puits d’eau pure.',
+        'Perchée à 335 m d’altitude au-dessus de l’océan Pacifique, Finca Ventanas bénéficie d’une brise océanique constante qui traverse ses espaces ouverts du matin au soir. La propriété fonctionne en autonomie grâce à son système solaire et à son puits d’eau pure, et sa piscine est traitée écologiquement au peroxyde d’hydrogène (sans chlore), dans le respect du corps et de la nature.',
     },
     {
       id: 'wildlife-whales',
@@ -3367,7 +3367,7 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       question:
         'Que comprend la location privative et quelle est la durée minimum de séjour ?',
       answer:
-        'Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (1 master suite dans la villa principale et 2 suites indépendantes dans la casita attenante). Les tarifs (890 $ USD/nuit en Haute Saison de décembre à avril, 690 $ USD/nuit en Saison Verte de mai à novembre ; 3 nuits minimum toute l’année) incluent le ménage quotidien, le linge en lin biologique, l’entretien de la piscine à débordement et l’accompagnement de notre conciergerie locale.',
+        'Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (1 master suite dans la villa principale et 2 suites indépendantes dans la casita attenante). Les tarifs (890 $ USD/nuit en Haute Saison de décembre à avril, 690 $ USD/nuit en Saison Verte de mai à novembre ; 3 nuits minimum toute l’année) incluent le ménage quotidien, le linge en lin biologique, l’entretien de la piscine à débordement (traitée écologiquement au peroxyde d’hydrogène, sans chlore) et l’accompagnement de notre conciergerie locale.',
     },
     {
       id: 'groceries-dining',
@@ -3400,7 +3400,7 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       id: 'climate-autonomy',
       question: 'What is the climate like at the villa year-round?',
       answer:
-        'Perched at 1,100 feet (335 m) above the Pacific Ocean, Finca Ventanas catches a steady ocean breeze that keeps its open-plan living spaces cool and comfortable all day long. The estate runs off-grid on its own solar panel system and pure deep-well water.',
+        'Perched at 1,100 feet (335 m) above the Pacific Ocean, Finca Ventanas catches a steady ocean breeze that keeps its open-plan living spaces cool and comfortable all day long. The estate runs off-grid on its own solar panel system and pure deep-well water, and its pool is ecologically treated with hydrogen peroxide (chlorine-free), respecting both the body and nature.',
     },
     {
       id: 'wildlife-whales',
@@ -3414,7 +3414,7 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       question:
         'What is included in a full-villa rental, and what is the minimum stay?',
       answer:
-        'Finca Ventanas is rented exclusively as a private estate for up to 6 guests (1 master suite in the main villa plus 2 independent suites in the adjacent two-story casita). Rates ($890 USD/night in High Season Dec–Apr, $690 USD/night in Green Season May–Nov; 3-night minimum year-round) include daily housekeeping, organic linen bedding, infinity pool maintenance, and local concierge support.',
+        'Finca Ventanas is rented exclusively as a private estate for up to 6 guests (1 master suite in the main villa plus 2 independent suites in the adjacent two-story casita). Rates ($890 USD/night in High Season Dec–Apr, $690 USD/night in Green Season May–Nov; 3-night minimum year-round) include daily housekeeping, organic linen bedding, infinity pool maintenance (ecologically treated with hydrogen peroxide, chlorine-free), and local concierge support.',
     },
     {
       id: 'groceries-dining',
