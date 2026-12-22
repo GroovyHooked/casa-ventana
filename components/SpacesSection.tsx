@@ -1,6 +1,6 @@
 'use client';
 
-import { Compass, Sun, Wind } from 'lucide-react';
+import { Droplets, Leaf, Sun } from 'lucide-react';
 import type { CommonSpace } from '@/lib/villa-data';
 import { useLanguage } from '@/lib/i18n';
 import VillaImage from './VillaImage';
@@ -72,7 +72,7 @@ export default function SpacesSection({
             </article>
           ))}
 
-          {/* Architectural Feature Card for Terrasse & Observation */}
+          {/* Architectural Feature Card for Solar & Pure Water Autonomy */}
           <article className="rounded-[24px] bg-[#141414] text-white p-6 shadow-sm flex flex-col justify-between gap-6 h-full">
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
@@ -80,7 +80,7 @@ export default function SpacesSection({
                   {t.spacesSection.terraceCard.eyebrow}
                 </span>
                 <span className="w-10 h-10 rounded-full bg-[#E2B44F] text-[#261A00] flex items-center justify-center">
-                  <Sun className="w-5 h-5" aria-hidden="true" />
+                  <Leaf className="w-5 h-5" aria-hidden="true" />
                 </span>
               </div>
 
@@ -96,11 +96,11 @@ export default function SpacesSection({
             <div className="pt-4 border-t border-white/15 flex flex-col gap-3">
               <div className="flex items-center justify-between text-xs text-white/75 tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5 text-[#E2B44F]" aria-hidden="true" />
+                  <Sun className="w-3.5 h-3.5 text-[#E2B44F]" aria-hidden="true" />
                   {t.spacesSection.terraceCard.viewLabel}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Wind className="w-3.5 h-3.5 text-[#E2B44F]" aria-hidden="true" />
+                  <Droplets className="w-3.5 h-3.5 text-[#E2B44F]" aria-hidden="true" />
                   {t.spacesSection.terraceCard.breezeLabel}
                 </span>
               </div>

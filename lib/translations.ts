@@ -332,14 +332,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       cta: "Vérifier la disponibilité",
       zoomPrefix: "Agrandir",
       terraceCard: {
-        eyebrow: "03 · Aux premières loges",
-        title: "Terrasse & Observation",
+        eyebrow: "03 · Autonomie & Sérénité",
+        title: "Solaire & Eau pure",
         description:
-          "Depuis la terrasse bercée par la brise, guettez les quatre espèces de singes de la péninsule — hurleurs, capucins, atèles et saïmiris — ainsi que toucans, perroquets et pizotes, dans leur habitat naturel.",
-        viewLabel: "Vue océan & canopée",
-        breezeLabel: "Brise permanente",
-        cta: "Planifier une séance privée",
-        bookingSubject: "Demande d’informations — Retraite & Yoga Deck",
+          "Perchée à 335 m d’altitude, la villa vit au rythme de la nature grâce à ses panneaux solaires, son puits d’eau pure, son potager de saison et les œufs frais du poulailler.",
+        viewLabel: "Énergie solaire",
+        breezeLabel: "Eau de puits",
+        cta: "Vérifier la disponibilité",
+        bookingSubject: "Demande d’informations — Séjour à Finca Ventanas",
       },
     },
     gallerySection: {
@@ -669,14 +669,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       cta: "Check availability",
       zoomPrefix: "Enlarge",
       terraceCard: {
-        eyebrow: "03 · Front-row seats",
-        title: "Terrace & Wildlife",
+        eyebrow: "03 · Autonomy & Serenity",
+        title: "Solar & Pure Water",
         description:
-          "From the breezy terrace, look out for all four of the peninsula’s monkey species — howler, capuchin, spider, and squirrel monkeys — along with toucans, parrots, and coatis in their natural habitat.",
-        viewLabel: "Ocean & canopy view",
-        breezeLabel: "Constant breeze",
-        cta: "Schedule a private session",
-        bookingSubject: "Inquiry — Retreat & Yoga Deck",
+          "Perched at 1,100 ft (335 m) elevation, the villa lives in rhythm with nature thanks to its solar panels, pure water well, seasonal garden, and fresh eggs from the chicken coop.",
+        viewLabel: "Solar power",
+        breezeLabel: "Well water",
+        cta: "Check availability",
+        bookingSubject: "Inquiry — Stay at Finca Ventanas",
       },
     },
     gallerySection: {
