@@ -526,6 +526,561 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     },
   },
   {
+    src: '/images/gallery/casita-exterieur-jour.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Casita privée sur deux niveaux avec escalier extérieur en bois et balcon face à la forêt',
+      title: 'La Casita à deux niveaux',
+      subtitle: 'Pavillon indépendant avec terrasse et balcon en bois',
+    },
+    en: {
+      alt: 'Two-story private casita with exterior wooden stairs and forest-facing balcony',
+      title: 'The two-story Casita',
+      subtitle: 'Independent pavilion with wooden terrace and balcony',
+    },
+  },
+  {
+    src: '/images/gallery/suite-principale-vue-mer-terrasse.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Suite ouverte sur la terrasse privée, la piscine et l’océan Pacifique',
+      title: 'Réveil face au Pacifique',
+      subtitle: 'Baies vitrées panoramiques ouvrant sur la terrasse et la mer',
+    },
+    en: {
+      alt: 'Suite opening onto the private terrace, pool, and Pacific Ocean',
+      title: 'Waking up to the Pacific',
+      subtitle: 'Panoramic glass doors opening onto the terrace and sea',
+    },
+  },
+  {
+    src: '/images/gallery/chambre-vue-mer-douche-exterieure.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Chambre vue mer avec literie blanche, coussins bleus et accès à la douche minérale',
+      title: 'Suite Océan & salle d’eau',
+      subtitle: 'Ouverture sur le jardin tropical et la douche en pierre',
+    },
+    en: {
+      alt: 'Ocean-view bedroom with white linens, blue cushions, and access to stone shower',
+      title: 'Ocean Suite & bath',
+      subtitle: 'Opening onto the tropical garden and stone shower',
+    },
+  },
+  {
+    src: '/images/gallery/chambre-vue-mer-symetrie.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Chambre avec tête de lit en teck, paniers tressés muraux et suspensions en osier',
+      title: 'Suite Océan — Symétrie & lin',
+      subtitle: 'Artisanat tressé, teck chaleureux et lumière douce',
+    },
+    en: {
+      alt: 'Bedroom with teak headboard, woven wall baskets, and wicker pendants',
+      title: 'Ocean Suite — Symmetry & linen',
+      subtitle: 'Woven crafts, warm teak, and soft natural light',
+    },
+  },
+  {
+    src: '/images/gallery/chambre-bibliotheque-perspective.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Coin bibliothèque en teck avec fauteuil en cannage ouvrant sur la pièce de vie',
+      title: 'Coin lecture & bibliothèque',
+      subtitle: 'Étagères en bois massif et perspective sur la cuisine',
+    },
+    en: {
+      alt: 'Teak library nook with cane armchair looking toward the living area',
+      title: 'Reading nook & library',
+      subtitle: 'Solid wood shelving and sightline into the kitchen',
+    },
+  },
+  {
+    src: '/images/gallery/chambre-principale-bibliotheque-et-plafond-cathedrale.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Chambre principale bibliotheque et plafond cathedrale à Finca Ventanas, Cabo Matapalo',
+      title: 'Chambre principale bibliotheque et plafond cathedrale',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Chambre principale bibliotheque et plafond cathedrale at Finca Ventanas, Cabo Matapalo',
+      title: 'Chambre principale bibliotheque et plafond cathedrale',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salle-de-bain-double-vasque-vue.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Double vasque face à une large baie vitrée donnant sur les palmiers et l’océan',
+      title: 'Double vasque vue mer',
+      subtitle: 'Lumière naturelle et vue sur la cime des palmiers',
+    },
+    en: {
+      alt: 'Double vanity facing a wide window overlooking palms and the ocean',
+      title: 'Ocean-view double vanity',
+      subtitle: 'Natural daylight and views over the palm tops',
+    },
+  },
+  {
+    src: '/images/gallery/salle-de-bain-double-vasque-bois-et-douche-exterieure.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Salle de bain double vasque bois et douche exterieure à Finca Ventanas, Cabo Matapalo',
+      title: 'Salle de bain double vasque bois et douche exterieure',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salle de bain double vasque bois et douche exterieure at Finca Ventanas, Cabo Matapalo',
+      title: 'Salle de bain double vasque bois et douche exterieure',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salle-de-bain-douche-exterieure-pierre.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salle de bain ouvrant sur une douche extérieure en pierre sombre à ciel ouvert',
+      title: 'Douche minérale à ciel ouvert',
+      subtitle: 'Mur de pierre sombre, banc en teck et végétation tropicale',
+    },
+    en: {
+      alt: 'Bathroom opening onto an open-air dark stone outdoor shower',
+      title: 'Open-air stone shower',
+      subtitle: 'Dark stone wall, teak bench, and tropical greenery',
+    },
+  },
+  {
+    src: '/images/gallery/acces-douche-exterieure-en-pierre-noire-depuis-salle-de-bain.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Acces douche exterieure en pierre noire depuis salle de bain à Finca Ventanas, Cabo Matapalo',
+      title: 'Acces douche exterieure en pierre noire depuis salle de bain',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Acces douche exterieure en pierre noire depuis salle de bain at Finca Ventanas, Cabo Matapalo',
+      title: 'Acces douche exterieure en pierre noire depuis salle de bain',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/douche-exterieure-en-pierre-noire-et-galets.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Douche exterieure en pierre noire et galets à Finca Ventanas, Cabo Matapalo',
+      title: 'Douche exterieure en pierre noire et galets',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Douche exterieure en pierre noire et galets at Finca Ventanas, Cabo Matapalo',
+      title: 'Douche exterieure en pierre noire et galets',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/douche-exterieure-et-baignoire-balneo-cour-en-pierre.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Douche exterieure et baignoire balneo cour en pierre à Finca Ventanas, Cabo Matapalo',
+      title: 'Douche exterieure et baignoire balneo cour en pierre',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Douche exterieure et baignoire balneo cour en pierre at Finca Ventanas, Cabo Matapalo',
+      title: 'Douche exterieure et baignoire balneo cour en pierre',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/baignoire-balneo-face-a-la-baie-vitree-et-ocean.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Baignoire balneo face a la baie vitree et ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Baignoire balneo face a la baie vitree et ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Baignoire balneo face a la baie vitree et ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Baignoire balneo face a la baie vitree et ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/baignoire-balneo-exterieure-vue-ocean-et-banc-bois.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Baignoire balneo exterieure vue ocean et banc bois à Finca Ventanas, Cabo Matapalo',
+      title: 'Baignoire balneo exterieure vue ocean et banc bois',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Baignoire balneo exterieure vue ocean et banc bois at Finca Ventanas, Cabo Matapalo',
+      title: 'Baignoire balneo exterieure vue ocean et banc bois',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/pommeau-douche-pluie-sur-mur-en-pierre-noire.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Pommeau douche pluie sur mur en pierre noire à Finca Ventanas, Cabo Matapalo',
+      title: 'Pommeau douche pluie sur mur en pierre noire',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Pommeau douche pluie sur mur en pierre noire at Finca Ventanas, Cabo Matapalo',
+      title: 'Pommeau douche pluie sur mur en pierre noire',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/detail-mur-en-pierre-de-lave-noire-texturee.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Detail mur en pierre de lave noire texturee à Finca Ventanas, Cabo Matapalo',
+      title: 'Detail mur en pierre de lave noire texturee',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Detail mur en pierre de lave noire texturee at Finca Ventanas, Cabo Matapalo',
+      title: 'Detail mur en pierre de lave noire texturee',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/suite-etage-vue-ocean.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Suite de l’étage ouverte sur un balcon en bois avec fauteuils à bascule et vue mer',
+      title: 'Suite de l’étage — Vue océan',
+      subtitle: 'Charpente cathédrale, suspension en rotin et balcon face au Pacifique',
+    },
+    en: {
+      alt: 'Upper suite opening onto a wooden balcony with rocking chairs and ocean view',
+      title: 'Upper Suite — Ocean view',
+      subtitle: 'Cathedral timber ceiling, rattan pendant, and Pacific balcony',
+    },
+  },
+  {
+    src: '/images/gallery/suite-etage-jour.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Chambre de la casita avec lit king-size, canapé terracotta et miroir en teck',
+      title: 'Suite de l’étage — Côté salon',
+      subtitle: 'Volume sous charpente sombre et touches terracotta',
+    },
+    en: {
+      alt: 'Casita bedroom with king bed, terracotta sofa, and teak mirror',
+      title: 'Upper Suite — Lounge side',
+      subtitle: 'High dark-timber ceiling and warm terracotta accents',
+    },
+  },
+  {
+    src: '/images/gallery/suite-etage-lit-king-decoration-rotin-et-fenetre-palmiers.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Suite etage lit king decoration rotin et fenetre palmiers à Finca Ventanas, Cabo Matapalo',
+      title: 'Suite etage lit king decoration rotin et fenetre palmiers',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Suite etage lit king decoration rotin et fenetre palmiers at Finca Ventanas, Cabo Matapalo',
+      title: 'Suite etage lit king decoration rotin et fenetre palmiers',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/suite-etage-plafond-bois-suspensions-paille-et-canape.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Suite etage plafond bois suspensions paille et canape à Finca Ventanas, Cabo Matapalo',
+      title: 'Suite etage plafond bois suspensions paille et canape',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Suite etage plafond bois suspensions paille et canape at Finca Ventanas, Cabo Matapalo',
+      title: 'Suite etage plafond bois suspensions paille et canape',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/suite-etage-canape-rouge-tv-et-acces-balcon.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Suite etage canape rouge tv et acces balcon à Finca Ventanas, Cabo Matapalo',
+      title: 'Suite etage canape rouge tv et acces balcon',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Suite etage canape rouge tv et acces balcon at Finca Ventanas, Cabo Matapalo',
+      title: 'Suite etage canape rouge tv et acces balcon',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/suite-etage-soir-balcon.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Suite de l’étage à l’heure bleue ouverte sur le balcon avec fauteuil à bascule',
+      title: 'Suite de l’étage — Heure bleue',
+      subtitle: 'Éclairage tamisé et brise du soir depuis le balcon privé',
+    },
+    en: {
+      alt: 'Upper suite at blue hour opening onto the balcony with rocking chair',
+      title: 'Upper Suite — Blue hour',
+      subtitle: 'Soft evening light and night breeze from the private balcony',
+    },
+  },
+  {
+    src: '/images/gallery/suite-etage-lit-king-et-balcon-de-nuit.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Suite etage lit king et balcon de nuit à Finca Ventanas, Cabo Matapalo',
+      title: 'Suite etage lit king et balcon de nuit',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Suite etage lit king et balcon de nuit at Finca Ventanas, Cabo Matapalo',
+      title: 'Suite etage lit king et balcon de nuit',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/detail-tete-de-lit-tressage-rotin-et-lampe-suite-etage.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Detail tete de lit tressage rotin et lampe suite etage à Finca Ventanas, Cabo Matapalo',
+      title: 'Detail tete de lit tressage rotin et lampe suite etage',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Detail tete de lit tressage rotin et lampe suite etage at Finca Ventanas, Cabo Matapalo',
+      title: 'Detail tete de lit tressage rotin et lampe suite etage',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/coin-fauteuil-tresse-et-chevet-bois-suite-etage.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Coin fauteuil tresse et chevet bois suite etage à Finca Ventanas, Cabo Matapalo',
+      title: 'Coin fauteuil tresse et chevet bois suite etage',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Coin fauteuil tresse et chevet bois suite etage at Finca Ventanas, Cabo Matapalo',
+      title: 'Coin fauteuil tresse et chevet bois suite etage',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salle-de-bain-rangements-teck.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Espace dressing et rangements en bois massif avec coin café et fenêtre sur la jungle',
+      title: 'Dressing & coin café en teck',
+      subtitle: 'Rangements artisanaux et vue directe sur la végétation',
+    },
+    en: {
+      alt: 'Solid wood dressing area and storage with coffee corner and jungle window',
+      title: 'Teak dressing & coffee nook',
+      subtitle: 'Handcrafted cabinetry with direct views of the foliage',
+    },
+  },
+  {
+    src: '/images/gallery/salle-de-bain-suite-etage-vasque-bois-et-douche-vagues.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salle de bain suite etage vasque bois et douche vagues à Finca Ventanas, Cabo Matapalo',
+      title: 'Salle de bain suite etage vasque bois et douche vagues',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salle de bain suite etage vasque bois et douche vagues at Finca Ventanas, Cabo Matapalo',
+      title: 'Salle de bain suite etage vasque bois et douche vagues',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/detail-vasque-bois-miroir-et-luminaires-suite-etage.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Detail vasque bois miroir et luminaires suite etage à Finca Ventanas, Cabo Matapalo',
+      title: 'Detail vasque bois miroir et luminaires suite etage',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Detail vasque bois miroir et luminaires suite etage at Finca Ventanas, Cabo Matapalo',
+      title: 'Detail vasque bois miroir et luminaires suite etage',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salle-de-bain-douche-canopee.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Douche vitrée en pierre hexagonale ouvrant sur la cime des arbres tropicaux',
+      title: 'Douche ouverte sur la canopée',
+      subtitle: 'Pierre hexagonale grise et fenêtre panoramique sur la forêt',
+    },
+    en: {
+      alt: 'Hexagonal stone glass shower opening onto tropical treetops',
+      title: 'Canopy-view shower',
+      subtitle: 'Grey hexagonal stone and panoramic rainforest window',
+    },
+  },
+  {
+    src: '/images/gallery/douche-carrelage-vagues-noires-et-banc-bois.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Douche carrelage vagues noires et banc bois à Finca Ventanas, Cabo Matapalo',
+      title: 'Douche carrelage vagues noires et banc bois',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Douche carrelage vagues noires et banc bois at Finca Ventanas, Cabo Matapalo',
+      title: 'Douche carrelage vagues noires et banc bois',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/douche-a-litalienne-avec-fenetre-sur-les-palmiers.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Douche a litalienne avec fenetre sur les palmiers à Finca Ventanas, Cabo Matapalo',
+      title: 'Douche a litalienne avec fenetre sur les palmiers',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Douche a litalienne avec fenetre sur les palmiers at Finca Ventanas, Cabo Matapalo',
+      title: 'Douche a litalienne avec fenetre sur les palmiers',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/pommeau-douche-pluie-carrelage-gris-suite-etage.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Pommeau douche pluie carrelage gris suite etage à Finca Ventanas, Cabo Matapalo',
+      title: 'Pommeau douche pluie carrelage gris suite etage',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Pommeau douche pluie carrelage gris suite etage at Finca Ventanas, Cabo Matapalo',
+      title: 'Pommeau douche pluie carrelage gris suite etage',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/balcon-couvert-etage-fauteuils-a-bascule-vue-ocean.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Balcon couvert etage fauteuils a bascule vue ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Balcon couvert etage fauteuils a bascule vue ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Balcon couvert etage fauteuils a bascule vue ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Balcon couvert etage fauteuils a bascule vue ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/balcon-en-bois-fauteuils-a-bascule-et-baie-vitree.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Balcon en bois fauteuils a bascule et baie vitree à Finca Ventanas, Cabo Matapalo',
+      title: 'Balcon en bois fauteuils a bascule et baie vitree',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Balcon en bois fauteuils a bascule et baie vitree at Finca Ventanas, Cabo Matapalo',
+      title: 'Balcon en bois fauteuils a bascule et baie vitree',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/mange-debout-bois-et-fauteuil-a-bascule-sur-balcon.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Mange debout bois et fauteuil a bascule sur balcon à Finca Ventanas, Cabo Matapalo',
+      title: 'Mange debout bois et fauteuil a bascule sur balcon',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Mange debout bois et fauteuil a bascule sur balcon at Finca Ventanas, Cabo Matapalo',
+      title: 'Mange debout bois et fauteuil a bascule sur balcon',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-balcon-etage-piscine-toit-de-chaume-et-ocean.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue balcon etage piscine toit de chaume et ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue balcon etage piscine toit de chaume et ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue balcon etage piscine toit de chaume et ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue balcon etage piscine toit de chaume et ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-plongeante-piscine-transats-et-jardin-depuis-balcon.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Vue plongeante piscine transats et jardin depuis balcon à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue plongeante piscine transats et jardin depuis balcon',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue plongeante piscine transats et jardin depuis balcon at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue plongeante piscine transats et jardin depuis balcon',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
     src: '/images/gallery/chambre-principale-jour.jpg',
     category: 'interieurs',
     orientation: 'landscape',
@@ -553,6 +1108,36 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
       alt: 'Ground-floor private suite at night with warm lighting and rattan bench',
       title: 'Garden Private Suite — Evening glow',
       subtitle: 'Warm lighting, dark wood ceiling, and night garden view',
+    },
+  },
+  {
+    src: '/images/gallery/chambre-invites-rez-de-jardin-lit-rose-et-tableau.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Chambre invites rez de jardin lit rose et tableau à Finca Ventanas, Cabo Matapalo',
+      title: 'Chambre invites rez de jardin lit rose et tableau',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Chambre invites rez de jardin lit rose et tableau at Finca Ventanas, Cabo Matapalo',
+      title: 'Chambre invites rez de jardin lit rose et tableau',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/chambre-invites-rez-de-jardin-banquette-et-vue-jungle.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Chambre invites rez de jardin banquette et vue jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Chambre invites rez de jardin banquette et vue jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Chambre invites rez de jardin banquette et vue jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Chambre invites rez de jardin banquette et vue jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
     },
   },
   {
@@ -586,6 +1171,21 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     },
   },
   {
+    src: '/images/gallery/detail-chevet-lampe-rotin-et-tableau-chambre-invites.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Detail chevet lampe rotin et tableau chambre invites à Finca Ventanas, Cabo Matapalo',
+      title: 'Detail chevet lampe rotin et tableau chambre invites',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Detail chevet lampe rotin et tableau chambre invites at Finca Ventanas, Cabo Matapalo',
+      title: 'Detail chevet lampe rotin et tableau chambre invites',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
     src: '/images/gallery/detail-decoration-heliconia.jpg',
     category: 'interieurs',
     orientation: 'portrait',
@@ -598,6 +1198,66 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
       alt: 'Engraved terracotta vase filled with heliconias and red tropical blooms',
       title: 'Costa Rican flora & craft',
       subtitle: 'Carved ceramic and heliconia bouquets gathered on the estate',
+    },
+  },
+  {
+    src: '/images/gallery/salle-de-bain-teck-pierre.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salle de bain en pierre naturelle et meuble vasque suspendu en teck avec douche vitrée',
+      title: 'Salle de bain en teck & pierre',
+      subtitle: 'Grande douche à l’italienne et menuiserie sur mesure',
+    },
+    en: {
+      alt: 'Natural stone bathroom with floating teak vanity and glass walk-in shower',
+      title: 'Teak & stone bathroom',
+      subtitle: 'Large walk-in shower and custom woodwork',
+    },
+  },
+  {
+    src: '/images/gallery/salle-de-bain-chambre-invites-vasque-bois-et-coin-cafe.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salle de bain chambre invites vasque bois et coin cafe à Finca Ventanas, Cabo Matapalo',
+      title: 'Salle de bain chambre invites vasque bois et coin cafe',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salle de bain chambre invites vasque bois et coin cafe at Finca Ventanas, Cabo Matapalo',
+      title: 'Salle de bain chambre invites vasque bois et coin cafe',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/douche-en-pierre-noire-banc-bois-et-carrelage-hexagonal.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Douche en pierre noire banc bois et carrelage hexagonal à Finca Ventanas, Cabo Matapalo',
+      title: 'Douche en pierre noire banc bois et carrelage hexagonal',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Douche en pierre noire banc bois et carrelage hexagonal at Finca Ventanas, Cabo Matapalo',
+      title: 'Douche en pierre noire banc bois et carrelage hexagonal',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/entree-suite-jardin-fauteuils-a-bascule-et-balcon.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Entree suite jardin fauteuils a bascule et balcon à Finca Ventanas, Cabo Matapalo',
+      title: 'Entree suite jardin fauteuils a bascule et balcon',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Entree suite jardin fauteuils a bascule et balcon at Finca Ventanas, Cabo Matapalo',
+      title: 'Entree suite jardin fauteuils a bascule et balcon',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
     },
   },
   {
@@ -658,111 +1318,6 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
       alt: 'Aerial view of the Pacific coastline and rainforest at Matapalo',
       title: 'Playa Matapalo coastline',
       subtitle: 'Where primary rainforest meets the Pacific Ocean',
-    },
-  },
-  {
-    src: '/images/gallery/casita-exterieur-jour.jpg',
-    category: 'exterieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Casita privée sur deux niveaux avec escalier extérieur en bois et balcon face à la forêt',
-      title: 'La Casita à deux niveaux',
-      subtitle: 'Pavillon indépendant avec terrasse et balcon en bois',
-    },
-    en: {
-      alt: 'Two-story private casita with exterior wooden stairs and forest-facing balcony',
-      title: 'The two-story Casita',
-      subtitle: 'Independent pavilion with wooden terrace and balcony',
-    },
-  },
-  {
-    src: '/images/gallery/suite-etage-vue-ocean.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Suite de l’étage ouverte sur un balcon en bois avec fauteuils à bascule et vue mer',
-      title: 'Suite de l’étage — Vue océan',
-      subtitle: 'Charpente cathédrale, suspension en rotin et balcon face au Pacifique',
-    },
-    en: {
-      alt: 'Upper suite opening onto a wooden balcony with rocking chairs and ocean view',
-      title: 'Upper Suite — Ocean view',
-      subtitle: 'Cathedral timber ceiling, rattan pendant, and Pacific balcony',
-    },
-  },
-  {
-    src: '/images/gallery/suite-etage-jour.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Chambre de la casita avec lit king-size, canapé terracotta et miroir en teck',
-      title: 'Suite de l’étage — Côté salon',
-      subtitle: 'Volume sous charpente sombre et touches terracotta',
-    },
-    en: {
-      alt: 'Casita bedroom with king bed, terracotta sofa, and teak mirror',
-      title: 'Upper Suite — Lounge side',
-      subtitle: 'High dark-timber ceiling and warm terracotta accents',
-    },
-  },
-  {
-    src: '/images/gallery/suite-etage-soir-balcon.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Suite de l’étage à l’heure bleue ouverte sur le balcon avec fauteuil à bascule',
-      title: 'Suite de l’étage — Heure bleue',
-      subtitle: 'Éclairage tamisé et brise du soir depuis le balcon privé',
-    },
-    en: {
-      alt: 'Upper suite at blue hour opening onto the balcony with rocking chair',
-      title: 'Upper Suite — Blue hour',
-      subtitle: 'Soft evening light and night breeze from the private balcony',
-    },
-  },
-  {
-    src: '/images/gallery/salle-de-bain-teck-pierre.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Salle de bain en pierre naturelle et meuble vasque suspendu en teck avec douche vitrée',
-      title: 'Salle de bain en teck & pierre',
-      subtitle: 'Grande douche à l’italienne et menuiserie sur mesure',
-    },
-    en: {
-      alt: 'Natural stone bathroom with floating teak vanity and glass walk-in shower',
-      title: 'Teak & stone bathroom',
-      subtitle: 'Large walk-in shower and custom woodwork',
-    },
-  },
-  {
-    src: '/images/gallery/salle-de-bain-rangements-teck.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Espace dressing et rangements en bois massif avec coin café et fenêtre sur la jungle',
-      title: 'Dressing & coin café en teck',
-      subtitle: 'Rangements artisanaux et vue directe sur la végétation',
-    },
-    en: {
-      alt: 'Solid wood dressing area and storage with coffee corner and jungle window',
-      title: 'Teak dressing & coffee nook',
-      subtitle: 'Handcrafted cabinetry with direct views of the foliage',
-    },
-  },
-  {
-    src: '/images/gallery/salle-de-bain-douche-canopee.jpg',
-    category: 'interieurs',
-    orientation: 'portrait',
-    fr: {
-      alt: 'Douche vitrée en pierre hexagonale ouvrant sur la cime des arbres tropicaux',
-      title: 'Douche ouverte sur la canopée',
-      subtitle: 'Pierre hexagonale grise et fenêtre panoramique sur la forêt',
-    },
-    en: {
-      alt: 'Hexagonal stone glass shower opening onto tropical treetops',
-      title: 'Canopy-view shower',
-      subtitle: 'Grey hexagonal stone and panoramic rainforest window',
     },
   },
   {
@@ -1021,96 +1576,6 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     },
   },
   {
-    src: '/images/gallery/suite-principale-vue-mer-terrasse.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Suite ouverte sur la terrasse privée, la piscine et l’océan Pacifique',
-      title: 'Réveil face au Pacifique',
-      subtitle: 'Baies vitrées panoramiques ouvrant sur la terrasse et la mer',
-    },
-    en: {
-      alt: 'Suite opening onto the private terrace, pool, and Pacific Ocean',
-      title: 'Waking up to the Pacific',
-      subtitle: 'Panoramic glass doors opening onto the terrace and sea',
-    },
-  },
-  {
-    src: '/images/gallery/chambre-vue-mer-douche-exterieure.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Chambre vue mer avec literie blanche, coussins bleus et accès à la douche minérale',
-      title: 'Suite Océan & salle d’eau',
-      subtitle: 'Ouverture sur le jardin tropical et la douche en pierre',
-    },
-    en: {
-      alt: 'Ocean-view bedroom with white linens, blue cushions, and access to stone shower',
-      title: 'Ocean Suite & bath',
-      subtitle: 'Opening onto the tropical garden and stone shower',
-    },
-  },
-  {
-    src: '/images/gallery/chambre-vue-mer-symetrie.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Chambre avec tête de lit en teck, paniers tressés muraux et suspensions en osier',
-      title: 'Suite Océan — Symétrie & lin',
-      subtitle: 'Artisanat tressé, teck chaleureux et lumière douce',
-    },
-    en: {
-      alt: 'Bedroom with teak headboard, woven wall baskets, and wicker pendants',
-      title: 'Ocean Suite — Symmetry & linen',
-      subtitle: 'Woven crafts, warm teak, and soft natural light',
-    },
-  },
-  {
-    src: '/images/gallery/chambre-bibliotheque-perspective.jpg',
-    category: 'interieurs',
-    orientation: 'portrait',
-    fr: {
-      alt: 'Coin bibliothèque en teck avec fauteuil en cannage ouvrant sur la pièce de vie',
-      title: 'Coin lecture & bibliothèque',
-      subtitle: 'Étagères en bois massif et perspective sur la cuisine',
-    },
-    en: {
-      alt: 'Teak library nook with cane armchair looking toward the living area',
-      title: 'Reading nook & library',
-      subtitle: 'Solid wood shelving and sightline into the kitchen',
-    },
-  },
-  {
-    src: '/images/gallery/salle-de-bain-double-vasque-vue.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Double vasque face à une large baie vitrée donnant sur les palmiers et l’océan',
-      title: 'Double vasque vue mer',
-      subtitle: 'Lumière naturelle et vue sur la cime des palmiers',
-    },
-    en: {
-      alt: 'Double vanity facing a wide window overlooking palms and the ocean',
-      title: 'Ocean-view double vanity',
-      subtitle: 'Natural daylight and views over the palm tops',
-    },
-  },
-  {
-    src: '/images/gallery/salle-de-bain-douche-exterieure-pierre.jpg',
-    category: 'interieurs',
-    orientation: 'landscape',
-    fr: {
-      alt: 'Salle de bain ouvrant sur une douche extérieure en pierre sombre à ciel ouvert',
-      title: 'Douche minérale à ciel ouvert',
-      subtitle: 'Mur de pierre sombre, banc en teck et végétation tropicale',
-    },
-    en: {
-      alt: 'Bathroom opening onto an open-air dark stone outdoor shower',
-      title: 'Open-air stone shower',
-      subtitle: 'Dark stone wall, teak bench, and tropical greenery',
-    },
-  },
-  {
     src: '/images/gallery/piscine-terrasse-foret.jpg',
     category: 'exterieurs',
     orientation: 'landscape',
@@ -1123,6 +1588,1701 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
       alt: 'Turquoise pool seen from the terrace steps with loungers, rancho, and rainforest',
       title: 'Terrace, pool & forest edge',
       subtitle: 'Steps leading down to the infinity pool bordered by the canopy',
+    },
+  },
+  {
+    src: '/images/gallery/abri-voiture-toit-de-chaume-entoure-de-palmiers.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Abri voiture toit de chaume entoure de palmiers à Finca Ventanas, Cabo Matapalo',
+      title: 'Abri voiture toit de chaume entoure de palmiers',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Abri voiture toit de chaume entoure de palmiers at Finca Ventanas, Cabo Matapalo',
+      title: 'Abri voiture toit de chaume entoure de palmiers',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/allee-pavee-menant-au-poulailler-et-plantes-tropicales.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Allee pavee menant au poulailler et plantes tropicales à Finca Ventanas, Cabo Matapalo',
+      title: 'Allee pavee menant au poulailler et plantes tropicales',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Allee pavee menant au poulailler et plantes tropicales at Finca Ventanas, Cabo Matapalo',
+      title: 'Allee pavee menant au poulailler et plantes tropicales',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/ananas-et-noix-de-coco-sur-table-en-bois-salon.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Ananas et noix de coco sur table en bois salon à Finca Ventanas, Cabo Matapalo',
+      title: 'Ananas et noix de coco sur table en bois salon',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Ananas et noix de coco sur table en bois salon at Finca Ventanas, Cabo Matapalo',
+      title: 'Ananas et noix de coco sur table en bois salon',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/barbecue-inox-encastre-sous-toit-de-chaume.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Barbecue inox encastre sous toit de chaume à Finca Ventanas, Cabo Matapalo',
+      title: 'Barbecue inox encastre sous toit de chaume',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Barbecue inox encastre sous toit de chaume at Finca Ventanas, Cabo Matapalo',
+      title: 'Barbecue inox encastre sous toit de chaume',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/bouquet-fleurs-tropicales-au-premier-plan-salon.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Bouquet fleurs tropicales au premier plan salon à Finca Ventanas, Cabo Matapalo',
+      title: 'Bouquet fleurs tropicales au premier plan salon',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Bouquet fleurs tropicales au premier plan salon at Finca Ventanas, Cabo Matapalo',
+      title: 'Bouquet fleurs tropicales au premier plan salon',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/branches-arbre-tropical-a-epines-coniques.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Branches arbre tropical a epines coniques à Finca Ventanas, Cabo Matapalo',
+      title: 'Branches arbre tropical a epines coniques',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Branches arbre tropical a epines coniques at Finca Ventanas, Cabo Matapalo',
+      title: 'Branches arbre tropical a epines coniques',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/coin-bureau-bois-dans-le-salon.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Coin bureau bois dans le salon à Finca Ventanas, Cabo Matapalo',
+      title: 'Coin bureau bois dans le salon',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Coin bureau bois dans le salon at Finca Ventanas, Cabo Matapalo',
+      title: 'Coin bureau bois dans le salon',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/coin-detente-salon-face-ocean-de-nuit.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Coin detente salon face ocean de nuit à Finca Ventanas, Cabo Matapalo',
+      title: 'Coin detente salon face ocean de nuit',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Coin detente salon face ocean de nuit at Finca Ventanas, Cabo Matapalo',
+      title: 'Coin detente salon face ocean de nuit',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/coin-lecture-fauteuil-cannage-coussin-corail-et-etagere.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Coin lecture fauteuil cannage coussin corail et etagere à Finca Ventanas, Cabo Matapalo',
+      title: 'Coin lecture fauteuil cannage coussin corail et etagere',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Coin lecture fauteuil cannage coussin corail et etagere at Finca Ventanas, Cabo Matapalo',
+      title: 'Coin lecture fauteuil cannage coussin corail et etagere',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/comptoir-bar-en-marbre-tabourets-bois-et-barbecue.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Comptoir bar en marbre tabourets bois et barbecue à Finca Ventanas, Cabo Matapalo',
+      title: 'Comptoir bar en marbre tabourets bois et barbecue',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Comptoir bar en marbre tabourets bois et barbecue at Finca Ventanas, Cabo Matapalo',
+      title: 'Comptoir bar en marbre tabourets bois et barbecue',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/coucher-de-soleil-brumeux-sur-jungle-et-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Coucher de soleil brumeux sur jungle et ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Coucher de soleil brumeux sur jungle et ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Coucher de soleil brumeux sur jungle et ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Coucher de soleil brumeux sur jungle et ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/detail-fleurs-violettes-et-jaunes-au-bord-de-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Detail fleurs violettes et jaunes au bord de piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Detail fleurs violettes et jaunes au bord de piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Detail fleurs violettes et jaunes au bord de piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Detail fleurs violettes et jaunes au bord de piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/detail-marches-bois-et-rampe-inox-escalier-exterieur.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Detail marches bois et rampe inox escalier exterieur à Finca Ventanas, Cabo Matapalo',
+      title: 'Detail marches bois et rampe inox escalier exterieur',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Detail marches bois et rampe inox escalier exterieur at Finca Ventanas, Cabo Matapalo',
+      title: 'Detail marches bois et rampe inox escalier exterieur',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/deux-ananas-et-noix-de-coco-sur-planche-en-bois.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Deux ananas et noix de coco sur planche en bois à Finca Ventanas, Cabo Matapalo',
+      title: 'Deux ananas et noix de coco sur planche en bois',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Deux ananas et noix de coco sur planche en bois at Finca Ventanas, Cabo Matapalo',
+      title: 'Deux ananas et noix de coco sur planche en bois',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/deux-fauteuils-a-bascule-sur-terrasse-couverte.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Deux fauteuils a bascule sur terrasse couverte à Finca Ventanas, Cabo Matapalo',
+      title: 'Deux fauteuils a bascule sur terrasse couverte',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Deux fauteuils a bascule sur terrasse couverte at Finca Ventanas, Cabo Matapalo',
+      title: 'Deux fauteuils a bascule sur terrasse couverte',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/entree-principale-escalier-et-luminaires-tresses.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Entree principale escalier et luminaires tresses à Finca Ventanas, Cabo Matapalo',
+      title: 'Entree principale escalier et luminaires tresses',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Entree principale escalier et luminaires tresses at Finca Ventanas, Cabo Matapalo',
+      title: 'Entree principale escalier et luminaires tresses',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/entree-principale-illuminee-de-nuit.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Entree principale illuminee de nuit à Finca Ventanas, Cabo Matapalo',
+      title: 'Entree principale illuminee de nuit',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Entree principale illuminee de nuit at Finca Ventanas, Cabo Matapalo',
+      title: 'Entree principale illuminee de nuit',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/escalier-exterieur-bois-rampe-inox-et-chaine-de-pluie.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Escalier exterieur bois rampe inox et chaine de pluie à Finca Ventanas, Cabo Matapalo',
+      title: 'Escalier exterieur bois rampe inox et chaine de pluie',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Escalier exterieur bois rampe inox et chaine de pluie at Finca Ventanas, Cabo Matapalo',
+      title: 'Escalier exterieur bois rampe inox et chaine de pluie',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/escalier-exterieur-en-bois-et-baie-vitree.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Escalier exterieur en bois et baie vitree à Finca Ventanas, Cabo Matapalo',
+      title: 'Escalier exterieur en bois et baie vitree',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Escalier exterieur en bois et baie vitree at Finca Ventanas, Cabo Matapalo',
+      title: 'Escalier exterieur en bois et baie vitree',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-arriere-villa-piscine-et-rancho.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Facade arriere villa piscine et rancho à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade arriere villa piscine et rancho',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade arriere villa piscine et rancho at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade arriere villa piscine et rancho',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-arriere-villa-rancho-et-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Facade arriere villa rancho et piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade arriere villa rancho et piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade arriere villa rancho et piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade arriere villa rancho et piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-centrale-villa-et-cascade-de-la-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Facade centrale villa et cascade de la piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade centrale villa et cascade de la piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade centrale villa et cascade de la piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade centrale villa et cascade de la piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-laterale-pavillon-deux-etages-et-palmiers.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Facade laterale pavillon deux etages et palmiers à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade laterale pavillon deux etages et palmiers',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade laterale pavillon deux etages et palmiers at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade laterale pavillon deux etages et palmiers',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-laterale-pavillon-pierre-et-crepi-blanc.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Facade laterale pavillon pierre et crepi blanc à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade laterale pavillon pierre et crepi blanc',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade laterale pavillon pierre et crepi blanc at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade laterale pavillon pierre et crepi blanc',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-principale-villa-escaliers-et-charpente-bois.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Facade principale villa escaliers et charpente bois à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade principale villa escaliers et charpente bois',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade principale villa escaliers et charpente bois at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade principale villa escaliers et charpente bois',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-villa-et-pavillon-derriere-fleurs-orange.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Facade villa et pavillon derriere fleurs orange à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade villa et pavillon derriere fleurs orange',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade villa et pavillon derriere fleurs orange at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade villa et pavillon derriere fleurs orange',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-villa-et-pavillon-illumines-au-crepuscule.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Facade villa et pavillon illumines au crepuscule à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade villa et pavillon illumines au crepuscule',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade villa et pavillon illumines au crepuscule at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade villa et pavillon illumines au crepuscule',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-villa-et-piscine-ciel-bleu.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Facade villa et piscine ciel bleu à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade villa et piscine ciel bleu',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade villa et piscine ciel bleu at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade villa et piscine ciel bleu',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/facade-villa-face-a-la-piscine-et-cascade.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Facade villa face a la piscine et cascade à Finca Ventanas, Cabo Matapalo',
+      title: 'Facade villa face a la piscine et cascade',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Facade villa face a la piscine et cascade at Finca Ventanas, Cabo Matapalo',
+      title: 'Facade villa face a la piscine et cascade',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/fauteuil-adirondack-sur-terrasse-vue-piscine-et-jungle.jpg',
+    category: 'domaine',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Fauteuil adirondack sur terrasse vue piscine et jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Fauteuil adirondack sur terrasse vue piscine et jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Fauteuil adirondack sur terrasse vue piscine et jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Fauteuil adirondack sur terrasse vue piscine et jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/fauteuils-a-bascule-sur-terrasse-vers-baies-vitrees.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Fauteuils a bascule sur terrasse vers baies vitrees à Finca Ventanas, Cabo Matapalo',
+      title: 'Fauteuils a bascule sur terrasse vers baies vitrees',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Fauteuils a bascule sur terrasse vers baies vitrees at Finca Ventanas, Cabo Matapalo',
+      title: 'Fauteuils a bascule sur terrasse vers baies vitrees',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/gros-plan-lame-deau-cascade-de-la-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Gros plan lame deau cascade de la piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Gros plan lame deau cascade de la piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Gros plan lame deau cascade de la piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Gros plan lame deau cascade de la piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/groupe-de-poules-cou-nu-dans-le-poulailler.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Groupe de poules cou nu dans le poulailler à Finca Ventanas, Cabo Matapalo',
+      title: 'Groupe de poules cou nu dans le poulailler',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Groupe de poules cou nu dans le poulailler at Finca Ventanas, Cabo Matapalo',
+      title: 'Groupe de poules cou nu dans le poulailler',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/interieur-rancho-table-ronde-barbecue-et-vue-ocean.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Interieur rancho table ronde barbecue et vue ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Interieur rancho table ronde barbecue et vue ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Interieur rancho table ronde barbecue et vue ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Interieur rancho table ronde barbecue et vue ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/interieur-serre-potagere-plateforme-et-bacs.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Interieur serre potagere plateforme et bacs à Finca Ventanas, Cabo Matapalo',
+      title: 'Interieur serre potagere plateforme et bacs',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Interieur serre potagere plateforme et bacs at Finca Ventanas, Cabo Matapalo',
+      title: 'Interieur serre potagere plateforme et bacs',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/ocean-et-nuages-roses-a-travers-feuillage.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Ocean et nuages roses a travers feuillage à Finca Ventanas, Cabo Matapalo',
+      title: 'Ocean et nuages roses a travers feuillage',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Ocean et nuages roses a travers feuillage at Finca Ventanas, Cabo Matapalo',
+      title: 'Ocean et nuages roses a travers feuillage',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/oeufs-frais-du-poulailler-dans-bol-en-bois.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Oeufs frais du poulailler dans bol en bois à Finca Ventanas, Cabo Matapalo',
+      title: 'Oeufs frais du poulailler dans bol en bois',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Oeufs frais du poulailler dans bol en bois at Finca Ventanas, Cabo Matapalo',
+      title: 'Oeufs frais du poulailler dans bol en bois',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/panneaux-solaires-fleurs-tropicales-et-vue-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Panneaux solaires fleurs tropicales et vue ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Panneaux solaires fleurs tropicales et vue ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Panneaux solaires fleurs tropicales et vue ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Panneaux solaires fleurs tropicales et vue ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/papayer-charge-de-fruits-pres-du-toit-de-chaume.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Papayer charge de fruits pres du toit de chaume à Finca Ventanas, Cabo Matapalo',
+      title: 'Papayer charge de fruits pres du toit de chaume',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Papayer charge de fruits pres du toit de chaume at Finca Ventanas, Cabo Matapalo',
+      title: 'Papayer charge de fruits pres du toit de chaume',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/pavillon-deux-etages-avec-balcons-et-escalier.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Pavillon deux etages avec balcons et escalier à Finca Ventanas, Cabo Matapalo',
+      title: 'Pavillon deux etages avec balcons et escalier',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Pavillon deux etages avec balcons et escalier at Finca Ventanas, Cabo Matapalo',
+      title: 'Pavillon deux etages avec balcons et escalier',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/pavillon-deux-etages-illumine-au-crepuscule.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Pavillon deux etages illumine au crepuscule à Finca Ventanas, Cabo Matapalo',
+      title: 'Pavillon deux etages illumine au crepuscule',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Pavillon deux etages illumine au crepuscule at Finca Ventanas, Cabo Matapalo',
+      title: 'Pavillon deux etages illumine au crepuscule',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/perspective-symetrique-piscine-et-ocean-depuis-terrasse.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Perspective symetrique piscine et ocean depuis terrasse à Finca Ventanas, Cabo Matapalo',
+      title: 'Perspective symetrique piscine et ocean depuis terrasse',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Perspective symetrique piscine et ocean depuis terrasse at Finca Ventanas, Cabo Matapalo',
+      title: 'Perspective symetrique piscine et ocean depuis terrasse',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/piscine-face-a-ocean-et-jungle.jpg',
+    category: 'domaine',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Piscine face a ocean et jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine face a ocean et jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Piscine face a ocean et jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine face a ocean et jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/piscine-miroir-et-rancho-face-ocean.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Piscine miroir et rancho face ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine miroir et rancho face ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Piscine miroir et rancho face ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine miroir et rancho face ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/piscine-rancho-et-escaliers-vers-la-villa.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Piscine rancho et escaliers vers la villa à Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine rancho et escaliers vers la villa',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Piscine rancho et escaliers vers la villa at Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine rancho et escaliers vers la villa',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/piscine-rancho-et-vue-ocean-depuis-escalier.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Piscine rancho et vue ocean depuis escalier à Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine rancho et vue ocean depuis escalier',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Piscine rancho et vue ocean depuis escalier at Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine rancho et vue ocean depuis escalier',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/piscine-transats-et-rancho-vue-jungle.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Piscine transats et rancho vue jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine transats et rancho vue jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Piscine transats et rancho vue jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Piscine transats et rancho vue jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/potager-sureleve-sous-serre-ouverte.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Potager sureleve sous serre ouverte à Finca Ventanas, Cabo Matapalo',
+      title: 'Potager sureleve sous serre ouverte',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Potager sureleve sous serre ouverte at Finca Ventanas, Cabo Matapalo',
+      title: 'Potager sureleve sous serre ouverte',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/poulailler-couvert-et-enclos.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Poulailler couvert et enclos à Finca Ventanas, Cabo Matapalo',
+      title: 'Poulailler couvert et enclos',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Poulailler couvert et enclos at Finca Ventanas, Cabo Matapalo',
+      title: 'Poulailler couvert et enclos',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/poulailler-et-chemin-de-dalles-dans-jardin.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Poulailler et chemin de dalles dans jardin à Finca Ventanas, Cabo Matapalo',
+      title: 'Poulailler et chemin de dalles dans jardin',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Poulailler et chemin de dalles dans jardin at Finca Ventanas, Cabo Matapalo',
+      title: 'Poulailler et chemin de dalles dans jardin',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/poule-blanche-dans-le-jardin-tropical.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Poule blanche dans le jardin tropical à Finca Ventanas, Cabo Matapalo',
+      title: 'Poule blanche dans le jardin tropical',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Poule blanche dans le jardin tropical at Finca Ventanas, Cabo Matapalo',
+      title: 'Poule blanche dans le jardin tropical',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/poules-en-liberte-dans-jardin-tropical.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Poules en liberte dans jardin tropical à Finca Ventanas, Cabo Matapalo',
+      title: 'Poules en liberte dans jardin tropical',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Poules en liberte dans jardin tropical at Finca Ventanas, Cabo Matapalo',
+      title: 'Poules en liberte dans jardin tropical',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/poules-rousses-dans-lenclos-du-poulailler.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Poules rousses dans lenclos du poulailler à Finca Ventanas, Cabo Matapalo',
+      title: 'Poules rousses dans lenclos du poulailler',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Poules rousses dans lenclos du poulailler at Finca Ventanas, Cabo Matapalo',
+      title: 'Poules rousses dans lenclos du poulailler',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/rancho-bar-exterieur-et-salon-bord-de-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Rancho bar exterieur et salon bord de piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Rancho bar exterieur et salon bord de piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Rancho bar exterieur et salon bord de piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Rancho bar exterieur et salon bord de piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/rancho-cuisine-exterieure-et-coin-repas-bord-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Rancho cuisine exterieure et coin repas bord piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Rancho cuisine exterieure et coin repas bord piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Rancho cuisine exterieure et coin repas bord piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Rancho cuisine exterieure et coin repas bord piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/rancho-fauteuils-et-cuisine-exterieure-bord-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Rancho fauteuils et cuisine exterieure bord piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Rancho fauteuils et cuisine exterieure bord piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Rancho fauteuils et cuisine exterieure bord piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Rancho fauteuils et cuisine exterieure bord piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salle-a-manger-bois-et-cuisine-ouverte-luminaires-tresses.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salle a manger bois et cuisine ouverte luminaires tresses à Finca Ventanas, Cabo Matapalo',
+      title: 'Salle a manger bois et cuisine ouverte luminaires tresses',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salle a manger bois et cuisine ouverte luminaires tresses at Finca Ventanas, Cabo Matapalo',
+      title: 'Salle a manger bois et cuisine ouverte luminaires tresses',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salle-a-manger-et-ilot-cuisine-de-nuit.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salle a manger et ilot cuisine de nuit à Finca Ventanas, Cabo Matapalo',
+      title: 'Salle a manger et ilot cuisine de nuit',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salle a manger et ilot cuisine de nuit at Finca Ventanas, Cabo Matapalo',
+      title: 'Salle a manger et ilot cuisine de nuit',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salon-colonnes-bois-et-cuisine-de-nuit.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salon colonnes bois et cuisine de nuit à Finca Ventanas, Cabo Matapalo',
+      title: 'Salon colonnes bois et cuisine de nuit',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salon colonnes bois et cuisine de nuit at Finca Ventanas, Cabo Matapalo',
+      title: 'Salon colonnes bois et cuisine de nuit',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salon-detente-et-rancho-bar-au-bord-de-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salon detente et rancho bar au bord de piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Salon detente et rancho bar au bord de piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salon detente et rancho bar au bord de piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Salon detente et rancho bar au bord de piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salon-et-cuisine-ouverte-de-nuit.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salon et cuisine ouverte de nuit à Finca Ventanas, Cabo Matapalo',
+      title: 'Salon et cuisine ouverte de nuit',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salon et cuisine ouverte de nuit at Finca Ventanas, Cabo Matapalo',
+      title: 'Salon et cuisine ouverte de nuit',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salon-et-cuisine-ouverte-plafond-cathedrale-en-bois.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salon et cuisine ouverte plafond cathedrale en bois à Finca Ventanas, Cabo Matapalo',
+      title: 'Salon et cuisine ouverte plafond cathedrale en bois',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salon et cuisine ouverte plafond cathedrale en bois at Finca Ventanas, Cabo Matapalo',
+      title: 'Salon et cuisine ouverte plafond cathedrale en bois',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salon-fauteuil-rotin-et-vue-salle-a-manger.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Salon fauteuil rotin et vue salle a manger à Finca Ventanas, Cabo Matapalo',
+      title: 'Salon fauteuil rotin et vue salle a manger',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salon fauteuil rotin et vue salle a manger at Finca Ventanas, Cabo Matapalo',
+      title: 'Salon fauteuil rotin et vue salle a manger',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/salon-salle-a-manger-vue-ocean-de-nuit.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Salon salle a manger vue ocean de nuit à Finca Ventanas, Cabo Matapalo',
+      title: 'Salon salle a manger vue ocean de nuit',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Salon salle a manger vue ocean de nuit at Finca Ventanas, Cabo Matapalo',
+      title: 'Salon salle a manger vue ocean de nuit',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/serre-potagere-a-toit-cintre-et-bacs-en-bois.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Serre potagere a toit cintre et bacs en bois à Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere a toit cintre et bacs en bois',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Serre potagere a toit cintre et bacs en bois at Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere a toit cintre et bacs en bois',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/serre-potagere-entouree-de-vegetation-tropicale.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Serre potagere entouree de vegetation tropicale à Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere entouree de vegetation tropicale',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Serre potagere entouree de vegetation tropicale at Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere entouree de vegetation tropicale',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/serre-potagere-et-jardin-depuis-la-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Serre potagere et jardin depuis la piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere et jardin depuis la piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Serre potagere et jardin depuis la piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere et jardin depuis la piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/serre-potagere-vue-de-face-avec-bacs-bois.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Serre potagere vue de face avec bacs bois à Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere vue de face avec bacs bois',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Serre potagere vue de face avec bacs bois at Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere vue de face avec bacs bois',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/serre-potagere-vue-de-trois-quarts-et-jungle.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Serre potagere vue de trois quarts et jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere vue de trois quarts et jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Serre potagere vue de trois quarts et jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Serre potagere vue de trois quarts et jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/terrasse-couverte-fauteuils-adirondack-et-vue-rancho.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Terrasse couverte fauteuils adirondack et vue rancho à Finca Ventanas, Cabo Matapalo',
+      title: 'Terrasse couverte fauteuils adirondack et vue rancho',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Terrasse couverte fauteuils adirondack et vue rancho at Finca Ventanas, Cabo Matapalo',
+      title: 'Terrasse couverte fauteuils adirondack et vue rancho',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/terrasse-couverte-longeant-les-baies-vitrees-ouvertes.jpg',
+    category: 'exterieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Terrasse couverte longeant les baies vitrees ouvertes à Finca Ventanas, Cabo Matapalo',
+      title: 'Terrasse couverte longeant les baies vitrees ouvertes',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Terrasse couverte longeant les baies vitrees ouvertes at Finca Ventanas, Cabo Matapalo',
+      title: 'Terrasse couverte longeant les baies vitrees ouvertes',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/terrasse-piscine-escaliers-et-charpente-bois.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Terrasse piscine escaliers et charpente bois à Finca Ventanas, Cabo Matapalo',
+      title: 'Terrasse piscine escaliers et charpente bois',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Terrasse piscine escaliers et charpente bois at Finca Ventanas, Cabo Matapalo',
+      title: 'Terrasse piscine escaliers et charpente bois',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/transats-au-bord-de-la-piscine-vue-ocean.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Transats au bord de la piscine vue ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Transats au bord de la piscine vue ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Transats au bord de la piscine vue ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Transats au bord de la piscine vue ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/transats-bois-coussins-blancs-au-bord-de-piscine.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Transats bois coussins blancs au bord de piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Transats bois coussins blancs au bord de piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Transats bois coussins blancs au bord de piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Transats bois coussins blancs au bord de piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/transats-en-plongee-face-ocean-et-jungle.jpg',
+    category: 'domaine',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Transats en plongee face ocean et jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Transats en plongee face ocean et jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Transats en plongee face ocean et jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Transats en plongee face ocean et jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/tronc-arbre-tropical-couvert-depines-gros-plan.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Tronc arbre tropical couvert depines gros plan à Finca Ventanas, Cabo Matapalo',
+      title: 'Tronc arbre tropical couvert depines gros plan',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Tronc arbre tropical couvert depines gros plan at Finca Ventanas, Cabo Matapalo',
+      title: 'Tronc arbre tropical couvert depines gros plan',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/villa-piscine-et-brume-dans-jungle-au-crepuscule.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Villa piscine et brume dans jungle au crepuscule à Finca Ventanas, Cabo Matapalo',
+      title: 'Villa piscine et brume dans jungle au crepuscule',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Villa piscine et brume dans jungle au crepuscule at Finca Ventanas, Cabo Matapalo',
+      title: 'Villa piscine et brume dans jungle au crepuscule',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/villa-piscine-et-rancho-depuis-jardin.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Villa piscine et rancho depuis jardin à Finca Ventanas, Cabo Matapalo',
+      title: 'Villa piscine et rancho depuis jardin',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Villa piscine et rancho depuis jardin at Finca Ventanas, Cabo Matapalo',
+      title: 'Villa piscine et rancho depuis jardin',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-aerienne-bacs-potager-sous-abri.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue aerienne bacs potager sous abri à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne bacs potager sous abri',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue aerienne bacs potager sous abri at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne bacs potager sous abri',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-aerienne-piscine-et-terrasse.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue aerienne piscine et terrasse à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne piscine et terrasse',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue aerienne piscine et terrasse at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne piscine et terrasse',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-aerienne-serre-potagere-face-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue aerienne serre potagere face ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne serre potagere face ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue aerienne serre potagere face ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne serre potagere face ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-aerienne-verticale-propriete-panneaux-solaires-et-serre.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue aerienne verticale propriete panneaux solaires et serre à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne verticale propriete panneaux solaires et serre',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue aerienne verticale propriete panneaux solaires et serre at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne verticale propriete panneaux solaires et serre',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-aerienne-verticale-toiture-villa-et-piscine.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue aerienne verticale toiture villa et piscine à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne verticale toiture villa et piscine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue aerienne verticale toiture villa et piscine at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne verticale toiture villa et piscine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-aerienne-verticale-villa-piscine-et-serre.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue aerienne verticale villa piscine et serre à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne verticale villa piscine et serre',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue aerienne verticale villa piscine et serre at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue aerienne verticale villa piscine et serre',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-depuis-table-du-rancho-vers-piscine-et-jungle.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue depuis table du rancho vers piscine et jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue depuis table du rancho vers piscine et jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue depuis table du rancho vers piscine et jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue depuis table du rancho vers piscine et jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-cote-sauvage-jungle-et-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone cote sauvage jungle et ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone cote sauvage jungle et ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone cote sauvage jungle et ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone cote sauvage jungle et ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-crepuscule-dore-sur-cote-et-jungle.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone crepuscule dore sur cote et jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone crepuscule dore sur cote et jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone crepuscule dore sur cote et jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone crepuscule dore sur cote et jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-domaine-complet-bungalows-et-panneaux-solaires.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone domaine complet bungalows et panneaux solaires à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone domaine complet bungalows et panneaux solaires',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone domaine complet bungalows et panneaux solaires at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone domaine complet bungalows et panneaux solaires',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-foret-brumeuse-et-cote-lointaine.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone foret brumeuse et cote lointaine à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone foret brumeuse et cote lointaine',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone foret brumeuse et cote lointaine at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone foret brumeuse et cote lointaine',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-ocean-et-nuages-au-crepuscule.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone ocean et nuages au crepuscule à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone ocean et nuages au crepuscule',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone ocean et nuages au crepuscule at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone ocean et nuages au crepuscule',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-ocean-et-nuages-au-dessus-jungle.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone ocean et nuages au dessus jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone ocean et nuages au dessus jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone ocean et nuages au dessus jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone ocean et nuages au dessus jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-plongee-villa-piscine-et-panneaux-solaires.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone plongee villa piscine et panneaux solaires à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone plongee villa piscine et panneaux solaires',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone plongee villa piscine et panneaux solaires at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone plongee villa piscine et panneaux solaires',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-propriete-et-bungalows-dans-jungle.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone propriete et bungalows dans jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone propriete et bungalows dans jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone propriete et bungalows dans jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone propriete et bungalows dans jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-rapprochee-villa-piscine-et-panneaux-solaires.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone rapprochee villa piscine et panneaux solaires à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone rapprochee villa piscine et panneaux solaires',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone rapprochee villa piscine et panneaux solaires at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone rapprochee villa piscine et panneaux solaires',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-toits-piscine-panneaux-solaires-et-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone toits piscine panneaux solaires et ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone toits piscine panneaux solaires et ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone toits piscine panneaux solaires et ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone toits piscine panneaux solaires et ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-toits-villa-entre-palmiers-et-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone toits villa entre palmiers et ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone toits villa entre palmiers et ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone toits villa entre palmiers et ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone toits villa entre palmiers et ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-villa-brume-matinale-et-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone villa brume matinale et ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa brume matinale et ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone villa brume matinale et ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa brume matinale et ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-villa-dans-foret-face-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone villa dans foret face ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa dans foret face ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone villa dans foret face ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa dans foret face ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-villa-et-bungalows-entoures-de-jungle.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone villa et bungalows entoures de jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa et bungalows entoures de jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone villa et bungalows entoures de jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa et bungalows entoures de jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-villa-et-serre-face-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone villa et serre face ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa et serre face ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone villa et serre face ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa et serre face ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-drone-villa-jungle-et-cote.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue drone villa jungle et cote à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa jungle et cote',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue drone villa jungle et cote at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue drone villa jungle et cote',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-ensemble-cuisine-exterieure-table-ronde-et-douche.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue ensemble cuisine exterieure table ronde et douche à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue ensemble cuisine exterieure table ronde et douche',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue ensemble cuisine exterieure table ronde et douche at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue ensemble cuisine exterieure table ronde et douche',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-ensemble-villa-piscine-et-rancho-dans-jungle.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue ensemble villa piscine et rancho dans jungle à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue ensemble villa piscine et rancho dans jungle',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue ensemble villa piscine et rancho dans jungle at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue ensemble villa piscine et rancho dans jungle',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-ensemble-villa-rancho-et-jardin-fleurissant.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue ensemble villa rancho et jardin fleurissant à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue ensemble villa rancho et jardin fleurissant',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue ensemble villa rancho et jardin fleurissant at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue ensemble villa rancho et jardin fleurissant',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-frontale-symetrique-villa-piscine-et-rancho.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue frontale symetrique villa piscine et rancho à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue frontale symetrique villa piscine et rancho',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue frontale symetrique villa piscine et rancho at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue frontale symetrique villa piscine et rancho',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-ocean-et-canopee-depuis-terrasse.jpg',
+    category: 'exterieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue ocean et canopee depuis terrasse à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue ocean et canopee depuis terrasse',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue ocean et canopee depuis terrasse at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue ocean et canopee depuis terrasse',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-piscine-panneaux-solaires-et-ocean.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue piscine panneaux solaires et ocean à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue piscine panneaux solaires et ocean',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue piscine panneaux solaires et ocean at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue piscine panneaux solaires et ocean',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-salle-a-manger-vers-salon-de-nuit.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue salle a manger vers salon de nuit à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue salle a manger vers salon de nuit',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue salle a manger vers salon de nuit at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue salle a manger vers salon de nuit',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-salle-a-manger-vers-salon-et-baies-vitrees.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue salle a manger vers salon et baies vitrees à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue salle a manger vers salon et baies vitrees',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue salle a manger vers salon et baies vitrees at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue salle a manger vers salon et baies vitrees',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-salon-baie-vitree-et-ocean-de-nuit.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue salon baie vitree et ocean de nuit à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue salon baie vitree et ocean de nuit',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue salon baie vitree et ocean de nuit at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue salon baie vitree et ocean de nuit',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-sur-bungalow-et-poulailler-depuis-la-serre.jpg',
+    category: 'interieurs',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue sur bungalow et poulailler depuis la serre à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue sur bungalow et poulailler depuis la serre',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue sur bungalow et poulailler depuis la serre at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue sur bungalow et poulailler depuis la serre',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-sur-la-villa-depuis-interieur-serre-potagere.jpg',
+    category: 'interieurs',
+    orientation: 'portrait',
+    fr: {
+      alt: 'Vue sur la villa depuis interieur serre potagere à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue sur la villa depuis interieur serre potagere',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue sur la villa depuis interieur serre potagere at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue sur la villa depuis interieur serre potagere',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
+    },
+  },
+  {
+    src: '/images/gallery/vue-zenithale-toiture-villa-piscine-et-rancho-crepuscule.jpg',
+    category: 'domaine',
+    orientation: 'landscape',
+    fr: {
+      alt: 'Vue zenithale toiture villa piscine et rancho crepuscule à Finca Ventanas, Cabo Matapalo',
+      title: 'Vue zenithale toiture villa piscine et rancho crepuscule',
+      subtitle: 'Finca Ventanas · Péninsule d’Osa',
+    },
+    en: {
+      alt: 'Vue zenithale toiture villa piscine et rancho crepuscule at Finca Ventanas, Cabo Matapalo',
+      title: 'Vue zenithale toiture villa piscine et rancho crepuscule',
+      subtitle: 'Finca Ventanas · Osa Peninsula',
     },
   },
 ];
