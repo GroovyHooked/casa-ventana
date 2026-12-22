@@ -100,7 +100,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
             'Choosing your travel dates comes down to the atmosphere you love most:',
           ],
           bullets: [
-            'High Season (December – April): Dry, sunny days, calm morning skies, and golden Pacific sunsets. 5-night minimum stay at $890 USD/night.',
+            'High Season (December – April): Dry, sunny days, calm morning skies, and golden Pacific sunsets. 3-night minimum stay at $890 USD/night.',
             'Green Season (May – November): Lush emerald rainforest, quieter beaches, and passing afternoon showers. 3-night minimum stay at $690 USD/night.',
             'Humpback Whale Migration (August – October): Southern hemisphere humpback whales travel along the Pacific coast right off Cabo Matapalo and Golfo Dulce.',
           ],
@@ -248,7 +248,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
             'Chaque saison offre une expérience distincte :',
           ],
           bullets: [
-            'Haute Saison (décembre – avril) : saison sèche, ciel lumineux et couchers de soleil dorés sur le Pacifique. 5 nuits minimum à 890 $ USD/nuit.',
+            'Haute Saison (décembre – avril) : saison sèche, ciel lumineux et couchers de soleil dorés sur le Pacifique. 3 nuits minimum à 890 $ USD/nuit.',
             'Saison Verte (mai – novembre) : forêt luxuriante, calme absolu et averses tropicales rafraîchissantes. 3 nuits minimum à 690 $ USD/nuit.',
             'Migration des baleines à bosse (août – octobre) : les baleines longent la côte Pacifique au large de Cabo Matapalo et du Golfo Dulce.',
           ],

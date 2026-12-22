@@ -27,7 +27,7 @@ export interface AvailabilityApiResponse {
   error?: string;
 }
 
-export const HIGH_SEASON_MIN_NIGHTS = 5;
+export const HIGH_SEASON_MIN_NIGHTS = 3;
 export const GREEN_SEASON_MIN_NIGHTS = 3;
 export const HIGH_SEASON_RATE = 890;
 export const GREEN_SEASON_RATE = 690;

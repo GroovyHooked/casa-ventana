@@ -40,7 +40,7 @@ const API_ERRORS = {
     departureBeforeArrival:
       "La date de départ doit être postérieure à la date d’arrivée.",
     minStayHigh:
-      "Le séjour minimum en Haute Saison (décembre à avril) est de 5 nuits.",
+      "Le séjour minimum en Haute Saison (décembre à avril) est de 3 nuits.",
     minStayGreen:
       "Le séjour minimum en Saison Verte (mai à novembre) est de 3 nuits.",
     missingName: "Veuillez indiquer votre nom complet.",
@@ -54,7 +54,7 @@ const API_ERRORS = {
     invalidDates: "Invalid check-in or check-out dates.",
     departureBeforeArrival: "Check-out date must be after check-in date.",
     minStayHigh:
-      "The minimum stay during High Season (December to April) is 5 nights.",
+      "The minimum stay during High Season (December to April) is 3 nights.",
     minStayGreen:
       "The minimum stay during Green Season (May to November) is 3 nights.",
     missingName: "Please enter your full name.",

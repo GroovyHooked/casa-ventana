@@ -379,7 +379,7 @@ const SEASONAL_RATES_BY_LOCALE: Record<Locale, SeasonalRate[]> = {
       season: 'Haute Saison',
       period: 'Décembre — Avril',
       ratePerNight: 890,
-      minStay: '5 nuits minimum',
+      minStay: '3 nuits minimum',
       note: 'Saison sèche, couchers de soleil dorés sur le Pacifique.',
     },
     {
@@ -395,7 +395,7 @@ const SEASONAL_RATES_BY_LOCALE: Record<Locale, SeasonalRate[]> = {
       season: 'High Season',
       period: 'December — April',
       ratePerNight: 890,
-      minStay: '5 nights minimum',
+      minStay: '3 nights minimum',
       note: 'Dry season, golden sunsets over the Pacific.',
     },
     {
@@ -3367,7 +3367,7 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       question:
         'Que comprend la location privative et quelle est la durée minimum de séjour ?',
       answer:
-        'Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (1 master suite dans la villa principale et 2 suites indépendantes dans la casita attenante). Les tarifs (890 $ USD/nuit en Haute Saison de décembre à avril, 5 nuits minimum ; 690 $ USD/nuit en Saison Verte de mai à novembre, 3 nuits minimum) incluent le ménage quotidien, le linge en lin biologique, l’entretien de la piscine à débordement et l’accompagnement de notre conciergerie locale.',
+        'Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (1 master suite dans la villa principale et 2 suites indépendantes dans la casita attenante). Les tarifs (890 $ USD/nuit en Haute Saison de décembre à avril, 690 $ USD/nuit en Saison Verte de mai à novembre ; 3 nuits minimum toute l’année) incluent le ménage quotidien, le linge en lin biologique, l’entretien de la piscine à débordement et l’accompagnement de notre conciergerie locale.',
     },
     {
       id: 'groceries-dining',
@@ -3414,7 +3414,7 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       question:
         'What is included in a full-villa rental, and what is the minimum stay?',
       answer:
-        'Finca Ventanas is rented exclusively as a private estate for up to 6 guests (1 master suite in the main villa plus 2 independent suites in the adjacent two-story casita). Rates ($890 USD/night in High Season Dec–Apr, 5-night minimum; $690 USD/night in Green Season May–Nov, 3-night minimum) include daily housekeeping, organic linen bedding, infinity pool maintenance, and local concierge support.',
+        'Finca Ventanas is rented exclusively as a private estate for up to 6 guests (1 master suite in the main villa plus 2 independent suites in the adjacent two-story casita). Rates ($890 USD/night in High Season Dec–Apr, $690 USD/night in Green Season May–Nov; 3-night minimum year-round) include daily housekeeping, organic linen bedding, infinity pool maintenance, and local concierge support.',
     },
     {
       id: 'groceries-dining',

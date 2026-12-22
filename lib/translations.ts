@@ -514,7 +514,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         invalidDates:
           "La date de départ doit être postérieure à la date d’arrivée.",
         minStayHigh:
-          "Le séjour minimum en Haute Saison (décembre à avril) est de 5 nuits.",
+          "Le séjour minimum en Haute Saison (décembre à avril) est de 3 nuits.",
         minStayGreen:
           "Le séjour minimum en Saison Verte (mai à novembre) est de 3 nuits.",
         overlapUnavailable:
@@ -555,7 +555,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         "Aucune donnée personnelle n’est cédée à des tiers. Vous pouvez demander la suppression de vos échanges à tout moment en écrivant à",
       ],
       termsParagraphs: [
-        "Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (3 chambres privatives). Le séjour minimum est de 3 nuits en Saison Verte et de 5 nuits en Haute Saison.",
+        "Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (3 chambres privatives). Le séjour minimum est de 3 nuits toute l’année.",
         "Les tarifs incluent le ménage quotidien, le linge de maison en lin biologique, l’entretien de la piscine à débordement et l’accompagnement de notre conciergerie locale à Puntarenas.",
       ],
       acknowledge: "Compris",
@@ -567,7 +567,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       sectionEyebrow: "Calendrier en direct",
       sectionTitle: "Disponibilités de la villa",
       sectionSubtitle:
-        "Sélectionnez vos dates d’arrivée et de départ pour pré-remplir votre demande (5 nuits min. déc.–avr., 3 nuits min. mai–nov.).",
+        "Sélectionnez vos dates d’arrivée et de départ pour pré-remplir votre demande (3 nuits minimum toute l’année).",
       prevMonthAria: "Mois précédent",
       nextMonthAria: "Mois suivant",
       selectArrivalHint: "Choisissez votre date d’arrivée",
@@ -581,10 +581,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       loadingNotice: "Synchronisation des disponibilités…",
       fallbackNotice:
         "Le calendrier en direct est momentanément indisponible. Vous pouvez tout de même sélectionner vos dates et nous envoyer votre demande par email.",
-      minStayHighHint: "Haute Saison : 5 nuits minimum",
+      minStayHighHint: "Haute Saison : 3 nuits minimum",
       minStayGreenHint: "Saison Verte : 3 nuits minimum",
       minStayHighError:
-        "Séjour minimum de 5 nuits en Haute Saison (décembre à avril).",
+        "Séjour minimum de 3 nuits en Haute Saison (décembre à avril).",
       minStayGreenError:
         "Séjour minimum de 3 nuits en Saison Verte (mai à novembre).",
       overlapError:
@@ -850,7 +850,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         missingDates: "Please select your check-in and check-out dates.",
         invalidDates: "Check-out date must be after check-in date.",
         minStayHigh:
-          "The minimum stay during High Season (December to April) is 5 nights.",
+          "The minimum stay during High Season (December to April) is 3 nights.",
         minStayGreen:
           "The minimum stay during Green Season (May to November) is 3 nights.",
         overlapUnavailable:
@@ -891,7 +891,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         "No personal data is shared with third parties. You may request deletion of your correspondence at any time by writing to",
       ],
       termsParagraphs: [
-        "Finca Ventanas is rented exclusively in its entirety for a maximum of 6 guests (3 private bedrooms). The minimum stay is 3 nights in Green Season and 5 nights in High Season.",
+        "Finca Ventanas is rented exclusively in its entirety for a maximum of 6 guests (3 private bedrooms). The minimum stay is 3 nights year-round.",
         "Rates include daily housekeeping, organic linen bedding, infinity pool maintenance, and support from our local concierge team in Puntarenas.",
       ],
       acknowledge: "Got it",
@@ -903,7 +903,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       sectionEyebrow: "Live Calendar",
       sectionTitle: "Villa availability",
       sectionSubtitle:
-        "Select your check-in and check-out dates to pre-fill your inquiry (5-night min. Dec–Apr, 3-night min. May–Nov).",
+        "Select your check-in and check-out dates to pre-fill your inquiry (3-night minimum year-round).",
       prevMonthAria: "Previous month",
       nextMonthAria: "Next month",
       selectArrivalHint: "Select your check-in date",
@@ -917,10 +917,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       loadingNotice: "Syncing live availability…",
       fallbackNotice:
         "Live availability could not be loaded right now. You can still pick your preferred dates and send your inquiry by email.",
-      minStayHighHint: "High Season: 5-night minimum",
+      minStayHighHint: "High Season: 3-night minimum",
       minStayGreenHint: "Green Season: 3-night minimum",
       minStayHighError:
-        "Minimum stay is 5 nights during High Season (December to April).",
+        "Minimum stay is 3 nights during High Season (December to April).",
       minStayGreenError:
         "Minimum stay is 3 nights during Green Season (May to November).",
       overlapError:
