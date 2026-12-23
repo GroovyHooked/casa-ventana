@@ -97,7 +97,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
       name: 'Master Suite',
       viewLabel: 'Océan & Piscine',
       shortDescription:
-        'Située dans la maison principale, elle s’ouvre directement sur l’espace à vivre — salon, salle à manger et cuisine — ainsi que sur la terrasse et la piscine face à l’océan.',
+        'Située dans la maison principale, elle s’ouvre directement sur l’espace à vivre (salon, salle à manger et cuisine) ainsi que sur la terrasse et la piscine face à l’océan.',
       longDescription:
         'Véritable cœur de Finca Ventanas, la Master Suite occupe une aile privilégiée de la maison principale. Elle communique directement avec le grand espace à vivre (salon, salle à manger et cuisine ouverte) et déploie de larges baies vitrées vers la terrasse, la piscine et le Pacifique. Elle dispose d’une grande salle de bain avec douche à l’italienne, d’un frigidaire privé et d’un coin café/thé.',
       capacity: '2 voyageurs',
@@ -118,7 +118,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
       buildingLabel: 'Casita · Étage',
       indexLabel: 'Suite privée · Étage',
       levelLabel: 'Casita (niveau supérieur) · Balcon privé vue océan',
-      name: 'Suite Privée — Étage',
+      name: 'Suite Privée · Étage',
       viewLabel: 'Balcon & Océan',
       shortDescription:
         'À l’étage de la casita juste à côté de la maison, cette suite indépendante offre un balcon privé face à la canopée et à l’océan, avec tout le confort pour vivre à son rythme.',
@@ -142,7 +142,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
       buildingLabel: 'Casita · Rez-de-jardin',
       indexLabel: 'Suite privée · Rez-de-jardin',
       levelLabel: 'Casita (niveau inférieur) · Jardin & forêt tropicale',
-      name: 'Suite Privée — Jardin',
+      name: 'Suite Privée · Jardin',
       viewLabel: 'Jardin & Forêt',
       shortDescription:
         'Au rez-de-jardin de la casita, juste sous la suite de l’étage, cette chambre traversante s’ouvre des deux côtés sur le jardin tropical et les abords de la piscine.',
@@ -173,7 +173,7 @@ const ROOMS_BY_LOCALE: Record<Locale, RoomItem[]> = {
       shortDescription:
         'Set inside the main house, the master bedroom opens directly onto the living room, dining area, and kitchen, as well as the ocean-facing terrace and pool deck.',
       longDescription:
-        'The centerpiece of Finca Ventanas, the Master Suite occupies a privileged wing of the main villa. It flows directly into the open-plan living space—lounge, dining room, and kitchen—while floor-to-ceiling glass doors open onto the terrace, pool, and Pacific horizon. It includes a spacious bathroom with a walk-in shower, a private fridge, and a coffee & tea station.',
+        'The centerpiece of Finca Ventanas, the Master Suite occupies a privileged wing of the main villa. It flows directly into the open-plan living space (lounge, dining room, and kitchen) while floor-to-ceiling glass doors open onto the terrace, pool, and Pacific horizon. It includes a spacious bathroom with a walk-in shower, a private fridge, and a coffee & tea station.',
       capacity: '2 guests',
       surface: '450 sq ft',
       bedding: 'Teak King-size bed',
@@ -278,7 +278,7 @@ const COMMON_SPACES_BY_LOCALE: Record<Locale, CommonSpace[]> = {
       title: 'Infinity Pool & Ocean View',
       dimensions: '46 × 13 ft · Facing the Pacific',
       description:
-        'Ocean-view infinity pool ecologically treated with hydrogen peroxide—chlorine-free to respect both body and nature—with teak loungers and a front-row perch for spotting toucans, monkeys, coatis, and parrots.',
+        'Ocean-view infinity pool ecologically treated with hydrogen peroxide (chlorine-free to respect both body and nature) with teak loungers and a front-row perch for spotting toucans, monkeys, coatis, and parrots.',
       image: '/images/gallery/piscine-horizon-pacifique.jpg',
       imageAlt: 'Infinity pool and teak terrace overlooking the Pacific Ocean',
     },
@@ -289,21 +289,21 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
   fr: [
     {
       id: 'souffle',
-      step: '01 — Brise océanique & climat idéal',
+      step: '01 · Brise océanique & climat idéal',
       title: 'Brise océanique & climat idéal',
       description:
         'Perchée à 335 m d’altitude, la maison profite d’une douce brise océanique constante qui la garde fraîche et agréable tout au long de la journée.',
     },
     {
       id: 'faune',
-      step: '02 — Sentiers & faune sauvage',
+      step: '02 · Sentiers & faune sauvage',
       title: 'Sentiers & faune sauvage',
       description:
         'Les sentiers partent de votre porte : singes hurleurs, capucins, atèles et saïmiris, toucans et perroquets vivent autour de la maison. Baleines à bosse d’août à octobre.',
     },
     {
       id: 'autonomie',
-      step: '03 — Solaire, eau pure & jardin',
+      step: '03 · Solaire, eau pure & jardin',
       title: 'Solaire, eau pure & jardin',
       description:
         'La villa est alimentée par ses panneaux solaires et son puits d’eau pure, et la piscine est traitée de façon écologique au peroxyde d’hydrogène, sans chlore, pour respecter le corps et la nature. Le jardin offre fruits, légumes et herbes selon la saison, ainsi qu’un poulailler de poules élevées en plein air et nourries avec une alimentation de grande qualité.',
@@ -312,24 +312,24 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
   en: [
     {
       id: 'souffle',
-      step: '01 — Ocean breeze & ideal climate',
+      step: '01 · Ocean breeze & ideal climate',
       title: 'Ocean breeze & ideal climate',
       description:
         'Perched at 1,100 feet, the house enjoys a gentle, constant ocean breeze that keeps it cool and comfortable all day long.',
     },
     {
       id: 'faune',
-      step: '02 — Trails & wildlife',
+      step: '02 · Trails & wildlife',
       title: 'Trails & wildlife',
       description:
         'Trails start at your door: howler, capuchin, spider, and squirrel monkeys, toucans, and parrots live all around the house. Humpback whales from August to October.',
     },
     {
       id: 'autonomie',
-      step: '03 — Solar, pure water & garden',
+      step: '03 · Solar, pure water & garden',
       title: 'Solar, pure water & garden',
       description:
-        'The villa runs on its own solar panels and pure deep-well water, and the pool is ecologically treated with hydrogen peroxide—completely chlorine-free—to respect both the body and nature. The garden grows seasonal fruits, vegetables, and herbs alongside a coop of free-range hens fed top-quality feed.',
+        'The villa runs on its own solar panels and pure deep-well water, and the pool is ecologically treated with hydrogen peroxide, completely chlorine-free, to respect both the body and nature. The garden grows seasonal fruits, vegetables, and herbs alongside a coop of free-range hens fed top-quality feed.',
     },
   ],
 };
@@ -337,38 +337,38 @@ const WELLNESS_PILLARS_BY_LOCALE: Record<Locale, WellnessPillar[]> = {
 const CULINARY_MOMENTS_BY_LOCALE: Record<Locale, CulinaryMoment[]> = {
   fr: [
     {
-      time: 'Matin — Réveil en forêt',
+      time: 'Matin · Réveil en forêt',
       title: 'Café & œufs frais du matin',
       detail:
         'Coin café/thé dans chaque suite et œufs frais tous les matins au poulailler (poules élevées en plein air, nourriture de grande qualité), avec fruits, légumes et herbes du jardin selon la saison.',
     },
     {
-      time: 'Journée — À 10 min en voiture',
+      time: 'Journée · À 10 min en voiture',
       title: 'Plages de surf de Cabo Matapalo',
       detail: 'Vagues et plages sauvages, puis retour à la fraîcheur de la piscine. Corcovado à 30 min pour les explorateurs.',
     },
     {
-      time: 'Soirée — Lodges voisins',
+      time: 'Soirée · Lodges voisins',
       title: 'Dîner à deux pas',
       detail: 'Plusieurs lodges à courte distance servent le dîner sur réservation, sans reprendre la route de Puerto Jiménez.',
     },
   ],
   en: [
     {
-      time: 'Morning — Waking up in the forest',
+      time: 'Morning · Waking up in the forest',
       title: 'Coffee & fresh morning eggs',
       detail:
         'Coffee/tea corner in each suite and fresh eggs every morning from the coop (free-range hens fed top-quality feed), alongside seasonal fruits, vegetables, and herbs from the garden.',
     },
     {
-      time: 'Daytime — 10 min by car',
+      time: 'Daytime · 10 min by car',
       title: 'Cabo Matapalo’s surf beaches',
       detail: 'Waves and wild beaches, then back to the cool pool. Corcovado is 30 minutes away for explorers.',
     },
     {
-      time: 'Evening — Nearby lodges',
+      time: 'Evening · Nearby lodges',
       title: 'Dinner close by',
-      detail: 'Several lodges a short distance away serve dinner by reservation — no need to drive back to Puerto Jiménez.',
+      detail: 'Several lodges a short distance away serve dinner by reservation, with no need to drive back to Puerto Jiménez.',
     },
   ],
 };
@@ -377,14 +377,14 @@ const SEASONAL_RATES_BY_LOCALE: Record<Locale, SeasonalRate[]> = {
   fr: [
     {
       season: 'Haute Saison',
-      period: 'Décembre — Avril',
+      period: 'Décembre à avril',
       ratePerNight: 890,
       minStay: '3 nuits minimum',
       note: 'Saison sèche, couchers de soleil dorés sur le Pacifique.',
     },
     {
       season: 'Saison Verte',
-      period: 'Mai — Novembre',
+      period: 'Mai à novembre',
       ratePerNight: 690,
       minStay: '3 nuits minimum',
       note: 'Forêt luxuriante, calme absolu et baleines à bosse d’août à octobre.',
@@ -393,14 +393,14 @@ const SEASONAL_RATES_BY_LOCALE: Record<Locale, SeasonalRate[]> = {
   en: [
     {
       season: 'High Season',
-      period: 'December — April',
+      period: 'December to April',
       ratePerNight: 890,
       minStay: '3 nights minimum',
       note: 'Dry season, golden sunsets over the Pacific.',
     },
     {
       season: 'Green Season',
-      period: 'May — November',
+      period: 'May to November',
       ratePerNight: 690,
       minStay: '3 nights minimum',
       note: 'Lush rainforest, utter serenity, and humpback whales from August to October.',
@@ -576,12 +576,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     orientation: 'landscape',
     fr: {
       alt: 'Chambre avec tête de lit en teck, paniers tressés muraux et suspensions en osier',
-      title: 'Suite Océan — Symétrie & lin',
+      title: 'Suite Océan · Symétrie & lin',
       subtitle: 'Artisanat tressé, teck chaleureux et lumière douce',
     },
     en: {
       alt: 'Bedroom with teak headboard, woven wall baskets, and wicker pendants',
-      title: 'Ocean Suite — Symmetry & linen',
+      title: 'Ocean Suite · Symmetry & linen',
       subtitle: 'Woven crafts, warm teak, and soft natural light',
     },
   },
@@ -771,12 +771,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     orientation: 'landscape',
     fr: {
       alt: 'Suite de l’étage ouverte sur un balcon en bois avec fauteuils à bascule et vue mer',
-      title: 'Suite de l’étage — Vue océan',
+      title: 'Suite de l’étage · Vue océan',
       subtitle: 'Charpente cathédrale, suspension en rotin et balcon face au Pacifique',
     },
     en: {
       alt: 'Upper suite opening onto a wooden balcony with rocking chairs and ocean view',
-      title: 'Upper Suite — Ocean view',
+      title: 'Upper Suite · Ocean view',
       subtitle: 'Cathedral timber ceiling, rattan pendant, and Pacific balcony',
     },
   },
@@ -786,12 +786,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     orientation: 'landscape',
     fr: {
       alt: 'Chambre de la casita avec lit king-size, canapé terracotta et miroir en teck',
-      title: 'Suite de l’étage — Côté salon',
+      title: 'Suite de l’étage · Côté salon',
       subtitle: 'Volume sous charpente sombre et touches terracotta',
     },
     en: {
       alt: 'Casita bedroom with king bed, terracotta sofa, and teak mirror',
-      title: 'Upper Suite — Lounge side',
+      title: 'Upper Suite · Lounge side',
       subtitle: 'High dark-timber ceiling and warm terracotta accents',
     },
   },
@@ -846,12 +846,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     orientation: 'landscape',
     fr: {
       alt: 'Suite de l’étage à l’heure bleue ouverte sur le balcon avec fauteuil à bascule',
-      title: 'Suite de l’étage — Heure bleue',
+      title: 'Suite de l’étage · Heure bleue',
       subtitle: 'Éclairage tamisé et brise du soir depuis le balcon privé',
     },
     en: {
       alt: 'Upper suite at blue hour opening onto the balcony with rocking chair',
-      title: 'Upper Suite — Blue hour',
+      title: 'Upper Suite · Blue hour',
       subtitle: 'Soft evening light and night breeze from the private balcony',
     },
   },
@@ -1086,12 +1086,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     orientation: 'landscape',
     fr: {
       alt: 'Suite privée en rez-de-jardin de la casita ouverte des deux côtés sur le jardin et la piscine',
-      title: 'Suite Privée Jardin — Lumière du jour',
+      title: 'Suite Privée Jardin · Lumière du jour',
       subtitle: 'Baies vitrées traversantes, tête de lit en teck et suspensions naturelles',
     },
     en: {
       alt: 'Ground-floor casita private suite open on both sides to the garden and pool',
-      title: 'Garden Private Suite — Daylight',
+      title: 'Garden Private Suite · Daylight',
       subtitle: 'Dual-aspect glass doors, teak headboard, and natural pendants',
     },
   },
@@ -1101,12 +1101,12 @@ const BILINGUAL_GALLERY_PHOTOS: BilingualGalleryPhoto[] = [
     orientation: 'landscape',
     fr: {
       alt: 'Suite privée en rez-de-jardin le soir avec éclairage chaleureux et banquette en rotin',
-      title: 'Suite Privée Jardin — Ambiance du soir',
+      title: 'Suite Privée Jardin · Ambiance du soir',
       subtitle: 'Lumières chaudes, plafond en bois sombre et vue sur la végétation nocturne',
     },
     en: {
       alt: 'Ground-floor private suite at night with warm lighting and rattan bench',
-      title: 'Garden Private Suite — Evening glow',
+      title: 'Garden Private Suite · Evening glow',
       subtitle: 'Warm lighting, dark wood ceiling, and night garden view',
     },
   },

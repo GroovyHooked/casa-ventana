@@ -448,9 +448,9 @@ export default function AvailabilityCalendar({
                   }
 
                   const ariaLabel = canBeCheckoutOnly
-                    ? `${formatDisplayDate(iso, locale)} — ${t.availability.checkoutOnlyLabel}`
+                    ? `${formatDisplayDate(iso, locale)}: ${t.availability.checkoutOnlyLabel}`
                     : isUnavailableNight
-                      ? `${formatDisplayDate(iso, locale)} — ${t.availability.legendUnavailable}`
+                      ? `${formatDisplayDate(iso, locale)}: ${t.availability.legendUnavailable}`
                       : formatDisplayDate(iso, locale);
 
                   return (

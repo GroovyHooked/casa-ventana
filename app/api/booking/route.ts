@@ -209,13 +209,13 @@ export async function POST(request: Request) {
   const formattedRate = `${stay.rate.toLocaleString("fr-FR")} $ / nuit`;
   const optionLabels = options.map((opt) => OPTION_LABELS[opt]);
 
-  const subject = `[Finca Ventanas] Demande ${reference} — ${name} (${arrival} → ${departure})`;
+  const subject = `[Finca Ventanas] Demande ${reference} · ${name} (${arrival} → ${departure})`;
 
   const guestLabelFr =
     guests === "1" ? "1 voyageur" : `${guests} voyageurs`;
 
   const textBody = [
-    `Nouvelle demande de disponibilité — Finca Ventanas`,
+    `Nouvelle demande de disponibilité · Finca Ventanas`,
     `Référence : ${reference}`,
     ``,
     `Client`,
@@ -335,7 +335,7 @@ export async function POST(request: Request) {
           </div>
 
           <div style="text-align:center;padding-top:4px;">
-            <a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: Finca Ventanas — Disponibilité (${reference})`)}" style="display:inline-block;background:#141414;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;">
+            <a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: Finca Ventanas · Disponibilité (${reference})`)}" style="display:inline-block;background:#141414;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;">
               Répondre à ${safeName}
             </a>
           </div>

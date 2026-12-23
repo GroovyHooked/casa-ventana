@@ -3,7 +3,7 @@ import { SITE_NAME } from '@/lib/site-config';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — Private Jungle Villa, Osa Peninsula`,
+    name: `${SITE_NAME} · Private Jungle Villa, Osa Peninsula`,
     short_name: SITE_NAME,
     description:
       'Private 3-bedroom luxury jungle villa with infinity ocean-view pool in Cabo Matapalo, Osa Peninsula, Costa Rica.',

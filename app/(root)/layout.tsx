@@ -5,7 +5,7 @@ import '../globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `${SITE_NAME} — Private Villa in Cabo Matapalo, Costa Rica`,
+  title: `${SITE_NAME} | Private Villa in Cabo Matapalo, Costa Rica`,
   robots: {
     index: false,
     follow: true,

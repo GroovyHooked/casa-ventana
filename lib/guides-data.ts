@@ -43,9 +43,9 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
       eyebrow: 'Destination Guide · Osa Peninsula, Costa Rica',
       title: 'Cabo Matapalo, Corcovado & Osa Peninsula Wildlife Guide',
       subtitle:
-        'Where primary rainforest meets empty Pacific surf breaks—discover the best seasons, wildlife encounters, beaches, and day trips around Finca Ventanas.',
+        'Where primary rainforest meets empty Pacific surf breaks. Discover the best seasons, wildlife encounters, beaches, and day trips around Finca Ventanas.',
       metaTitle:
-        'Cabo Matapalo & Corcovado Guide — Osa Peninsula | Finca Ventanas',
+        'Cabo Matapalo & Corcovado Guide | Osa Peninsula | Finca Ventanas',
       metaDescription:
         'Plan your Osa Peninsula stay near Corcovado National Park: Cabo Matapalo surf beaches, four monkey species, August–October humpback whales, and best seasons.',
       heroImage: '/images/gallery/vue-aerienne-cote-pacifique.jpg',
@@ -56,7 +56,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
       keyFacts: [
         { label: 'Surf beaches', value: '10 min drive' },
         { label: 'Corcovado Park', value: '30 min drive' },
-        { label: 'Whale season', value: 'Aug — Oct' },
+        { label: 'Whale season', value: 'Aug to Oct' },
         { label: 'Villa elevation', value: '1,100 ft' },
       ],
       sections: [
@@ -65,7 +65,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
           heading: 'Why stay in Cabo Matapalo on the Osa Peninsula?',
           paragraphs: [
             'At the southern tip of Costa Rica’s Osa Peninsula, Cabo Matapalo offers a rare balance that larger resort towns cannot replicate: untouched primary rainforest, world-class Pacific point breaks, and complete tranquility.',
-            'Unlike the busier northern Matapalo beach near Manuel Antonio, Cabo Matapalo sits on Route 245 south of Puerto Jiménez—just 30 minutes from the gateway to Corcovado National Park. Perched at 1,100 feet above the ocean, Finca Ventanas enjoys a steady sea breeze all day while keeping you minutes from the coast.',
+            'Unlike the busier northern Matapalo beach near Manuel Antonio, Cabo Matapalo sits on Route 245 south of Puerto Jiménez, just 30 minutes from the gateway to Corcovado National Park. Perched at 1,100 feet above the ocean, Finca Ventanas enjoys a steady sea breeze all day while keeping you minutes from the coast.',
           ],
         },
         {
@@ -96,7 +96,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
           id: 'wildlife-and-seasons',
           heading: 'Wildlife calendar: monkeys year-round & humpback whales',
           paragraphs: [
-            'You do not have to leave the terrace to experience Osa Peninsula biodiversity. All four of Costa Rica’s monkey species—howler, white-faced capuchin, spider, and squirrel monkeys—move through the canopy around Finca Ventanas alongside toucans, parrots, and coatis.',
+            'You do not have to leave the terrace to experience Osa Peninsula biodiversity. All four of Costa Rica’s monkey species (howler, white-faced capuchin, spider, and squirrel monkeys) move through the canopy around Finca Ventanas alongside toucans, parrots, and coatis.',
             'Choosing your travel dates comes down to the atmosphere you love most:',
           ],
           bullets: [
@@ -170,7 +170,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
             'On the estate, a chicken coop with free-range hens fed top-quality feed gives fresh eggs every morning, complemented by seasonal fruits, vegetables, and herbs from the garden.',
             'BM Supermarket in Puerto Jiménez is well stocked with fresh produce, coffee, wines, and everyday staples.',
             'Prefer to arrive light? For an additional fee, our concierge can shop and deliver your groceries directly to the villa before check-in.',
-            'Several nearby Cabo Matapalo lodges serve breakfast, lunch, and dinner by reservation—no need to drive back into town.',
+            'Several nearby Cabo Matapalo lodges serve breakfast, lunch, and dinner by reservation, with no need to drive back into town.',
             'A private in-villa chef can also be arranged on request for effortless evenings overlooking the canopy.',
           ],
         },
@@ -193,7 +193,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
       subtitle:
         'Là où la forêt primaire rejoint les vagues sauvages du Pacifique : saisons idéales, observation des animaux, plages de surf et excursions autour de Finca Ventanas.',
       metaTitle:
-        'Guide Cabo Matapalo & Corcovado — Péninsule d’Osa | Finca Ventanas',
+        'Guide Cabo Matapalo & Corcovado | Péninsule d’Osa | Finca Ventanas',
       metaDescription:
         'Préparez votre séjour sur la péninsule d’Osa près du parc national de Corcovado : plages de surf à Cabo Matapalo, 4 espèces de singes, baleines d’août à octobre.',
       heroImage: '/images/gallery/vue-aerienne-cote-pacifique.jpg',
@@ -204,7 +204,7 @@ const GUIDES_BY_LOCALE: Record<Locale, Record<GuideSlugKey, GuideArticle>> = {
       keyFacts: [
         { label: 'Plages de surf', value: '10 min en voiture' },
         { label: 'Parc Corcovado', value: '30 min en voiture' },
-        { label: 'Baleines à bosse', value: 'Août — Octobre' },
+        { label: 'Baleines à bosse', value: 'Août à octobre' },
         { label: 'Altitude villa', value: '335 m' },
       ],
       sections: [

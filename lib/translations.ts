@@ -260,7 +260,7 @@ export interface Translations {
 export const TRANSLATIONS: Record<Locale, Translations> = {
   fr: {
     meta: {
-      title: "Finca Ventanas — Villa privée Péninsule d’Osa, Costa Rica",
+      title: "Finca Ventanas | Villa privée Péninsule d’Osa, Costa Rica",
       description:
         "Louez une villa privée 3 chambres avec piscine à débordement à Cabo Matapalo, péninsule d’Osa (Costa Rica). 6 voyageurs, à 30 min du parc de Corcovado.",
       ogImageAlt:
@@ -268,7 +268,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     navbar: {
       announcement:
-        "Péninsule d’Osa · Costa Rica — Une villa privée perchée entre forêt tropicale et océan Pacifique.",
+        "Péninsule d’Osa · Costa Rica. Une villa privée perchée entre forêt tropicale et océan Pacifique.",
       navAriaLabel: "Navigation principale",
       links: {
         villa: "La Villa",
@@ -315,7 +315,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       title:
         "Une master suite dans la villa, deux suites privées indépendantes.",
       description:
-        "La master bedroom occupe la maison principale et s’ouvre directement sur l’espace à vivre — salon, salle à manger et cuisine — ainsi que sur la piscine. Juste à côté, la casita sur deux niveaux abrite deux chambres superposées, idéales pour partager la villa tout en préservant l’intimité de chacun.",
+        "La master bedroom occupe la maison principale et s’ouvre directement sur l’espace à vivre (salon, salle à manger et cuisine) ainsi que sur la piscine. Juste à côté, la casita sur deux niveaux abrite deux chambres superposées, idéales pour partager la villa tout en préservant l’intimité de chacun.",
       cta: "Réserver votre séjour",
       tablistAriaLabel: "Explorer les chambres",
       allSuitesTab: "Toutes les suites",
@@ -339,7 +339,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         viewLabel: "Énergie solaire",
         breezeLabel: "Eau de puits",
         cta: "Vérifier la disponibilité",
-        bookingSubject: "Demande d’informations — Séjour à Finca Ventanas",
+        bookingSubject: "Demande d’informations : Séjour à Finca Ventanas",
       },
     },
     gallerySection: {
@@ -367,7 +367,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: "Art de vivre & Alentours",
       title: "Liberté à la villa, bonnes tables autour.",
       description:
-        "Café ou thé à votre rythme, œufs frais du poulailler et cueillettes du jardin selon la saison pour cuisiner face à la jungle, ou table réservée dans l’un des lodges voisins — sans avoir à reprendre la route de Puerto Jiménez.",
+        "Café ou thé à votre rythme, œufs frais du poulailler et cueillettes du jardin selon la saison pour cuisiner face à la jungle, ou table réservée dans l’un des lodges voisins, sans avoir à reprendre la route de Puerto Jiménez.",
       highlights: [
         "Œufs frais & jardin selon la saison",
         "Lodges voisins sur réservation",
@@ -384,7 +384,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: "S’y rendre",
       title: "Le voyage fait partie de l’aventure.",
       description:
-        "Isolée au cœur de la forêt tropicale, la Finca Ventanas se mérite — c’est tout son charme. Voici comment rejoindre la péninsule d’Osa en toute sérénité.",
+        "Isolée au cœur de la forêt tropicale, la Finca Ventanas se mérite, c’est tout son charme. Voici comment rejoindre la péninsule d’Osa en toute sérénité.",
       cards: [
         {
           id: "plane",
@@ -414,7 +414,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       note: "Réservez votre transport à l’avance, surtout en haute saison, et contactez-nous avant votre arrivée : notre gardien vous transmettra l’itinéraire et les dernières nouvelles sur l’état des routes.",
       cta: "Organiser mon arrivée",
       guideLink: "Lire le guide d’accès complet",
-      bookingSubject: "Organisation de l’arrivée — transport & courses",
+      bookingSubject: "Organisation de l’arrivée : transport & courses",
     },
     ratesSection: {
       eyebrow: "Location privative entière",
@@ -444,10 +444,10 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     legalPages: {
       backToVilla: "Retour à Finca Ventanas",
       homeBreadcrumb: "Accueil",
-      privacyMetaTitle: "Politique de confidentialité — Finca Ventanas",
+      privacyMetaTitle: "Politique de confidentialité | Finca Ventanas",
       privacyMetaDescription:
         "Politique de confidentialité et traitement des données personnelles des demandes de réservation de Finca Ventanas à Cabo Matapalo, Costa Rica.",
-      termsMetaTitle: "Conditions générales de location — Finca Ventanas",
+      termsMetaTitle: "Conditions générales de location | Finca Ventanas",
       termsMetaDescription:
         "Conditions générales de location privative de Finca Ventanas : capacité 6 voyageurs, séjours minimums, services inclus et conciergerie locale.",
       lastUpdated: "Dernière mise à jour : 2026",
@@ -577,7 +577,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       legendUnavailable: "Indisponible",
       legendSelected: "Votre séjour",
       syncNotice:
-        "Disponibilités synchronisées depuis Airbnb (léger délai de mise à jour possible — confirmation finale par email).",
+        "Disponibilités synchronisées depuis Airbnb (léger délai de mise à jour possible, confirmation finale par email).",
       loadingNotice: "Synchronisation des disponibilités…",
       fallbackNotice:
         "Le calendrier en direct est momentanément indisponible. Vous pouvez tout de même sélectionner vos dates et nous envoyer votre demande par email.",
@@ -597,7 +597,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
 
   en: {
     meta: {
-      title: "Finca Ventanas — Private Villa in Cabo Matapalo, Costa Rica",
+      title: "Finca Ventanas | Private Villa in Cabo Matapalo, Costa Rica",
       description:
         "Rent a private 3-bedroom luxury jungle villa in Cabo Matapalo, Osa Peninsula. Infinity ocean-view pool, 10 min from surf beaches & 30 min from Corcovado.",
       ogImageAlt:
@@ -605,7 +605,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     navbar: {
       announcement:
-        "Osa Peninsula · Costa Rica — A private villa perched between rainforest and Pacific Ocean.",
+        "Osa Peninsula · Costa Rica. A private villa perched between rainforest and Pacific Ocean.",
       navAriaLabel: "Main navigation",
       links: {
         villa: "The Villa",
@@ -652,7 +652,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         "1 Master Suite in the Main Villa · 2 Private Suites in the Casita",
       title: "One master suite in the villa, two private suites.",
       description:
-        "The master bedroom sits inside the main house, opening directly onto the living room, dining area, kitchen, and pool terrace. Just steps away, a two-story casita houses two stacked bedrooms—ideal for gathering effortlessly while giving every guest complete privacy.",
+        "The master bedroom sits inside the main house, opening directly onto the living room, dining area, kitchen, and pool terrace. Just steps away, a two-story casita houses two stacked bedrooms, ideal for gathering effortlessly while giving every guest complete privacy.",
       cta: "Book your stay",
       tablistAriaLabel: "Explore bedrooms",
       allSuitesTab: "All suites",
@@ -676,7 +676,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         viewLabel: "Solar power",
         breezeLabel: "Well water",
         cta: "Check availability",
-        bookingSubject: "Inquiry — Stay at Finca Ventanas",
+        bookingSubject: "Inquiry: Stay at Finca Ventanas",
       },
     },
     gallerySection: {
@@ -704,7 +704,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: "Lifestyle & Surroundings",
       title: "Freedom at the villa, good tables nearby.",
       description:
-        "Coffee or tea at your own pace, fresh eggs from the coop and seasonal harvests from the garden to cook facing the jungle, or a table at one of the nearby lodges — no need to drive back to Puerto Jiménez.",
+        "Coffee or tea at your own pace, fresh eggs from the coop and seasonal harvests from the garden to cook facing the jungle, or a table at one of the nearby lodges, with no need to drive back to Puerto Jiménez.",
       highlights: [
         "Fresh eggs & seasonal garden",
         "Nearby lodges by reservation",
@@ -721,7 +721,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: "Getting there",
       title: "The journey is part of the adventure.",
       description:
-        "Tucked away in the rainforest, Finca Ventanas rewards those who make the trip — that’s its charm. Here’s how to reach the Osa Peninsula with ease.",
+        "Tucked away in the rainforest, Finca Ventanas rewards those who make the trip, and that’s its charm. Here’s how to reach the Osa Peninsula with ease.",
       cards: [
         {
           id: "plane",
@@ -751,7 +751,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       note: "Book your transport ahead, especially in high season, and get in touch before you arrive: our caretaker will share directions and the latest road conditions.",
       cta: "Plan my arrival",
       guideLink: "Read full travel guide",
-      bookingSubject: "Arrival planning — transport & groceries",
+      bookingSubject: "Arrival planning: transport & groceries",
     },
     ratesSection: {
       eyebrow: "Full Private Rental",
@@ -774,17 +774,17 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       eyebrow: "Frequently Asked Questions",
       title: "Planning your Cabo Matapalo stay.",
       description:
-        "Flights from San José, 4x4 advice, seasons, wildlife, and what is included—everything you need to know before booking your Osa Peninsula villa.",
+        "Flights from San José, 4x4 advice, seasons, wildlife, and what is included: everything you need to know before booking your Osa Peninsula villa.",
       cta: "Ask a question",
       bookingSubject: "Question about a stay at Finca Ventanas",
     },
     legalPages: {
       backToVilla: "Back to Finca Ventanas",
       homeBreadcrumb: "Home",
-      privacyMetaTitle: "Privacy Policy — Finca Ventanas",
+      privacyMetaTitle: "Privacy Policy | Finca Ventanas",
       privacyMetaDescription:
         "Privacy Policy and personal data handling for availability and booking inquiries at Finca Ventanas in Cabo Matapalo, Osa Peninsula, Costa Rica.",
-      termsMetaTitle: "Terms & Conditions — Finca Ventanas",
+      termsMetaTitle: "Terms & Conditions | Finca Ventanas",
       termsMetaDescription:
         "Private villa rental Terms & Conditions for Finca Ventanas: up to 6 guests, seasonal minimum stays, included housekeeping, and local concierge.",
       lastUpdated: "Last updated: 2026",
@@ -913,7 +913,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       legendUnavailable: "Unavailable",
       legendSelected: "Your stay",
       syncNotice:
-        "Availability synced from Airbnb (a slight update delay may occur — final confirmation by email).",
+        "Availability synced from Airbnb (a slight update delay may occur, final confirmation by email).",
       loadingNotice: "Syncing live availability…",
       fallbackNotice:
         "Live availability could not be loaded right now. You can still pick your preferred dates and send your inquiry by email.",

@@ -33,7 +33,7 @@ export async function generateMetadata({
   if (!isValidLocale(rawLocale)) {
     return {
       metadataBase: new URL(SITE_URL),
-      title: `404 — ${SITE_NAME}`,
+      title: `404 | ${SITE_NAME}`,
       robots: {
         index: false,
         follow: false,
