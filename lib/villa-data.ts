@@ -3375,6 +3375,13 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       answer:
         'La villa dispose d’une grande cuisine ouverte équipée et chaque suite possède son frigidaire privé et un coin café/thé. Sur place, un poulailler abrite des poules élevées en plein air avec une nourriture de grande qualité pour des œufs frais tous les matins, et le jardin donne fruits, légumes et herbes selon la saison. Vous pouvez aussi faire vos courses au supermarché BM de Puerto Jiménez, demander notre service de courses livrées ou un chef privé à domicile, ou réserver une table dans les lodges voisins.',
     },
+    {
+      id: 'payment-cancellation',
+      question:
+        'Comment fonctionnent le paiement en ligne, l’acompte et l’annulation ?',
+      answer:
+        'Aucun débit n’est effectué lors de votre demande de disponibilité. Une fois vos dates confirmées, vous recevez un lien sécurisé pour régler un acompte de 50 % au choix par Stripe (carte bancaire, Apple Pay, Google Pay ou compte bancaire américain ACH) ou par virement Wise (compte USD ou IBAN EUR SEPA). Le solde des 50 % restants est exigible 30 jours avant l’arrivée. Toute annulation jusqu’à 30 jours avant la date d’arrivée est intégralement remboursée.',
+    },
   ],
   en: [
     {
@@ -3421,6 +3428,12 @@ const FAQ_BY_LOCALE: Record<Locale, FaqItem[]> = {
       question: 'How do groceries, dining, and private chef services work?',
       answer:
         'The villa features a fully equipped open kitchen, and each suite has its own private fridge and coffee/tea station. On the estate, a coop of free-range hens fed top-quality feed provides fresh eggs every morning, and the garden grows seasonal fruits, vegetables, and herbs. Guests can also stock up at the BM supermarket in Puerto Jiménez, request our grocery delivery or private in-villa chef service, or book breakfast, lunch, or dinner at nearby Cabo Matapalo lodges.',
+    },
+    {
+      id: 'payment-cancellation',
+      question: 'How do online payment, deposit, and cancellation work?',
+      answer:
+        'No payment is charged when you submit an availability request. Once we confirm your dates, we email a secure link to settle a 50% deposit via Stripe (credit/debit card, Apple Pay, Google Pay, or US bank ACH) or Wise bank transfer (USD account or EUR SEPA IBAN). The remaining 50% balance is due 30 days before check-in. Cancellations made up to 30 days before arrival receive a full refund.',
     },
   ],
 };
