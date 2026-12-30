@@ -2,6 +2,17 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { BOOKING_REF_PREFIX } from "@/lib/site-config";
 import { calculateStay, isValidIsoDate } from "@/lib/availability";
+import {
+  ADMIN_BOOKING_PATH,
+  computePaymentBreakdown,
+  formatUsdFromCents,
+  type PreferredPaymentMethod,
+} from "@/lib/payment-config";
+import {
+  createInquiryToken,
+  isSigningConfigured,
+} from "@/lib/payment-tokens";
+import { escapeHtml, resolveSiteBaseUrl } from "@/lib/payment-emails";
 
 type GuestOption = "1" | "2" | "3" | "4" | "5" | "6";
 type ConciergeOption = "chef" | "yoga" | "transfer" | "groceries";
@@ -14,6 +25,7 @@ interface BookingRequestBody {
   email?: string;
   notes?: string;
   options?: string[];
+  preferredPaymentMethod?: string;
   locale?: string;
   website?: string; // honeypot
 }
@@ -64,15 +76,6 @@ const API_ERRORS = {
     unexpected: "An unexpected error occurred while sending your request.",
   },
 } as const;
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 function computeStayDetails(arrival: string, departure: string) {
   const calc = calculateStay(arrival, departure);
@@ -134,6 +137,8 @@ export async function POST(request: Request) {
   const email = (body.email ?? "").trim();
   const notes = (body.notes ?? "").trim().slice(0, 2000);
   const guestsRaw = (body.guests ?? "6").trim() as GuestOption;
+  const preferredPaymentMethod: PreferredPaymentMethod =
+    body.preferredPaymentMethod === "wise" ? "wise" : "stripe";
 
   if (
     !arrival ||
@@ -203,11 +208,50 @@ export async function POST(request: Request) {
   }
 
   const reference = `${BOOKING_REF_PREFIX}-${Math.floor(100000 + Math.random() * 900000)}`;
+  const breakdown = computePaymentBreakdown(stay.total, arrival);
   const arrivalFr = formatDateFr(arrival);
   const departureFr = formatDateFr(departure);
-  const formattedTotal = `${stay.total.toLocaleString("fr-FR")} $ USD`;
+  const balanceDueFr = formatDateFr(breakdown.balanceDueDate);
+  const formattedTotal = formatUsdFromCents(breakdown.totalCents, "fr", {
+    includeCode: true,
+  });
+  const formattedDeposit = formatUsdFromCents(breakdown.depositCents, "fr", {
+    includeCode: true,
+  });
+  const formattedBalance = formatUsdFromCents(breakdown.balanceCents, "fr", {
+    includeCode: true,
+  });
   const formattedRate = `${stay.rate.toLocaleString("fr-FR")} $ / nuit`;
   const optionLabels = options.map((opt) => OPTION_LABELS[opt]);
+  const preferredPaymentLabelFr =
+    preferredPaymentMethod === "wise"
+      ? "Virement Wise (USD / IBAN EUR)"
+      : "Stripe (Carte, Apple Pay, ACH)";
+
+  // Generate 1-click owner validation link when BOOKING_SIGNING_SECRET is configured
+  const baseUrl = resolveSiteBaseUrl(request);
+  let validateUrl: string | null = null;
+  if (isSigningConfigured()) {
+    const inquiryToken = createInquiryToken({
+      ref: reference,
+      arrival,
+      departure,
+      nights: stay.nights,
+      guests,
+      name,
+      email,
+      locale,
+      totalCents: breakdown.totalCents,
+      depositCents: breakdown.depositCents,
+      balanceCents: breakdown.balanceCents,
+      balanceDueDate: breakdown.balanceDueDate,
+      preferredMethod: preferredPaymentMethod,
+      options,
+      notes,
+    });
+    const defaultStage = breakdown.isWithinBalanceWindow ? "full" : "deposit";
+    validateUrl = `${baseUrl}${ADMIN_BOOKING_PATH}?inquiry=${encodeURIComponent(inquiryToken)}&stage=${defaultStage}`;
+  }
 
   const subject = `[Finca Ventanas] Demande ${reference} · ${name} (${arrival} → ${departure})`;
 
@@ -223,6 +267,7 @@ export async function POST(request: Request) {
     `Nom : ${name}`,
     `Email : ${email}`,
     `Langue du site : ${locale.toUpperCase()}`,
+    `Paiement souhaité : ${preferredPaymentLabelFr}`,
     ``,
     `Séjour souhaité`,
     `---------------`,
@@ -231,15 +276,22 @@ export async function POST(request: Request) {
     `Durée : ${stay.nights} ${stay.nights > 1 ? "nuits" : "nuit"}`,
     `Voyageurs : ${guestLabelFr}`,
     `Saison : ${stay.seasonLabel} (${formattedRate})`,
-    `Estimation locative : ${formattedTotal}`,
+    `Total locatif : ${formattedTotal}`,
+    `Acompte (50 %) : ${formattedDeposit}`,
+    `Solde (50 % avant le ${balanceDueFr}) : ${formattedBalance}`,
     ``,
     `Services sur demande : ${
       optionLabels.length > 0 ? optionLabels.join(", ") : "Aucun"
     }`,
     `Précisions / notes : ${notes || "Aucune"}`,
+    validateUrl
+      ? `\nValider & envoyer le lien de paiement (Stripe / Wise) :\n${validateUrl}`
+      : ``,
     ``,
     `Répondez directement à cet email pour contacter ${name} (${email}).`,
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
@@ -255,6 +307,17 @@ export async function POST(request: Request) {
           )
           .join("")
       : '<span style="color:#555553;">Aucun service sélectionné</span>';
+
+  const ownerValidationCtaHtml = validateUrl
+    ? `<div style="margin-bottom:16px;padding:18px 20px;background:#F7F6F2;border:1px solid #E2B44F;border-radius:16px;text-align:center;">
+         <p style="margin:0 0 12px;font-size:13px;line-height:1.5;color:#141414;">
+           Une fois les dates vérifiées et bloquées sur Airbnb, envoyez le lien de paiement sécurisé (${breakdown.isWithinBalanceWindow ? "100 % — séjour < 30 j" : `acompte 50 % : ${escapeHtml(formattedDeposit)}`}) en 1 clic :
+         </p>
+         <a href="${escapeHtml(validateUrl)}" style="display:inline-block;background:#E2B44F;color:#261A00;text-decoration:none;font-size:14px;font-weight:700;padding:12px 24px;border-radius:999px;">
+           Valider &amp; envoyer le lien de paiement
+         </a>
+       </div>`
+    : "";
 
   const htmlBody = `<!DOCTYPE html>
 <html lang="fr">
@@ -293,6 +356,10 @@ export async function POST(request: Request) {
               <td style="padding:4px 0;font-size:13px;color:#555553;">Langue du visiteur</td>
               <td style="padding:4px 0;font-size:14px;color:#141414;">${locale === "fr" ? "Français" : "English"}</td>
             </tr>
+            <tr>
+              <td style="padding:4px 0;font-size:13px;color:#555553;">Paiement souhaité</td>
+              <td style="padding:4px 0;font-size:14px;font-weight:600;color:#141414;">${escapeHtml(preferredPaymentLabelFr)}</td>
+            </tr>
           </table>
 
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin-bottom:20px;">
@@ -313,7 +380,15 @@ export async function POST(request: Request) {
               <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;color:#141414;text-align:right;">${escapeHtml(guestLabelFr)}</td>
             </tr>
             <tr>
-              <td style="padding:12px 0;font-size:14px;font-weight:600;color:#141414;">Estimation locative</td>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:13px;color:#555553;">Acompte à la confirmation (50 %)</td>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;font-weight:600;color:#795900;text-align:right;">${escapeHtml(formattedDeposit)}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:13px;color:#555553;">Solde (50 % avant le ${escapeHtml(balanceDueFr)})</td>
+              <td style="padding:10px 0;border-bottom:1px solid #EFEEEA;font-size:14px;color:#141414;text-align:right;">${escapeHtml(formattedBalance)}</td>
+            </tr>
+            <tr>
+              <td style="padding:12px 0;font-size:14px;font-weight:600;color:#141414;">Total locatif estimé</td>
               <td style="padding:12px 0;font-size:16px;font-weight:700;color:#141414;text-align:right;">${escapeHtml(formattedTotal)}</td>
             </tr>
           </table>
@@ -325,7 +400,7 @@ export async function POST(request: Request) {
             <div>${safeOptionsHtml}</div>
           </div>
 
-          <div style="margin-bottom:24px;">
+          <div style="margin-bottom:22px;">
             <p style="margin:0 0 6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#555553;">
               Précisions / notes
             </p>
@@ -333,6 +408,8 @@ export async function POST(request: Request) {
               ${safeNotes}
             </p>
           </div>
+
+          ${ownerValidationCtaHtml}
 
           <div style="text-align:center;padding-top:4px;">
             <a href="mailto:${safeEmail}?subject=${encodeURIComponent(`Re: Finca Ventanas · Disponibilité (${reference})`)}" style="display:inline-block;background:#141414;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:500;padding:12px 24px;border-radius:999px;">
@@ -376,6 +453,10 @@ export async function POST(request: Request) {
       reference,
       nights: stay.nights,
       estimatedTotal: stay.total,
+      depositAmount: breakdown.depositCents / 100,
+      balanceAmount: breakdown.balanceCents / 100,
+      balanceDueDate: breakdown.balanceDueDate,
+      preferredPaymentMethod,
     });
   } catch (err) {
     console.error("[api/booking] Erreur inattendue:", err);

@@ -62,7 +62,7 @@ export default function LegalModal({ docType, onClose }: LegalModalProps) {
           </button>
         </div>
 
-        <div className="space-y-4 text-sm leading-relaxed text-[#555553]">
+        <div className="space-y-4 text-sm leading-relaxed text-[#555553] max-h-[60vh] overflow-y-auto pr-1">
           {isPrivacy ? (
             <>
               <p>{t.legalModal.privacyParagraphs[0]}</p>
@@ -78,10 +78,16 @@ export default function LegalModal({ docType, onClose }: LegalModalProps) {
               </p>
             </>
           ) : (
-            <>
-              <p>{t.legalModal.termsParagraphs[0]}</p>
-              <p>{t.legalModal.termsParagraphs[1]}</p>
-            </>
+            <div className="space-y-4">
+              {t.legalModal.termsSections.map((section) => (
+                <div key={section.title} className="space-y-1">
+                  <h3 className="text-sm font-semibold text-[#141414]">
+                    {section.title}
+                  </h3>
+                  <p>{section.body}</p>
+                </div>
+              ))}
+            </div>
           )}
         </div>
 

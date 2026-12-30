@@ -2,7 +2,16 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
-import { X, Check, Calendar, Users, Loader2 } from 'lucide-react';
+import {
+  X,
+  Check,
+  Calendar,
+  Users,
+  Loader2,
+  CreditCard,
+  Landmark,
+  ShieldCheck,
+} from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
 import { BOOKING_REF_PREFIX, LOGO_IMAGE_PATH } from '@/lib/site-config';
@@ -12,6 +21,11 @@ import {
   formatDisplayDate,
   rangeOverlapsUnavailable,
 } from '@/lib/availability';
+import {
+  computePaymentBreakdown,
+  formatUsdFromCents,
+  type PreferredPaymentMethod,
+} from '@/lib/payment-config';
 import { useAvailability } from '@/hooks/use-availability';
 import AvailabilityCalendar from './AvailabilityCalendar';
 
@@ -34,6 +48,11 @@ interface InquirySummary {
   email: string;
   name: string;
   estimatedTotal: number;
+  depositCents: number;
+  balanceCents: number;
+  balanceDueDate: string;
+  isWithinBalanceWindow: boolean;
+  preferredPaymentMethod: PreferredPaymentMethod;
   options: ConciergeOptionId[];
 }
 
@@ -52,6 +71,8 @@ export default function BookingModal({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState(initialSubject);
+  const [preferredPaymentMethod, setPreferredPaymentMethod] =
+    useState<PreferredPaymentMethod>('stripe');
   const [selectedOptions, setSelectedOptions] = useState<ConciergeOptionId[]>(
     []
   );
@@ -72,8 +93,10 @@ export default function BookingModal({
   const estimate = useMemo(() => {
     const stay = calculateStay(arrival, departure);
     if (!stay) return null;
+    const payment = computePaymentBreakdown(stay.total, arrival);
     return {
       ...stay,
+      ...payment,
       seasonLabel:
         stay.season === 'high'
           ? t.bookingModal.highSeason
@@ -152,6 +175,7 @@ export default function BookingModal({
           email: email.trim(),
           notes: notes.trim(),
           options: selectedOptions,
+          preferredPaymentMethod,
           locale,
           website,
         }),
@@ -170,6 +194,9 @@ export default function BookingModal({
         return;
       }
 
+      const finalTotal = data.estimatedTotal ?? estimate.total;
+      const finalPayment = computePaymentBreakdown(finalTotal, arrival);
+
       const summary: InquirySummary = {
         reference:
           data.reference ||
@@ -180,7 +207,12 @@ export default function BookingModal({
         guests,
         email: email.trim(),
         name: name.trim(),
-        estimatedTotal: data.estimatedTotal ?? estimate.total,
+        estimatedTotal: finalTotal,
+        depositCents: finalPayment.depositCents,
+        balanceCents: finalPayment.balanceCents,
+        balanceDueDate: finalPayment.balanceDueDate,
+        isWithinBalanceWindow: finalPayment.isWithinBalanceWindow,
+        preferredPaymentMethod,
         options: selectedOptions,
       };
 
@@ -286,18 +318,61 @@ export default function BookingModal({
             />
 
             {estimate && estimate.nights > 0 && (
-              <div className="rounded-[16px] bg-[#F2F1ED] border border-[#D9D7D0]/60 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="text-[#555553] tabular-nums">
-                  {estimate.nights}{' '}
-                  {estimate.nights > 1
-                    ? t.bookingModal.nightPlural
-                    : t.bookingModal.nightSingular}{' '}
-                  · {estimate.seasonLabel} ({formatPrice(estimate.rate)}{' '}
-                  {t.ratesSection.perNight})
-                </span>
-                <span className="font-semibold text-[#141414] tabular-nums">
-                  {t.bookingModal.estimatePrefix} {formatPrice(estimate.total)} USD
-                </span>
+              <div className="rounded-[18px] bg-[#F2F1ED] border border-[#D9D7D0]/70 px-4 py-3.5 flex flex-col gap-2 text-sm tabular-nums">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[#555553]">
+                    {estimate.nights}{' '}
+                    {estimate.nights > 1
+                      ? t.bookingModal.nightPlural
+                      : t.bookingModal.nightSingular}{' '}
+                    · {estimate.seasonLabel} ({formatPrice(estimate.rate)}{' '}
+                    {t.ratesSection.perNight})
+                  </span>
+                  <span className="font-semibold text-[#141414]">
+                    {t.bookingModal.estimatePrefix} {formatPrice(estimate.total)} USD
+                  </span>
+                </div>
+
+                {estimate.isWithinBalanceWindow ? (
+                  <p className="text-xs text-[#795900] border-t border-[#D9D7D0]/70 pt-2">
+                    {t.bookingModal.balanceImmediateNote}
+                  </p>
+                ) : (
+                  <div className="border-t border-[#D9D7D0]/70 pt-2 flex flex-col gap-1 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[#555553]">
+                        {t.bookingModal.depositLabel}
+                      </span>
+                      <span className="font-semibold text-[#795900]">
+                        {formatUsdFromCents(estimate.depositCents, locale, {
+                          includeCode: true,
+                        })}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[#555553]">
+                        {t.bookingModal.balanceLabel} (
+                        {formatDisplayDate(estimate.balanceDueDate, locale, {
+                          short: true,
+                        })}
+                        )
+                      </span>
+                      <span className="font-medium text-[#141414]">
+                        {formatUsdFromCents(estimate.balanceCents, locale, {
+                          includeCode: true,
+                        })}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                <p className="text-[11px] text-[#555553] flex items-center gap-1.5 pt-0.5">
+                  <ShieldCheck
+                    className="w-3.5 h-3.5 text-[#795900] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{t.bookingModal.cancellationShortNote}</span>
+                </p>
               </div>
             )}
 
@@ -308,6 +383,8 @@ export default function BookingModal({
                 </span>
                 <input
                   type="text"
+                  name="name"
+                  autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.bookingModal.namePlaceholder}
@@ -322,6 +399,8 @@ export default function BookingModal({
                 </span>
                 <input
                   type="email"
+                  name="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.bookingModal.emailPlaceholder}
@@ -363,7 +442,72 @@ export default function BookingModal({
               </label>
             </div>
 
-            <div className="flex flex-col gap-2 pt-1">
+            {/* Préférence de moyen de paiement après validation */}
+            <div className="flex flex-col gap-2 pt-0.5">
+              <span
+                id="payment-pref-label"
+                className="text-sm font-medium text-[#141414]"
+              >
+                {t.bookingModal.paymentPreferenceLabel}
+              </span>
+              <div
+                role="radiogroup"
+                aria-labelledby="payment-pref-label"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+              >
+                {(
+                  [
+                    {
+                      id: 'stripe' as const,
+                      Icon: CreditCard,
+                      copy: t.bookingModal.paymentMethods.stripe,
+                    },
+                    {
+                      id: 'wise' as const,
+                      Icon: Landmark,
+                      copy: t.bookingModal.paymentMethods.wise,
+                    },
+                  ] as const
+                ).map(({ id, Icon, copy }) => {
+                  const selected = preferredPaymentMethod === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => setPreferredPaymentMethod(id)}
+                      className={`text-left rounded-[16px] border px-3.5 py-2.5 transition-colors flex items-start gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141414] ${
+                        selected
+                          ? 'bg-[#141414] text-white border-[#141414]'
+                          : 'bg-[#F7F6F2] text-[#141414] border-[#D9D7D0] hover:border-[#141414]/50'
+                      }`}
+                    >
+                      <Icon
+                        className={`w-4 h-4 mt-0.5 shrink-0 ${
+                          selected ? 'text-[#E2B44F]' : 'text-[#555553]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="flex flex-col gap-0.5 min-w-0">
+                        <span className="text-xs font-semibold leading-tight">
+                          {copy.label}
+                        </span>
+                        <span
+                          className={`text-[11px] leading-snug ${
+                            selected ? 'text-white/75' : 'text-[#555553]'
+                          }`}
+                        >
+                          {copy.hint}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 pt-0.5">
               <span className="text-sm font-medium text-[#141414]">
                 {t.bookingModal.servicesLabel}
               </span>
@@ -400,13 +544,17 @@ export default function BookingModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#141414] text-white px-6 py-3.5 text-sm font-medium hover:opacity-90 transition-opacity duration-150 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#141414] text-white px-6 py-3.5 text-sm font-medium hover:opacity-90 transition-opacity duration-150 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting && (
                 <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
               )}
               {isSubmitting ? t.bookingModal.submitting : t.bookingModal.submit}
             </button>
+
+            <p className="text-[11px] text-center text-[#555553]">
+              {t.bookingModal.noImmediateChargeNote}
+            </p>
           </form>
         ) : (
           <div className="py-4 text-center flex flex-col items-center gap-4">
@@ -429,7 +577,7 @@ export default function BookingModal({
             </p>
 
             <div className="w-full rounded-[20px] bg-[#F7F6F2] border border-[#D9D7D0]/70 p-4 text-left text-sm flex flex-col gap-2 tabular-nums">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-[#555553]">
                   <Calendar className="w-4 h-4" aria-hidden="true" />
                   {t.bookingModal.success.stayLabel} ({submitted.nights}{' '}
@@ -444,7 +592,7 @@ export default function BookingModal({
                   {formatDisplayDate(submitted.departure, locale, { short: true })}
                 </span>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-[#555553]">
                   <Users className="w-4 h-4" aria-hidden="true" />
                   {t.bookingModal.success.occupancyLabel}
@@ -453,7 +601,15 @@ export default function BookingModal({
                   {submittedGuestLabel}
                 </span>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-[#D9D7D0]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#555553]">
+                  {t.bookingModal.success.paymentMethodLabel}
+                </span>
+                <span className="font-medium text-[#141414]">
+                  {t.bookingModal.paymentMethods[submitted.preferredPaymentMethod].label}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#D9D7D0]">
                 <span className="text-[#555553]">
                   {t.bookingModal.success.estimateLabel}
                 </span>
@@ -461,12 +617,44 @@ export default function BookingModal({
                   {formatPrice(submitted.estimatedTotal)} USD
                 </span>
               </div>
+              {!submitted.isWithinBalanceWindow && (
+                <>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="text-[#555553]">
+                      {t.bookingModal.success.depositLabel}
+                    </span>
+                    <span className="font-semibold text-[#795900]">
+                      {formatUsdFromCents(submitted.depositCents, locale, {
+                        includeCode: true,
+                      })}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="text-[#555553]">
+                      {t.bookingModal.success.balanceLabel} (
+                      {formatDisplayDate(submitted.balanceDueDate, locale, {
+                        short: true,
+                      })}
+                      )
+                    </span>
+                    <span className="text-[#141414]">
+                      {formatUsdFromCents(submitted.balanceCents, locale, {
+                        includeCode: true,
+                      })}
+                    </span>
+                  </div>
+                </>
+              )}
             </div>
+
+            <p className="text-xs leading-relaxed text-[#555553] max-w-md">
+              {t.bookingModal.success.nextStepNote}
+            </p>
 
             <button
               type="button"
               onClick={onClose}
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-6 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity"
+              className="mt-1 inline-flex items-center justify-center rounded-full bg-[#141414] text-white px-6 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity"
             >
               {t.bookingModal.success.close}
             </button>

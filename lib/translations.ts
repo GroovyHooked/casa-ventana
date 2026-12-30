@@ -179,6 +179,16 @@ export interface Translations {
     estimatePrefix: string;
     highSeason: string;
     greenSeason: string;
+    depositLabel: string;
+    balanceLabel: string;
+    balanceImmediateNote: string;
+    noImmediateChargeNote: string;
+    cancellationShortNote: string;
+    paymentPreferenceLabel: string;
+    paymentMethods: {
+      stripe: { label: string; hint: string };
+      wise: { label: string; hint: string };
+    };
     fullName: string;
     namePlaceholder: string;
     email: string;
@@ -211,6 +221,10 @@ export interface Translations {
       nightsUnit: string;
       occupancyLabel: string;
       estimateLabel: string;
+      depositLabel: string;
+      balanceLabel: string;
+      paymentMethodLabel: string;
+      nextStepNote: string;
       close: string;
     };
   };
@@ -225,7 +239,7 @@ export interface Translations {
     termsTitle: string;
     closeAriaLabel: string;
     privacyParagraphs: [string, string];
-    termsParagraphs: [string, string];
+    termsSections: { title: string; body: string }[];
     acknowledge: string;
   };
   villaImage: {
@@ -449,7 +463,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         "Politique de confidentialité et traitement des données personnelles des demandes de réservation de Finca Ventanas à Cabo Matapalo, Costa Rica.",
       termsMetaTitle: "Conditions générales de location | Finca Ventanas",
       termsMetaDescription:
-        "Conditions générales de location privative de Finca Ventanas : capacité 6 voyageurs, séjours minimums, services inclus et conciergerie locale.",
+        "Conditions générales de location de Finca Ventanas : acompte de 50 %, solde 30 jours avant l’arrivée, paiement Stripe ou virement Wise (USD/EUR) et remboursement intégral jusqu’à 30 jours.",
       lastUpdated: "Dernière mise à jour : 2026",
     },
     footer: {
@@ -484,9 +498,28 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       departure: "Départ",
       nightSingular: "nuit",
       nightPlural: "nuits",
-      estimatePrefix: "Estimation :",
+      estimatePrefix: "Total estimé :",
       highSeason: "Haute Saison",
       greenSeason: "Saison Verte",
+      depositLabel: "Acompte (50 %) après validation",
+      balanceLabel: "Solde (50 %) 30 j avant l’arrivée",
+      balanceImmediateNote:
+        "Séjour à moins de 30 jours : règlement intégral à la confirmation.",
+      noImmediateChargeNote:
+        "Aucun débit immédiat — lien de paiement sécurisé envoyé après validation des dates.",
+      cancellationShortNote:
+        "Remboursement intégral jusqu’à 30 jours avant l’arrivée.",
+      paymentPreferenceLabel: "Moyen de paiement souhaité",
+      paymentMethods: {
+        stripe: {
+          label: "Stripe (Carte, Apple Pay, ACH)",
+          hint: "Paiement en ligne sécurisé en USD",
+        },
+        wise: {
+          label: "Virement Wise (USD / IBAN EUR)",
+          hint: "Sans frais de carte bancaire",
+        },
+      },
       fullName: "Nom complet",
       namePlaceholder: "Camille Laurent",
       email: "Email",
@@ -536,7 +569,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         stayLabel: "Séjour",
         nightsUnit: "nuits",
         occupancyLabel: "Occupation",
-        estimateLabel: "Estimation locative",
+        estimateLabel: "Total estimé",
+        depositLabel: "Acompte à la confirmation (50 %)",
+        balanceLabel: "Solde 30 j avant l’arrivée (50 %)",
+        paymentMethodLabel: "Paiement souhaité",
+        nextStepNote:
+          "Dès validation des dates, vous recevrez par email votre lien de paiement sécurisé (Stripe ou virement Wise USD/EUR).",
         close: "Fermer",
       },
     },
@@ -551,12 +589,26 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       termsTitle: "Conditions générales",
       closeAriaLabel: "Fermer",
       privacyParagraphs: [
-        "Les informations saisies dans le formulaire de disponibilité (nom, adresse email, dates souhaitées et préférences de séjour) sont utilisées exclusivement par la conciergerie de Finca Ventanas pour préparer votre séjour à Matapalo.",
-        "Aucune donnée personnelle n’est cédée à des tiers. Vous pouvez demander la suppression de vos échanges à tout moment en écrivant à",
+        "Les informations saisies dans le formulaire de disponibilité et lors du règlement (nom, adresse email, dates souhaitées et préférences de séjour) sont utilisées exclusivement par Finca Ventanas pour préparer votre séjour à Matapalo. Les paiements en ligne sont traités directement et de manière sécurisée par Stripe ou Wise : aucune donnée bancaire n’est conservée sur notre site.",
+        "Aucune donnée personnelle n’est cédée à des tiers à des fins commerciales. Vous pouvez demander la suppression de vos échanges à tout moment en écrivant à",
       ],
-      termsParagraphs: [
-        "Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (3 chambres privatives). Le séjour minimum est de 3 nuits toute l’année.",
-        "Les tarifs incluent le ménage quotidien, le linge de maison en lin biologique, l’entretien de la piscine à débordement (traitée écologiquement au peroxyde d’hydrogène, sans chlore) et l’accompagnement de notre conciergerie locale à Puntarenas.",
+      termsSections: [
+        {
+          title: "Location privative & séjour minimum",
+          body: "Finca Ventanas est louée exclusivement dans son intégralité pour un maximum de 6 voyageurs (1 master suite dans la villa principale et 2 suites indépendantes dans la casita attenante). Le séjour minimum est de 3 nuits toute l’année.",
+        },
+        {
+          title: "Prestations incluses",
+          body: "Les tarifs incluent le ménage quotidien, le linge de maison en lin biologique, l’entretien de la piscine à débordement (traitée écologiquement au peroxyde d’hydrogène, sans chlore) et l’accompagnement de notre conciergerie locale à Puntarenas.",
+        },
+        {
+          title: "Réservation, acompte (50 %) & solde (J-30)",
+          body: "Aucun débit n’est effectué lors de l’envoi d’une demande de disponibilité. Une fois les dates confirmées par notre conciergerie, un acompte de 50 % du montant total du séjour est demandé pour bloquer définitivement la réservation. Le solde des 50 % restants est exigible au plus tard 30 jours avant la date d’arrivée (ou en totalité à la confirmation pour toute réservation effectuée à moins de 30 jours de l’arrivée). Les règlements s’effectuent en ligne via Stripe (carte bancaire, Apple Pay, Google Pay ou compte bancaire américain ACH en USD) ou par virement bancaire Wise (coordonnées USD ACH/Wire ou IBAN EUR SEPA).",
+        },
+        {
+          title: "Politique d’annulation",
+          body: "Toute annulation notifiée jusqu’à 30 jours avant la date d’arrivée bénéficie d’un remboursement intégral (100 %) des sommes déjà versées. Pour toute annulation intervenant à moins de 30 jours de la date d’arrivée, les sommes versées ne sont plus remboursables. Nous recommandons à nos voyageurs de souscrire une assurance voyage couvrant les imprévus.",
+        },
       ],
       acknowledge: "Compris",
     },
@@ -786,7 +838,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         "Privacy Policy and personal data handling for availability and booking inquiries at Finca Ventanas in Cabo Matapalo, Osa Peninsula, Costa Rica.",
       termsMetaTitle: "Terms & Conditions | Finca Ventanas",
       termsMetaDescription:
-        "Private villa rental Terms & Conditions for Finca Ventanas: up to 6 guests, seasonal minimum stays, included housekeeping, and local concierge.",
+        "Private villa rental Terms & Conditions for Finca Ventanas: 50% deposit, 50% balance due 30 days before check-in, Stripe or Wise (USD/EUR) payment, and full refund up to 30 days prior.",
       lastUpdated: "Last updated: 2026",
     },
     footer: {
@@ -821,9 +873,28 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       departure: "Check-out",
       nightSingular: "night",
       nightPlural: "nights",
-      estimatePrefix: "Estimate:",
+      estimatePrefix: "Estimated total:",
       highSeason: "High Season",
       greenSeason: "Green Season",
+      depositLabel: "50% deposit upon confirmation",
+      balanceLabel: "50% balance 30 days before arrival",
+      balanceImmediateNote:
+        "Check-in within 30 days: full payment due upon confirmation.",
+      noImmediateChargeNote:
+        "No immediate charge — secure payment link sent once dates are confirmed.",
+      cancellationShortNote:
+        "Full refund up to 30 days before check-in.",
+      paymentPreferenceLabel: "Preferred payment method",
+      paymentMethods: {
+        stripe: {
+          label: "Stripe (Card, Apple Pay, ACH)",
+          hint: "Secure online checkout in USD",
+        },
+        wise: {
+          label: "Wise Transfer (USD / EUR IBAN)",
+          hint: "No credit card fees",
+        },
+      },
       fullName: "Full name",
       namePlaceholder: "Claire Mitchell",
       email: "Email",
@@ -873,6 +944,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         nightsUnit: "nights",
         occupancyLabel: "Occupancy",
         estimateLabel: "Estimated total",
+        depositLabel: "Deposit on confirmation (50%)",
+        balanceLabel: "Balance 30 days before check-in (50%)",
+        paymentMethodLabel: "Preferred payment",
+        nextStepNote:
+          "As soon as we confirm your dates, we will email your secure payment link (Stripe or Wise USD/EUR transfer).",
         close: "Close",
       },
     },
@@ -887,12 +963,26 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       termsTitle: "Terms & Conditions",
       closeAriaLabel: "Close",
       privacyParagraphs: [
-        "Information entered in the availability form (name, email address, preferred dates, and stay preferences) is used exclusively by Finca Ventanas’s concierge team to prepare your stay in Matapalo.",
-        "No personal data is shared with third parties. You may request deletion of your correspondence at any time by writing to",
+        "Information entered in the availability form and during payment (name, email address, preferred dates, and stay preferences) is used exclusively by Finca Ventanas to prepare your stay in Matapalo. Online payments are processed directly and securely by Stripe or Wise; no payment card details are ever stored on our website.",
+        "No personal data is shared with third parties for commercial purposes. You may request deletion of your correspondence at any time by writing to",
       ],
-      termsParagraphs: [
-        "Finca Ventanas is rented exclusively in its entirety for a maximum of 6 guests (3 private bedrooms). The minimum stay is 3 nights year-round.",
-        "Rates include daily housekeeping, organic linen bedding, infinity pool maintenance (ecologically treated with hydrogen peroxide, chlorine-free), and support from our local concierge team in Puntarenas.",
+      termsSections: [
+        {
+          title: "Private Rental & Minimum Stay",
+          body: "Finca Ventanas is rented exclusively in its entirety for a maximum of 6 guests (1 master suite in the main villa and 2 independent suites in the adjacent casita). The minimum stay is 3 nights year-round.",
+        },
+        {
+          title: "Included Services",
+          body: "Rates include daily housekeeping, organic linen bedding, infinity pool maintenance (ecologically treated with hydrogen peroxide, chlorine-free), and support from our local concierge team in Puntarenas.",
+        },
+        {
+          title: "Booking, 50% Deposit & Final Balance (30 Days Prior)",
+          body: "No charge is made when submitting an availability request. Once our concierge confirms your dates, a 50% deposit is required to lock in your reservation. The remaining 50% balance is due no later than 30 days before check-in (or 100% upon confirmation for stays booked within 30 days of arrival). Payments are accepted online via Stripe (credit/debit card, Apple Pay, Google Pay, or US bank ACH in USD) or by Wise bank transfer (US USD ACH/Wire details or European EUR SEPA IBAN).",
+        },
+        {
+          title: "Cancellation Policy",
+          body: "Cancellations notified up to 30 days before check-in receive a full (100%) refund of all amounts paid. For cancellations made fewer than 30 days before arrival, payments are non-refundable. We recommend that guests carry travel insurance covering unexpected changes.",
+        },
       ],
       acknowledge: "Got it",
     },

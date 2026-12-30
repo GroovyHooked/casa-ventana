@@ -140,10 +140,16 @@ export default function LegalPageView({ locale, kind }: LegalPageViewProps) {
                 </p>
               </>
             ) : (
-              <>
-                <p>{t.legalModal.termsParagraphs[0]}</p>
-                <p>{t.legalModal.termsParagraphs[1]}</p>
-              </>
+              <div className="space-y-6">
+                {t.legalModal.termsSections.map((section) => (
+                  <section key={section.title} className="space-y-1.5">
+                    <h2 className="font-display text-2xl text-[#141414]">
+                      {section.title}
+                    </h2>
+                    <p>{section.body}</p>
+                  </section>
+                ))}
+              </div>
             )}
 
             <div className="pt-6 mt-6 border-t border-[#EFEEEA] text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
